@@ -1,0 +1,189 @@
+<section id="ring-turn-model" lang="zh-CN">
+  <style>
+    #ring-turn-model {container-type:inline-size;--ax:var(--viz-series-1);--mv:var(--viz-series-2);--soft:color-mix(in srgb,var(--foreground) 18%,var(--background));--hair:color-mix(in srgb,var(--foreground) 45%,var(--background));--tone:color-mix(in srgb,var(--ax) 11%,var(--background));font-variant-numeric:tabular-nums}
+    #ring-turn-model .rt-head {padding-inline-end:88px;margin-bottom:14px}
+    #ring-turn-model .rt-plates {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:6px;margin:14px 0 12px}
+    #ring-turn-model .rt-plate {display:flex;min-width:0;align-items:center;flex-direction:column;text-align:center}
+    #ring-turn-model .rt-draw {display:block;width:100%;min-width:0;height:auto;max-width:330px}
+    #ring-turn-model .rt-cap {display:grid;gap:3px}
+    #ring-turn-model .rt-controls {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px}
+    #ring-turn-model .rt-legend {display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:center;margin:10px 0}
+    #ring-turn-model .rt-legend span {display:inline-flex;gap:6px;align-items:center}
+    #ring-turn-model .rt-legend b {width:17px;border-top:2px solid var(--mv)}
+    #ring-turn-model .rt-legend span:first-child b {border-top:2px dashed var(--ax)}
+    #ring-turn-model .rt-legend span:last-child b {border-top:2px dotted var(--hair)}
+    #ring-turn-model .rt-label {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px}
+    #ring-turn-model .rt-plate p {overflow-wrap:anywhere}
+    @container (max-width:520px) {
+      #ring-turn-model .rt-plates {grid-template-columns:minmax(0,1fr);gap:8px}
+      #ring-turn-model .rt-plate {display:grid;grid-template-columns:56% 1fr;gap:9px;text-align:left}
+      #ring-turn-model .rt-draw {max-width:215px;justify-self:center}
+      #ring-turn-model .rt-legend {gap:4px 12px}
+    }
+  </style>
+  <div class="rt-head"><h3>四面体通道与盘环转向</h3><p class="text-muted text-small">假设模型 · 无耗散 · 归一化时间</p></div>
+  <div class="viz-controls" role="group" aria-label="方向力矩与进动强度">
+    <button type="button" class="btn" value="0" aria-pressed="false">等权进动</button>
+    <button type="button" class="btn" value="1" aria-pressed="false">同侧偏转</button>
+    <button type="button" class="btn" value="2" aria-pressed="true">越过赤道</button>
+    <button type="button" class="btn" value="3" aria-pressed="false">翻转极限</button>
+  </div>
+  <div class="rt-plates">
+    <div class="rt-plate">
+      <svg class="rt-draw" id="rt-lobes" role="img" aria-label="正四面体四个方向的主瓣示意，顶点数字标出各通道权重"></svg>
+      <div class="rt-cap"><p>sp³ 方向与权重</p><p class="text-small text-muted">键向夹角 109.47°</p><p id="rt-anis" class="text-small"></p></div>
+    </div>
+    <div class="rt-plate">
+      <svg class="rt-draw" id="rt-disc" role="img" aria-label="盘环法向相对于参考轴的运动和轨迹"></svg>
+      <div class="rt-cap"><p>盘环倾角 <span id="rt-angle"></span></p><p class="text-small text-muted" id="rt-max"></p><p id="rt-spin" class="text-small"></p></div>
+    </div>
+  </div>
+  <div class="rt-legend text-small">
+    <span><b></b><span id="rt-pole">自旋轴</span></span>
+    <span><b></b>盘环角动量</span>
+    <span><b></b>箭头轨迹</span>
+  </div>
+  <div class="rt-controls">
+    <button class="btn" type="button" id="rt-play" aria-label="播放" data-tooltip="播放"><span id="rt-play-icon"><i data-lucide="play" aria-hidden="true"></i></span><span hidden id="rt-pause-icon"><i data-lucide="pause" aria-hidden="true"></i></span></button>
+    <label class="form-label">
+      <span class="rt-label"><span>相对时间</span><span id="rt-time"></span></span>
+      <input class="form-range" id="rt-clock" type="range" min="0" max="1000" step="1" value="410">
+    </label>
+  </div>
+  <span class="sr-only" id="rt-info" aria-live="polite"></span>
+  <script>
+  (()=>{
+    const host=document.getElementById("ring-turn-model"),get=id=>host.querySelector("#rt-"+id);
+    const lobes=get("lobes"),disc=get("disc"),play=get("play"),slider=get("clock"),buttons=[...host.querySelectorAll(".viz-controls button")];
+    const variants=[
+      {omega:1,q:0,span:Math.PI,max:"恒定 32°",name:"等权进动"},
+      {omega:0.75,q:1,span:5,max:"最大 60°",name:"同侧偏转"},
+      {omega:0.1,q:1,span:5,max:"最大 143.13°",name:"越过赤道"},
+      {omega:0,q:1,span:5,max:"极限 180°",name:"翻转极限"}
+    ];
+    const {sin,cos,sqrt,tanh,cosh,PI,atan2,hypot,acos,sign,max,min}=Math;
+    const hi="var(--mv)",axis="var(--ax)",fg="var(--foreground)",bg="var(--background)",hair="var(--hair)",soft="var(--soft)";
+    let mode=2,pos=410,running=false,start=0,frame=0,prevW=0;
+    const phi=.65,theta=.33,eye=[sin(phi)*cos(theta),-cos(phi)*cos(theta),sin(theta)];
+    const right=[cos(phi),sin(phi),0],up=[-sin(phi)*sin(theta),cos(phi)*sin(theta),cos(theta)];
+    const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],norm=v=>v.map(n=>n/hypot(...v));
+    const line=(a,b,color,width=1,style="")=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+color+'" stroke-width="'+width+'" '+style+'/>';
+    const circle=(p,r,fill,stroke="none",width=1)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'"/>';
+    function arrow(o,p,color,w){
+      const t=atan2(p[1]-o[1],p[0]-o[0]),a=2.9*w;
+      const back=d=>[p[0]-a*cos(t+d),p[1]-a*sin(t+d)];
+      return line(o,p,color,w)+line(p,back(.48),color,w)+line(p,back(-.48),color,w);
+    }
+    function basis(svg){
+      const W=Math.round(svg.getBoundingClientRect().width)||235,H=Math.round(W*.80),O=[W/2,H/2],R=H*.411;
+      svg.setAttribute("viewBox","0 0 "+W+" "+H);
+      const to=(v,r=R)=>[O[0]+r*dot(right,v),O[1]-r*dot(up,v)];
+      return {W,H,O,R,to};
+    }
+    function direction(t,m=mode){
+      const k=variants[m].omega;
+      if(m===0){
+        const d=32*PI/180;
+        return [sin(d)*cos(t-.45),sin(d)*sin(t-.45),cos(d)];
+      }
+      if(m===3)return [1/(sqrt(2)*cosh(t)),-1/(sqrt(2)*cosh(t)),-tanh(t)];
+      const w=1-2*(1-k*k)/(1+k*cosh(2*sqrt(1-k*k)*t));
+      return [sqrt(max(0,(1-w)*(1+w+2*k)/2)),sign(t)*sqrt(max(0,(1-w)*(1+w-2*k)/2)),w];
+    }
+    function makeLobes(){
+      const {O,R,to,W}=basis(lobes);
+      const v=[norm([sqrt(2),0,1]),norm([0,-sqrt(2),-1]),norm([0,sqrt(2),-1]),norm([-sqrt(2),0,1])];
+      const w=mode===0?[1,1,1,1]:[1.5,.5,.5,1.5];
+      let content="";
+      v.forEach((a,i)=>v.slice(i+1).forEach(b=>content+=line(to(a),to(b),hair,1,'stroke-dasharray="3 4"')));
+      const data=v.map((n,i)=>({p:to(n),z:dot(n,eye),weight:w[i]})).sort((a,b)=>a.z-b.z);
+      for(const {p,weight} of data){
+        const dx=p[0]-O[0],dy=p[1]-O[1],a=atan2(dy,dx)*180/PI,L=hypot(dx,dy),h=R*.245;
+        const ink=weight===1?axis:weight>1?hi:axis;
+        const fill='color-mix(in srgb,'+ink+' '+(weight*33+12)+'%,'+bg+')';
+        content+='<g transform="translate('+O.join(" ")+') rotate('+a+')"><path d="M0 0 C'+[L*.25,-h*.22,L*.71,-h*1.55,L*.94,-h*.50].join(" ")+' Q'+[L*1.05,0,L*.94,h*.50].join(" ")+' C'+[L*.71,h*1.55,L*.25,h*.22,0,0].join(" ")+' Z" fill="'+fill+'" stroke="'+ink+'" stroke-width="1.1"/></g>';
+        content+=circle(p,3.3,bg,ink,1.6);
+        const lx=p[0]+(dx>0?1:-1)*(W<205?13:17);
+        content+='<text font-size="'+(W<205?11.5:13)+'" fill="'+fg+'" x="'+lx+'" y="'+(p[1]+4)+'" text-anchor="middle">'+weight.toFixed(1)+'</text>';
+      }
+      lobes.innerHTML=content+circle(O,R*.117,fg,bg,1.6);
+    }
+    function makeDisc(){
+      const {W,O,R,to}=basis(disc);
+      const scale=variants[mode].span,pole=to([0,0,1],R*1.19),south=to([0,0,-1],R*1.19);
+      const track=Array.from({length:241},(_,i)=>to(direction(scale*(i/120-1))).join(",")).join(" ");
+      let content=circle(O,R,"none",soft);
+      content+='<ellipse cx="'+O[0]+'" cy="'+O[1]+'" rx="'+R+'" ry="'+R*sin(theta)+'" stroke="'+soft+'" fill="none"/>';
+      content+=line(south,pole,axis,1.6,'stroke-dasharray="5 4"');
+      content+='<polyline fill="none" points="'+track+'" stroke="'+hair+'" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 4"/>';
+      const t=(pos/500-1)*scale,v=direction(t),p=to(v),L=R*.81,b=max(1,L*Math.abs(dot(eye,v))),ang=atan2(p[1]-O[1],p[0]-O[0])*180/PI+90;
+      const ellipse=(s,fill,stroke,width)=>'<ellipse rx="'+L*s+'" ry="'+b*s+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'"/>';
+      content+='<g transform="translate('+O.join(" ")+') rotate('+ang+')">'+ellipse(1,"var(--tone)",axis,1.3)+ellipse(.88,"none",soft,1)+ellipse(.71,"none",axis,.7)+ellipse(.57,"none",soft,1)+ellipse(.39,bg,hair,.8)+'</g>';
+      content+=circle(O,R*.13,fg,bg,1.3);
+      content+=arrow(O,p,hi,W<205?2.25:2.85);
+      disc.innerHTML=content+circle(p,2.3,hi);
+      const angle=acos(max(-1,min(1,v[2])))*180/PI;
+      get("angle").textContent=angle.toFixed(1)+"°";
+      get("time").textContent=(Math.abs(t)<.0001?0:t).toFixed(2);
+      slider.setAttribute("aria-valuetext",get("time").textContent+"，倾角 "+angle.toFixed(1)+" 度");
+      return angle;
+    }
+    function render(){
+      const m=variants[mode];
+      buttons.forEach(b=>b.setAttribute("aria-pressed",String(+b.value===mode)));
+      get("pole").textContent=mode===3?"中间轴":"自旋轴";
+      get("max").textContent=m.max;
+      get("anis").textContent="三轴项强度 "+m.q;
+      get("spin").textContent="进动强度 "+m.omega;
+      slider.value=pos;
+      makeLobes();
+      makeDisc();
+    }
+    function remember(){
+      get("info").textContent=variants[mode].name+"，盘环倾角 "+get("angle").textContent;
+      window.openai?.setWidgetState?.({modelContent:{model:variants[mode].name},privateContent:{mode,pos}})?.catch(()=>{});
+    }
+    function setPlaying(shouldPlay){
+      running=shouldPlay;
+      get("play-icon").hidden=running;
+      get("pause-icon").hidden=!running;
+      play.setAttribute("aria-label",running?"暂停":"播放");
+      play.setAttribute("data-tooltip",running?"暂停":"播放");
+      cancelAnimationFrame(frame);
+      if(running){
+        start=performance.now()-pos*10;
+        frame=requestAnimationFrame(animate);
+      }
+    }
+    function animate(now){
+      if(!running)return;
+      pos=max(0,min(1000,Math.round((now-start)/10)));
+      slider.value=pos;makeDisc();
+      if(pos===1000){setPlaying(false);remember();}
+      else frame=requestAnimationFrame(animate);
+    }
+    play.addEventListener("click",()=>{
+      if(pos===1000)pos=0;
+      setPlaying(!running);
+      if(!running)remember();
+    });
+    slider.addEventListener("input",()=>{setPlaying(false);pos=slider.valueAsNumber;makeDisc();});
+    slider.addEventListener("change",remember);
+    buttons.forEach(b=>b.addEventListener("click",()=>{mode=+b.value;render();remember();}));
+    function restore(state){
+      const s=state?.privateContent;
+      mode=Number.isInteger(s?.mode)&&variants[s.mode]?s.mode:2;
+      pos=Number.isInteger(s?.pos)&&s.pos>=0&&s.pos<=1000?s.pos:410;
+      setPlaying(false);render();
+    }
+    restore(window.openai?.widgetState);
+    window.addEventListener("openai:set_globals",e=>{
+      if(e.detail?.globals&&"widgetState" in e.detail.globals)restore(e.detail.globals.widgetState);
+    });
+    new ResizeObserver(([entry])=>{
+      if(entry.contentRect.width===prevW)return;
+      prevW=entry.contentRect.width;requestAnimationFrame(render);
+    }).observe(host);
+  })();
+  </script>
+</section>
