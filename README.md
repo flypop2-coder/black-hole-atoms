@@ -1,12 +1,22 @@
 # 黑洞与终局物质
 
-如果星系之间的参考距离保持不变，而宇宙中用来测量的尺子越来越短，观察者会看到什么？如果黑洞也一起缩小，它们会成为一种新的基本物质吗？
+如果一代宇宙的极冷末期是下一代的极热开端，黑洞能否保留身份，成为下一代完整的原子？怎样区分温标的变化和真正的物质转变？
 
-这里收录了 **flypop2-coder** 提出的九次物理提问、七份 AI 答复，以及由此展开的数学构造、反例、图像和可复算的代码。
+这是 **flypop2-coder** 提出的宇宙尺度与物质演化假说。项目公开了数学构造、失败条件、图示和复算代码。历史档案另收录早期九次提问与七份 AI 答复。
 
-[从完整问答开始](archive/README.md) · [阅读条件模型与检验](docs/model.md) · [阅读勘误](docs/errata.md) · [下载全部文件](https://github.com/flypop2-coder/black-hole-atoms/archive/refs/heads/main.zip)
+[先读两代宇宙的交接](aeons/README.md) · [黑洞原子的杂化方向](cold/README.md) · [历史问答](archive/README.md) · [勘误](docs/errata.md) · [下载全部文件](https://github.com/flypop2-coder/black-hole-atoms/archive/refs/heads/main.zip)
 
-> **研究状态**　本文是一组思想实验。固定的距离能容纳更多把缩短的尺子，这个结果可以直接算出。要进一步推出红移、单向边界、终局原子或稳定成键，每一步都需要独立假设。本项目尚未证明现实宇宙中所有物质与黑洞都在缩小。
+> **研究状态**　探索性理论模型，尚未经过同行评议。现有观测没有证实上一代宇宙、跨代黑洞身份或黑洞原子。文中证明只对列明的假设成立。
+
+## 从上一代的冷末期到本代的热汤
+
+![两次假设的交接，各代分别以扰动能和本代结合能的比值衡量冷热](aeons/timeline.svg)
+
+**为什么同一份扰动能显得既冷又热？** 如果它远低于旧结构的结合能，却远高于下一代的结合能，两边会得到相反的判断。同比例改动所有单位无法达到这个效果。[跨代模型](aeons/README.md)把两边的尺钟、物质和热熵放进同一组计算。
+
+**什么可以保留下来？** 若每个黑洞留下一个可计数的标记，倒数匹配与能量守恒要求交接初期每个标记的非辐射质量尺度随新尺度因子的平方增长。把旧黑洞的固定质量原样带过去会与这条关系冲突。[完整推导](aeons/derivation.md)给出了两组反算、剩余辐射的观测限制，以及单靠平均间距处的旧引力为什么难以加热。
+
+**冷却后能否成键？** [低温模型](cold/README.md)让所有黑洞都参与相互作用。在选定的饱和响应下，直线、三角形和四面体通过小扰动及解离检验。三角双锥能抵抗轻微扰动，却有能量更低的拆法。加入持续宇宙排斥后，[正四面体先沿改变形状的方向失稳](cold/expansion.md)。
 
 ## 从一把尺子到四条键
 
@@ -22,6 +32,8 @@
 
 | 资料 | 内容 |
 | --- | --- |
+| [两代宇宙](aeons/README.md) · [公式与假设](aeons/derivation.md) · [33 项基准值](aeons/benchmarks.csv) · [离线计算页](aeons/index.html) | 交接面、有效质量、热熵、黑洞间距与可观测的额外辐射。 |
+| [一至十二配位](cold/README.md) · [精确证明](cold/proof.md) · [宇宙排斥](cold/expansion.md) · [全部方向与系数](cold/hybrids.csv) | 另一种成键模型，直接假设方向响应饱和，给出正反两组参数和可复算结果。 |
 | [问答阅读版](archive/README.md) · [逐条原文 JSON](archive/messages.json) | 按日期保留重复提问、完整长图引文和历次答复。对话从 2026 年 9 月延续到 12 月。 |
 | [条件模型](docs/model.md) · [订正说明](docs/errata.md) | 尺子与钟、红移、单向边界、离散物质、四面体响应、盘环稳定性及可检验的反例。 |
 | [Word 旧稿说明](archive/2026-10/README.md) · [原始 DOCX](archive/2026-10/黑洞即原子_统一构造.docx) · [生成脚本](archive/2026-10/build_docx.py) | 2026 年 10 月的历史版本。保留原稿中的术语与数值，请对照勘误阅读。 |
@@ -31,7 +43,19 @@
 
 ## 在本地查看与复算
 
-GitHub 文件页显示 HTML 源码。下载并解压[仓库 ZIP](https://github.com/flypop2-coder/black-hole-atoms/archive/refs/heads/main.zip) 后，用浏览器打开 `demo/index.html` 即可离线播放。选择“同侧偏转”并把滑块拖到相对时间 0，盘环倾角为 60°。换成“越过赤道”，同一时刻约为 143.1°。
+GitHub 文件页显示 HTML 源码。下载并解压[仓库 ZIP](https://github.com/flypop2-coder/black-hole-atoms/archive/refs/heads/main.zip) 后，用浏览器打开 `aeons/index.html` 可离线改变两代的能量阈值、旧真空能和热量转化比例。打开 `demo/index.html` 可查看盘环进动。两页都无需服务器。
+
+先在仓库根目录验证交接条件、两代数值和小扰动证明。需要 Python 3.10 或更高版本，仅使用标准库。最后一行是可选的 Node.js 计算页交叉检查。
+
+```sh
+python3 aeons/model.py --check
+python3 aeons/test_model.py
+python3 cold/simplex_exact.py
+python3 cold/breakup_bound.py
+node aeons/check.mjs
+```
+
+重算一至十二配位的数值表需要 NumPy 和 SciPy。请参阅[复算步骤](cold/README.md#复算资料)，其中列有固定依赖版本和对照参数。
 
 长图的 PNG 可以直接查看。若要编辑排版，请保留 `poster/assets/` 的目录结构，打开 `poster/index.html` 时需要联网加载 MathJax。Word 生成脚本会覆盖工作目录里的同名文件，请按[隔离重建步骤](archive/2026-10/README.md)运行。
 

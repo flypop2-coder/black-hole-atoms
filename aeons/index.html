@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>跨代温标与能量预算 | 黑洞与终局物质</title>
+<link rel="stylesheet" href="lab.css">
+<script src="lab.js" defer></script>
+<script src="page.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker"><span>黑洞与终局物质</span><span>条件模型　/　离线复算</span></div>
+  <h1>一代的冷末期，下一代的热开端？</h1>
+  <p>设想一整个黑洞留下一个未来原子的身份。先检验相对冷热，再检查热汤中的能量从哪里来。各项数字都是指定假设下的结果。</p>
+</header>
+<noscript>计算页需要启用 JavaScript。也可以阅读同目录的 README.md 和 derivation.md。</noscript>
+<section aria-labelledby="t1">
+  <h2 id="t1"><span>01</span> 同一份扰动，可以有两种冷热吗？</h2>
+  <p>用扰动能除以结构阈值。比值大于 1 表示扰动足以触及该能量尺度。两套阈值在起点均归一化为 1。</p>
+  <div class="choices">
+    <label>扰动来源
+      <select id="source">
+        <option value="1">无质量波　能量随 s 下降</option>
+        <option value="2">自由非相对论粒子　能量随 s² 下降</option>
+      </select>
+    </label>
+    <label>在旧侧单位下，下一代的结构阈值
+      <select id="gap">
+        <option value="0">只改单位　保持原阈值</option>
+        <option value="2" selected>新侧阈值固定　随 s² 下降</option>
+        <option value="4">阈值跟随增长中的有效质量　随 s⁴ 下降</option>
+      </select>
+    </label>
+  </div>
+  <figure>
+    <div class="legend"><span class="old">旧结构</span><span class="new">新结构</span><span>纵轴为能量比的常用对数</span></div>
+    <svg id="plot" role="img" aria-label="旧结构和新结构所受扰动的相对强弱随旧尺缩短而变化"></svg>
+    <figcaption>横轴为 −log₁₀ s。横轴数值每增加 1，旧尺缩短为原来的十分之一。这里比较的是匹配尺度，两代各有自己的钟。</figcaption>
+  </figure>
+  <div class="slide">
+    <label for="scale">旧尺相对长度 s</label><output id="scaleValue" for="scale"></output>
+    <input type="range" min="0" max="8" step="0.1" value="4" id="scale">
+  </div>
+  <div class="pairs" aria-live="polite">
+    <div><span>扰动能 ÷ 旧阈值</span><strong id="oldRatio" class="cyan"></strong></div>
+    <div><span>扰动能 ÷ 新阈值</span><strong id="newRatio" class="amber"></strong></div>
+  </div>
+  <p class="result" id="verdict"></p>
+</section>
+<section aria-labelledby="t2">
+  <h2 id="t2"><span>02</span> 哪一种黑洞能留下这个标记？</h2>
+  <p>取一个标记对应一个净重子，最终有效质量为一个质子质量。这一项单独假定辐射已全部转入普通热浴。</p>
+  <div class="choices">
+    <label>质量停止增长时的热能
+      <select id="epoch">
+        <option value="low">10 MeV　自由度 10.75</option>
+        <option value="high">10¹² GeV　自由度 106.75</option>
+      </select>
+    </label>
+    <div class="slide">
+      <label for="vacuum">旧真空能密度 ÷ 今天的参考值</label><output id="vacValue" for="vacuum"></output>
+      <input id="vacuum" type="range" min="-80" max="0" value="0" step="1">
+    </div>
+  </div>
+  <div class="pairs" aria-live="polite">
+    <div><span>反算的旧黑洞质量</span><strong id="oldMass"></strong></div>
+    <div><span>旧平均间距 ÷ 转向半径</span><strong id="turnRatio"></strong></div>
+  </div>
+  <p class="result" id="massVerdict"></p>
+  <p class="minor">在这个模型里改变旧真空能，可以改变反算质量。间距与转向半径的比值却会抵消这项变化。高温示例只测试有效质量参数，不能推断当时已有质子。</p>
+</section>
+<section aria-labelledby="t3">
+  <h2 id="t3"><span>03</span> 还可以留下多少额外辐射？</h2>
+  <p>独立检验一个特例。能量转移在中微子退耦前、有效自由度为 10.75 时结束。剩余部分一直作为自由传播的辐射。</p>
+  <div class="slide">
+    <label for="conversion">转给普通热浴的比例</label><output id="fValue" for="conversion"></output>
+    <input id="conversion" type="range" min="85" max="100" step="0.01" value="99">
+  </div>
+  <div class="pairs" aria-live="polite">
+    <div><span>额外贡献 ΔN<sub>eff</sub></span><strong id="extra"></strong></div>
+    <div><span>所用研究的 95% 上限</span><strong>0.107</strong></div>
+  </div>
+  <p class="result" id="radiationVerdict"></p>
+  <p class="minor">换算采用 Goldstein 与 Hill（2026）的正额外辐射先验。换用其他退耦温度、粒子成分或观测组合，限制会改变。比例只涉及辐射能，不能据此解决视界熵的去向。</p>
+</section>
+<footer>
+  <b>模型边界</b>
+  <p>倒数匹配、标记守恒和热化机制都是假设。当前计算没有证明存在上一代宇宙。公式、来源与反例请查阅同目录的 README.md 和 derivation.md。</p>
+  <div class="kicker"><span>flypop2-coder　·　含 AI 辅助内容</span><span>程序 Apache-2.0　图文 CC BY 4.0</span></div>
+</footer>
+</main>
+</body>
+</html>

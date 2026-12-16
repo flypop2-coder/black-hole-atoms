@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 466" width="1120" height="466" role="img" aria-labelledby="t d">
+<title id="t">同一条时间线上的两次假设性交接</title>
+<desc id="d">三段下降的曲线示意各代内部扰动能与本代结构结合能之比。旧一代的低值与新一代的高值在同一交接处配对。没有画成一次实测的绝对升温。</desc>
+<defs>
+  <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#102138"/><stop offset="1" stop-color="#09182b"/>
+  </linearGradient>
+  <linearGradient id="loss"><stop stop-color="#ffad72"/><stop offset=".38" stop-color="#f3ce94"/><stop offset=".7" stop-color="#98d3d7"/><stop offset="1" stop-color="#5ccddd"/></linearGradient>
+  <linearGradient id="cold"><stop stop-color="#acdce1"/><stop offset="1" stop-color="#5ccddd"/></linearGradient>
+  <linearGradient id="heat"><stop stop-color="#ffad72"/><stop offset="1" stop-color="#f3ce94"/></linearGradient>
+  <linearGradient id="band"><stop stop-color="#7cdae6" stop-opacity="0"/><stop offset=".5" stop-color="#9ac4de" stop-opacity=".16"/><stop offset="1" stop-color="#ffad72" stop-opacity="0"/></linearGradient>
+  <g id="join">
+    <rect x="-34" y="100" width="68" height="256" fill="url(#band)"/>
+    <path d="M0 97V357" stroke="#a8c9d9" stroke-width="1.5" stroke-dasharray="5 8" opacity=".68"/>
+    <circle cx="-11" cy="317" r="6" fill="#67dce4"/>
+    <circle cx="11" cy="140" r="6" fill="#ffb17c"/>
+  </g>
+</defs>
+<style>
+text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei","Heiti SC",sans-serif;fill:#f1f7fb;font-size:20px}
+.title{font-size:29px;font-weight:650}
+.soft{fill:#b8ccdc;font-size:17px}
+.label{font-size:21px;font-weight:550}
+.red{fill:#ffbf92}.blue{fill:#80e0e4}
+</style>
+<rect width="1120" height="466" rx="20" fill="url(#paper)"/>
+<text x="38" y="47" class="title">一条时间线，两次假设的交接</text>
+<text x="1082" y="45" class="soft" text-anchor="end">各代分别比较扰动能与结合能</text>
+<path d="M38 69H1082" stroke="#35526c"/>
+<g text-anchor="middle">
+  <text x="139" y="107" class="label">上一代末期</text>
+  <text x="555" y="107" class="label">本代宇宙</text>
+  <text x="980" y="107" class="label">下一代初期</text>
+</g>
+<path d="M42 233H1080" stroke="#41617e" stroke-dasharray="2 8"/>
+<path d="M43 196C91 246 151 294 242 317" fill="none" stroke="url(#cold)" stroke-width="5" stroke-linecap="round"/>
+<path d="M264 140C367 142 426 157 515 215S696 306 847 317" fill="none" stroke="url(#loss)" stroke-width="5" stroke-linecap="round"/>
+<path d="M869 140C942 143 1020 177 1078 211" fill="none" stroke="url(#heat)" stroke-width="5" stroke-linecap="round"/>
+<use href="#join" x="253"/><use href="#join" x="858"/>
+<text class="blue" x="221" y="335" text-anchor="end">旧侧冷</text>
+<text class="red" x="293" y="181">本代热汤</text>
+<text class="blue" x="822" y="286" text-anchor="end">本代冷末期</text>
+<text class="red" x="893" y="194">新侧热</text>
+<g stroke="#d4e3eb" fill="#0d1c2e" stroke-width="2">
+  <circle cx="523" cy="220" r="5.5"/><circle cx="644" cy="281" r="5.5"/>
+</g>
+<text x="519" y="262" text-anchor="end" class="soft">中性原子形成</text>
+<text x="651" y="255" class="soft">今天</text>
+<path d="M43 370H1074M1063 363L1075 370L1063 377" stroke="#8eabc2" stroke-width="1.7" fill="none"/>
+<text x="253" y="400" class="soft" text-anchor="middle">交接一</text>
+<text x="858" y="400" class="soft" text-anchor="middle">交接二</text>
+<text x="1078" y="400" class="soft" text-anchor="end">时间方向</text>
+<text x="38" y="440" class="soft">示意图　交接两侧的结合能不同。曲线表示相对冷热，不代表测得的绝对温度，也不按实际时长绘制。</text>
+</svg>
