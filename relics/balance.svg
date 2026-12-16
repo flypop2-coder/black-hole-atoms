@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="535"
+ viewBox="0 0 1080 535" role="img" aria-labelledby="title desc">
+<title id="title">两边的方向可以抵消，留下的记录仍然相加</title><desc id="desc">中心发出一千次，两端各距两格时接通总数约三百一十四，净方向为零。右邻格加入接收者以后，远端分项反号。</desc>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+font-variant-numeric:tabular-nums}</style>
+<rect width="1080" height="535" rx="18" fill="#0b1e30"/>
+<text x="36.00" y="49.00" text-anchor="start" font-size="27" font-weight="600" fill="#edf5fa">两边的方向可以抵消，留下的记录仍然相加</text>
+<text x="1042.00" y="46.00" text-anchor="end" font-size="17" font-weight="400" fill="#b5c9d9">中心发出 1,000 次  ·  无损传递</text>
+<path d="M36.00 71.00L1044.00 71.00" stroke="#335069" stroke-width="1"/>
+<text x="36.00" y="107.00" text-anchor="start" font-size="18" font-weight="400" fill="#b5c9d9">接收者的位置</text>
+<text x="414.00" y="107.00" text-anchor="middle" font-size="18" font-weight="400" fill="#b5c9d9">相对中心的格数</text>
+<text x="752.00" y="107.00" text-anchor="end" font-size="18" font-weight="400" fill="#b5c9d9">期望接通数</text>
+<text x="1010.00" y="107.00" text-anchor="end" font-size="18" font-weight="400" fill="#b5c9d9">向右的净改写量</text>
+<text x="252.00" y="139.00" text-anchor="middle" font-size="16" font-weight="400" fill="#b5c9d9">−2</text>
+<text x="333.00" y="139.00" text-anchor="middle" font-size="16" font-weight="400" fill="#b5c9d9">−1</text>
+<text x="414.00" y="139.00" text-anchor="middle" font-size="16" font-weight="400" fill="#b5c9d9">0</text>
+<text x="495.00" y="139.00" text-anchor="middle" font-size="16" font-weight="400" fill="#b5c9d9">+1</text>
+<text x="576.00" y="139.00" text-anchor="middle" font-size="16" font-weight="400" fill="#b5c9d9">+2</text>
+<text x="36.00" y="190.00" text-anchor="start" font-size="20" font-weight="400" fill="#edf5fa">仅右侧</text>
+<path d="M237.00 183.00L591.00 183.00" stroke="#335069" stroke-width="2"/>
+<circle cx="252.00" cy="183.00" r="5" fill="#5b778a"/>
+<circle cx="333.00" cy="183.00" r="5" fill="#5b778a"/>
+<circle cx="414.00" cy="183.00" r="5" fill="#5b778a"/>
+<circle cx="414.00" cy="183.00" r="18" fill="#ffba78"/>
+<text x="414.00" y="189.00" text-anchor="middle" font-size="16" font-weight="600" fill="#0b1e30">发</text>
+<circle cx="495.00" cy="183.00" r="5" fill="#5b778a"/>
+<circle cx="576.00" cy="183.00" r="5" fill="#5b778a"/>
+<circle cx="576.00" cy="183.00" r="18" fill="#69ddd0"/>
+<text x="576.00" y="189.00" text-anchor="middle" font-size="16" font-weight="600" fill="#0b1e30">收</text>
+<text x="752.00" y="192.00" text-anchor="end" font-size="27" font-weight="600" fill="#edf5fa">169.70</text>
+<text x="1010.00" y="192.00" text-anchor="end" font-size="27" font-weight="600" fill="#ffba78">+38.59</text>
+<path d="M36.00 230.00L1044.00 230.00" stroke="#335069" stroke-width="1"/>
+<text x="36.00" y="285.00" text-anchor="start" font-size="20" font-weight="400" fill="#edf5fa">左右对称</text>
+<path d="M237.00 278.00L591.00 278.00" stroke="#335069" stroke-width="2"/>
+<circle cx="252.00" cy="278.00" r="5" fill="#5b778a"/>
+<circle cx="252.00" cy="278.00" r="18" fill="#69ddd0"/>
+<text x="252.00" y="284.00" text-anchor="middle" font-size="16" font-weight="600" fill="#0b1e30">收</text>
+<circle cx="333.00" cy="278.00" r="5" fill="#5b778a"/>
+<circle cx="414.00" cy="278.00" r="5" fill="#5b778a"/>
+<circle cx="414.00" cy="278.00" r="18" fill="#ffba78"/>
+<text x="414.00" y="284.00" text-anchor="middle" font-size="16" font-weight="600" fill="#0b1e30">发</text>
+<circle cx="495.00" cy="278.00" r="5" fill="#5b778a"/>
+<circle cx="576.00" cy="278.00" r="5" fill="#5b778a"/>
+<circle cx="576.00" cy="278.00" r="18" fill="#69ddd0"/>
+<text x="576.00" y="284.00" text-anchor="middle" font-size="16" font-weight="600" fill="#0b1e30">收</text>
+<text x="752.00" y="287.00" text-anchor="end" font-size="27" font-weight="600" fill="#edf5fa">314.18</text>
+<text x="1010.00" y="287.00" text-anchor="end" font-size="27" font-weight="600" fill="#ffba78">0</text>
+<path d="M36.00 325.00L1044.00 325.00" stroke="#335069" stroke-width="1"/>
+<text x="36.00" y="380.00" text-anchor="start" font-size="20" font-weight="400" fill="#edf5fa">右侧增加近邻</text>
+<path d="M237.00 373.00L591.00 373.00" stroke="#335069" stroke-width="2"/>
+<circle cx="252.00" cy="373.00" r="5" fill="#5b778a"/>
+<circle cx="333.00" cy="373.00" r="5" fill="#5b778a"/>
+<circle cx="414.00" cy="373.00" r="5" fill="#5b778a"/>
+<circle cx="414.00" cy="373.00" r="18" fill="#ffba78"/>
+<text x="414.00" y="379.00" text-anchor="middle" font-size="16" font-weight="600" fill="#0b1e30">发</text>
+<circle cx="495.00" cy="373.00" r="5" fill="#5b778a"/>
+<circle cx="495.00" cy="373.00" r="18" fill="#69ddd0"/>
+<text x="495.00" y="379.00" text-anchor="middle" font-size="16" font-weight="600" fill="#0b1e30">收</text>
+<circle cx="576.00" cy="373.00" r="5" fill="#5b778a"/>
+<circle cx="576.00" cy="373.00" r="18" fill="#69ddd0"/>
+<text x="576.00" y="379.00" text-anchor="middle" font-size="16" font-weight="600" fill="#0b1e30">收</text>
+<text x="752.00" y="382.00" text-anchor="end" font-size="27" font-weight="600" fill="#edf5fa">380.62</text>
+<text x="1010.00" y="382.00" text-anchor="end" font-size="27" font-weight="600" fill="#ffba78">+132.02</text>
+<path d="M36.00 420.00L1044.00 420.00" stroke="#335069" stroke-width="1"/>
+<text x="36.00" y="462.00" text-anchor="start" font-size="18" font-weight="600" fill="#ffba78">最后一行</text>
+<text x="143.00" y="462.00" text-anchor="start" font-size="19" font-weight="400" fill="#edf5fa">近邻贡献 +141.67，远端贡献 −9.65。先向右走的消息都在近处被接收。</text>
+<text x="36.00" y="501.00" text-anchor="start" font-size="17" font-weight="400" fill="#b5c9d9">每份成功消息按第一步方向改写 1 单位。右正左负。这里比较期望值，单次结果会波动。</text>
+</svg>

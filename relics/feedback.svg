@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="516"
+ viewBox="0 0 1080 516" role="img" aria-labelledby="title desc">
+<title id="title">同一环境，两种长期响应</title><desc id="desc">起点在零点二五两侧各差千分之一。五十次更新内，两条轨迹趋向不同的稳定值。</desc>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+font-variant-numeric:tabular-nums}</style>
+<rect width="1080" height="516" rx="18" fill="#0b1e30"/>
+<text x="36.00" y="49.00" text-anchor="start" font-size="27" font-weight="600" fill="#edf5fa">同一环境，两种长期响应</text>
+<text x="1040.00" y="46.00" text-anchor="end" font-size="17" font-weight="400" fill="#b5c9d9">发出与接收同时饱和   ·   a = 0.05    z = 5</text>
+<path d="M36.00 70.00L1044.00 70.00" stroke="#335069" stroke-width="1"/>
+<text x="38.00" y="102.00" text-anchor="start" font-size="17" font-weight="400" fill="#b5c9d9">每端的总记录数  /  参考值</text>
+<path d="M103.00 416.00L850.00 416.00" stroke="#335069" stroke-width="1"/>
+<text x="88.00" y="422.00" text-anchor="end" font-size="17" font-weight="400" fill="#b5c9d9">0.05</text>
+<path d="M103.00 367.58L850.00 367.58" stroke="#335069" stroke-width="1"/>
+<text x="88.00" y="373.58" text-anchor="end" font-size="17" font-weight="400" fill="#b5c9d9">0.1</text>
+<path d="M103.00 303.58L850.00 303.58" stroke="#98afc0" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="88.00" y="309.58" text-anchor="end" font-size="17" font-weight="400" fill="#b5c9d9">0.25</text>
+<path d="M103.00 255.16L850.00 255.16" stroke="#335069" stroke-width="1"/>
+<text x="88.00" y="261.16" text-anchor="end" font-size="17" font-weight="400" fill="#b5c9d9">0.5</text>
+<path d="M103.00 206.74L850.00 206.74" stroke="#335069" stroke-width="1"/>
+<text x="88.00" y="212.74" text-anchor="end" font-size="17" font-weight="400" fill="#b5c9d9">1</text>
+<path d="M103.00 158.32L850.00 158.32" stroke="#335069" stroke-width="1"/>
+<text x="88.00" y="164.32" text-anchor="end" font-size="17" font-weight="400" fill="#b5c9d9">2</text>
+<path d="M103.00 130.00L850.00 130.00" stroke="#335069" stroke-width="1"/>
+<text x="88.00" y="136.00" text-anchor="end" font-size="17" font-weight="400" fill="#b5c9d9">3</text>
+<text x="104.00" y="445.00" text-anchor="middle" font-size="17" font-weight="400" fill="#b5c9d9">0</text>
+<text x="249.00" y="445.00" text-anchor="middle" font-size="17" font-weight="400" fill="#b5c9d9">10</text>
+<text x="394.00" y="445.00" text-anchor="middle" font-size="17" font-weight="400" fill="#b5c9d9">20</text>
+<text x="539.00" y="445.00" text-anchor="middle" font-size="17" font-weight="400" fill="#b5c9d9">30</text>
+<text x="684.00" y="445.00" text-anchor="middle" font-size="17" font-weight="400" fill="#b5c9d9">40</text>
+<text x="829.00" y="445.00" text-anchor="middle" font-size="17" font-weight="400" fill="#b5c9d9">50</text>
+<polyline points="104.00,303.30 118.50,303.22 133.00,303.12 147.50,302.99 162.00,302.83 176.50,302.62 191.00,302.35 205.50,302.00 220.00,301.56 234.50,300.99 249.00,300.26 263.50,299.31 278.00,298.10 292.50,296.54 307.00,294.53 321.50,291.92 336.00,288.55 350.50,284.18 365.00,278.53 379.50,271.23 394.00,261.88 408.50,250.09 423.00,235.63 437.50,218.73 452.00,200.40 466.50,182.44 481.00,166.95 495.50,155.27 510.00,147.44 524.50,142.67 539.00,139.93 553.50,138.42 568.00,137.60 582.50,137.16 597.00,136.93 611.50,136.81 626.00,136.75 640.50,136.71 655.00,136.69 669.50,136.68 684.00,136.68 698.50,136.68 713.00,136.68 727.50,136.67 742.00,136.67 756.50,136.67 771.00,136.67 785.50,136.67 800.00,136.67 814.50,136.67 829.00,136.67" fill="none" stroke="#69ddd0" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="829.00" cy="136.67" r="5" fill="#69ddd0"/>
+<text x="865.00" y="142.67" text-anchor="start" font-size="19" font-weight="600" fill="#69ddd0">趋向 2.72665</text>
+<polyline points="104.00,303.86 118.50,303.94 133.00,304.04 147.50,304.16 162.00,304.33 176.50,304.54 191.00,304.80 205.50,305.15 220.00,305.58 234.50,306.14 249.00,306.85 263.50,307.75 278.00,308.90 292.50,310.36 307.00,312.20 321.50,314.51 336.00,317.41 350.50,321.00 365.00,325.40 379.50,330.69 394.00,336.92 408.50,344.00 423.00,351.69 437.50,359.53 452.00,366.96 466.50,373.41 481.00,378.54 495.50,382.29 510.00,384.87 524.50,386.54 539.00,387.60 553.50,388.25 568.00,388.64 582.50,388.88 597.00,389.02 611.50,389.11 626.00,389.16 640.50,389.19 655.00,389.21 669.50,389.22 684.00,389.22 698.50,389.23 713.00,389.23 727.50,389.23 742.00,389.23 756.50,389.23 771.00,389.23 785.50,389.23 800.00,389.23 814.50,389.23 829.00,389.23" fill="none" stroke="#ffba78" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="9 5"/>
+<circle cx="829.00" cy="389.23" r="5" fill="#ffba78"/>
+<text x="865.00" y="395.23" text-anchor="start" font-size="19" font-weight="600" fill="#ffba78">趋向 0.07335</text>
+<text x="137.00" y="275.58" text-anchor="start" font-size="18" font-weight="400" fill="#69ddd0">起点 0.251</text>
+<text x="137.00" y="347.58" text-anchor="start" font-size="18" font-weight="400" fill="#ffba78">起点 0.249</text>
+<text x="865.00" y="309.58" text-anchor="start" font-size="18" font-weight="400" fill="#b5c9d9">不稳定点 0.25</text>
+<text x="830.00" y="479.00" text-anchor="end" font-size="17" font-weight="400" fill="#b5c9d9">更新轮次</text>
+<text x="36.00" y="482.00" text-anchor="start" font-size="17" font-weight="400" fill="#b5c9d9">纵轴按相同比例等距。两条轨迹只改变初始记录数。</text>
+</svg>

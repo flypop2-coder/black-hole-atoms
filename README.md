@@ -4,9 +4,23 @@
 
 这是 **flypop2-coder** 提出的宇宙尺度与物质演化假说。项目公开了数学构造、失败条件、图示和复算代码。历史档案另收录早期九次提问与七份 AI 答复。
 
-[先读两代宇宙的交接](aeons/README.md) · [黑洞原子的杂化方向](cold/README.md) · [历史问答](archive/README.md) · [勘误](docs/errata.md) · [下载全部文件](https://github.com/flypop2-coder/black-hole-atoms/archive/refs/heads/main.zip)
+[原始场、质量与惯性](relics/README.md) · [自转与两极](rotation/README.md) · [两代宇宙的交接](aeons/README.md) · [黑洞原子的杂化方向](cold/README.md) · [历史问答](archive/README.md) · [勘误](docs/errata.md) · [下载全部文件](https://github.com/flypop2-coder/black-hole-atoms/archive/refs/heads/main.zip)
 
 > **研究状态**　探索性理论模型，尚未经过同行评议。现有观测没有证实上一代宇宙、跨代黑洞身份或黑洞原子。文中证明只对列明的假设成立。
+
+## 如果引力相互抵消，惯性还在吗？
+
+在[原始场的思想实验](relics/README.md)中，一个黑洞整体成为下一代的一个原子。未聚合的旧单元若也能跨过交接，就有可能传递物体之间的变化。让一次接通既留下一份需要共同运动的记录，又把第一步的方向传回去，会怎样？
+
+![中心发出同样多的尝试，左右对称时接通增加，净方向抵消](relics/balance.svg)
+
+**数量和方向。** 两侧的作用可以抵消，参与运动的记录却能增加。[逐步数路径](relics/paths.md)可以推出接通消息的平均第一步朝向接收者。若沿用这一步，两个物体平均相向。若反过来改写，它们就相互远离。模型还需要解释为何选择前一种响应。
+
+**发出之后的反冲。** [另一个版本](relics/recoil.md)让物体发出消息时先反冲，接收者可以退还一部分方向。未返回的消息带走的方向不平衡，就可能使两个物体平均靠近。若对方保留的比例过高，作用会逆转。[把质量、外流和反冲放进同一次计算](relics/joint.md)，可以检查这种转向对传递损耗有多敏感。
+
+**怎样维持质量。** 若两端的活动都正比于惯性，每次接通都增加新记录，严格稳定时，群体内部的相互联系必须提供[少于一半的总惯性](relics/bound.md)。若接通可以复用有限的位置，上限会改变。[每端只保留一份记录的计算](relics/capacity.md)区分了能否重新启动、形成需要多久和能维持多久。
+
+**自转、辐射和电子。** [原子内部运动](relics/spin.md)比较外层先动和中心先动，[两极的推导](rotation/README.md)检查赤道产生的变化怎样通过两端传出。[辐射收支和合金对照](relics/observations.md)说明了为什么未接通的消息不能全部计作辐射，以及普通电子数独自决定全部引力响应的版本与测量不符。
 
 ## 从上一代的冷末期到本代的热汤
 
@@ -32,6 +46,9 @@
 
 | 资料 | 内容 |
 | --- | --- |
+| [原始场与惯性](relics/README.md) · [路径定理](relics/paths.md) · [平移与反馈](relics/inertia.md) · [稳定上限](relics/bound.md) · [有限记录](relics/capacity.md) · [离线实验](relics/index.html) | 区分联系的总量与方向偏差，检验跨代存留、重复占用、清空和再次建立。 |
+| [辐射与反冲](relics/recoil.md) · [质量与反冲的合并计算](relics/joint.md) · [传递损耗](relics/survival.csv) · [合金对照](relics/observations.md) | 追踪消息自行返回、被对方接收和未返回的三种去向，检验相向与相离的临界条件。 |
+| [自转与两极](rotation/README.md) · [数学规则](rotation/rules.md) · [84 组结果](rotation/profiles.csv) · [接收者的方向反应](relics/spin.md) | 球体自转、内部转送、峰值环、两种绕向与可反转的有序作用。 |
 | [两代宇宙](aeons/README.md) · [公式与假设](aeons/derivation.md) · [33 项基准值](aeons/benchmarks.csv) · [离线计算页](aeons/index.html) | 交接面、有效质量、热熵、黑洞间距与可观测的额外辐射。 |
 | [一至十二配位](cold/README.md) · [精确证明](cold/proof.md) · [宇宙排斥](cold/expansion.md) · [全部方向与系数](cold/hybrids.csv) | 另一种成键模型，直接假设方向响应饱和，给出正反两组参数和可复算结果。 |
 | [问答阅读版](archive/README.md) · [逐条原文 JSON](archive/messages.json) | 按日期保留重复提问、完整长图引文和历次答复。对话从 2026 年 9 月延续到 12 月。 |
@@ -43,7 +60,18 @@
 
 ## 在本地查看与复算
 
-GitHub 文件页显示 HTML 源码。下载并解压[仓库 ZIP](https://github.com/flypop2-coder/black-hole-atoms/archive/refs/heads/main.zip) 后，用浏览器打开 `aeons/index.html` 可离线改变两代的能量阈值、旧真空能和热量转化比例。打开 `demo/index.html` 可查看盘环进动。两页都无需服务器。
+GitHub 文件页显示 HTML 源码。下载并解压[仓库 ZIP](https://github.com/flypop2-coder/black-hole-atoms/archive/refs/heads/main.zip) 后，用浏览器打开 `relics/index.html` 可切换接收者位置、移除或保留最后一份记录、改变反冲与损耗条件，并比较两极的输出。打开 `aeons/index.html` 可改变两代的能量阈值、旧真空能和热量转化比例。打开 `demo/index.html` 可查看盘环进动。三页都无需服务器。
+
+从仓库根目录复算原始场、平移和两极。Python 3.10 或更新版本即可，无须安装其他模块。最后一行是可选的 Node.js 离线页核对。
+
+```sh
+python3 relics/model.py --check
+python3 relics/test_model.py
+python3 relics/stability.py
+python3 relics/figures.py --check
+python3 rotation/test_model.py
+node relics/check.mjs
+```
 
 先在仓库根目录验证交接条件、两代数值和小扰动证明。需要 Python 3.10 或更高版本，仅使用标准库。最后一行是可选的 Node.js 计算页交叉检查。
 

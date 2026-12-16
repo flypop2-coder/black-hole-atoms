@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="538"
+ viewBox="0 0 1080 538" role="img" aria-labelledby="title desc">
+<title id="title">每端只留一份记录，长期更常处在哪一侧？</title><desc id="desc">一百个可复用位置，增益五时通常接近空置，增益九时常有八十余个位置被占用。</desc>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+font-variant-numeric:tabular-nums}</style>
+<rect width="1080" height="538" rx="18" fill="#0b1e30"/>
+<text x="36.00" y="49.00" text-anchor="start" font-size="27" font-weight="600" fill="#edf5fa">每端只留一份记录，长期更常处在哪一侧？</text>
+<text x="1040.00" y="46.00" text-anchor="end" font-size="17" font-weight="400" fill="#b5c9d9">100 个位置   ·   有限数量的稳态分布</text>
+<path d="M36.00 70.00L1044.00 70.00" stroke="#335069" stroke-width="1"/>
+<text x="36.00" y="106.00" text-anchor="start" font-size="18" font-weight="400" fill="#b5c9d9">长期处在该占用数的概率</text>
+<text x="722.00" y="106.00" text-anchor="start" font-size="18" font-weight="400" fill="#b5c9d9">首次到达的平均时间</text>
+<path d="M682.00 94.00L682.00 446.00" stroke="#335069" stroke-width="1"/>
+<text x="86.00" y="146.00" text-anchor="end" font-size="16" font-weight="400" fill="#b5c9d9">1</text>
+<path d="M101.00 140.00L639.00 140.00" stroke="#335069" stroke-width="1"/>
+<text x="86.00" y="194.00" text-anchor="end" font-size="16" font-weight="400" fill="#b5c9d9">10⁻⁴</text>
+<path d="M101.00 188.00L639.00 188.00" stroke="#335069" stroke-width="1"/>
+<text x="86.00" y="242.00" text-anchor="end" font-size="16" font-weight="400" fill="#b5c9d9">10⁻⁸</text>
+<path d="M101.00 236.00L639.00 236.00" stroke="#335069" stroke-width="1"/>
+<text x="86.00" y="290.00" text-anchor="end" font-size="16" font-weight="400" fill="#b5c9d9">10⁻¹²</text>
+<path d="M101.00 284.00L639.00 284.00" stroke="#335069" stroke-width="1"/>
+<text x="86.00" y="338.00" text-anchor="end" font-size="16" font-weight="400" fill="#b5c9d9">10⁻¹⁶</text>
+<path d="M101.00 332.00L639.00 332.00" stroke="#335069" stroke-width="1"/>
+<text x="86.00" y="386.00" text-anchor="end" font-size="16" font-weight="400" fill="#b5c9d9">10⁻²⁰</text>
+<path d="M101.00 380.00L639.00 380.00" stroke="#335069" stroke-width="1"/>
+<text x="86.00" y="434.00" text-anchor="end" font-size="16" font-weight="400" fill="#b5c9d9">10⁻²⁴</text>
+<path d="M101.00 428.00L639.00 428.00" stroke="#335069" stroke-width="1"/>
+<text x="101.00" y="455.00" text-anchor="middle" font-size="16" font-weight="400" fill="#b5c9d9">0</text>
+<text x="208.60" y="455.00" text-anchor="middle" font-size="16" font-weight="400" fill="#b5c9d9">20</text>
+<text x="316.20" y="455.00" text-anchor="middle" font-size="16" font-weight="400" fill="#b5c9d9">40</text>
+<text x="423.80" y="455.00" text-anchor="middle" font-size="16" font-weight="400" fill="#b5c9d9">60</text>
+<text x="531.40" y="455.00" text-anchor="middle" font-size="16" font-weight="400" fill="#b5c9d9">80</text>
+<text x="639.00" y="455.00" text-anchor="middle" font-size="16" font-weight="400" fill="#b5c9d9">100</text>
+<polyline points="101.00,140.28 106.38,155.90 111.76,167.95 117.14,177.94 122.52,186.49 127.90,193.92 133.28,200.47 138.66,206.26 144.04,211.41 149.42,216.01 154.80,220.11 160.18,223.78 165.56,227.05 170.94,229.96 176.32,232.54 181.70,234.83 187.08,236.84 192.46,238.59 197.84,240.11 203.22,241.42 208.60,242.51 213.98,243.42 219.36,244.15 224.74,244.72 230.12,245.13 235.50,245.40 240.88,245.53 246.26,245.54 251.64,245.42 257.02,245.20 262.40,244.87 267.78,244.45 273.16,243.93 278.54,243.33 283.92,242.65 289.30,241.90 294.68,241.08 300.06,240.20 305.44,239.27 310.82,238.28 316.20,237.24 321.58,236.16 326.96,235.04 332.34,233.89 337.72,232.71 343.10,231.51 348.48,230.29 353.86,229.04 359.24,227.79 364.62,226.53 370.00,225.26 375.38,224.00 380.76,222.73 386.14,221.48 391.52,220.24 396.90,219.01 402.28,217.81 407.66,216.63 413.04,215.48 418.42,214.36 423.80,213.28 429.18,212.25 434.56,211.26 439.94,210.32 445.32,209.44 450.70,208.62 456.08,207.87 461.46,207.19 466.84,206.59 472.22,206.08 477.60,205.65 482.98,205.32 488.36,205.10 493.74,204.99 499.12,204.99 504.50,205.12 509.88,205.39 515.26,205.80 520.64,206.37 526.02,207.10 531.40,208.01 536.78,209.11 542.16,210.41 547.54,211.93 552.92,213.68 558.30,215.69 563.68,217.98 569.06,220.56 574.44,223.48 579.82,226.75 585.20,230.41 590.58,234.51 595.96,239.11 601.34,244.26 606.72,250.06 612.10,256.60 617.48,264.04 622.86,272.58 628.24,282.57 633.62,294.63 639.00,310.24" fill="none" stroke="#ffba78" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 5"/>
+<circle cx="101.00" cy="140.28" r="5" fill="#ffba78"/>
+<path d="M721.00 146.00L764.00 146.00" stroke="#ffba78" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="778.00" y="153.00" text-anchor="start" font-size="19" font-weight="600" fill="#ffba78">增益 5    目标 72 个</text>
+<text x="722.00" y="194.00" text-anchor="start" font-size="17" font-weight="400" fill="#b5c9d9">从 0 到目标</text>
+<text x="1040.00" y="194.00" text-anchor="end" font-size="20" font-weight="400" fill="#edf5fa">3.96 × 10⁸</text>
+<text x="722.00" y="231.00" text-anchor="start" font-size="17" font-weight="400" fill="#b5c9d9">从目标回到 0</text>
+<text x="1040.00" y="231.00" text-anchor="end" font-size="20" font-weight="400" fill="#edf5fa">2.55 × 10⁴</text>
+<polyline points="101.00,338.16 106.38,350.71 111.76,359.70 117.14,366.63 122.52,372.11 127.90,376.49 133.28,379.96 138.66,382.70 144.04,384.79 149.42,386.32 154.80,387.36 160.18,387.96 165.56,388.17 170.94,388.01 176.32,387.54 181.70,386.76 187.08,385.70 192.46,384.40 197.84,382.85 203.22,381.09 208.60,379.13 213.98,376.97 219.36,374.64 224.74,372.14 230.12,369.49 235.50,366.70 240.88,363.77 246.26,360.71 251.64,357.53 257.02,354.24 262.40,350.85 267.78,347.36 273.16,343.78 278.54,340.12 283.92,336.38 289.30,332.57 294.68,328.68 300.06,324.74 305.44,320.74 310.82,316.69 316.20,312.59 321.58,308.45 326.96,304.27 332.34,300.05 337.72,295.81 343.10,291.54 348.48,287.25 353.86,282.95 359.24,278.63 364.62,274.31 370.00,269.98 375.38,265.65 380.76,261.32 386.14,257.00 391.52,252.70 396.90,248.41 402.28,244.14 407.66,239.90 413.04,235.69 418.42,231.51 423.80,227.36 429.18,223.27 434.56,219.21 439.94,215.21 445.32,211.27 450.70,207.39 456.08,203.57 461.46,199.83 466.84,196.17 472.22,192.59 477.60,189.10 482.98,185.71 488.36,182.42 493.74,179.25 499.12,176.19 504.50,173.26 509.88,170.46 515.26,167.81 520.64,165.31 526.02,162.98 531.40,160.83 536.78,158.86 542.16,157.10 547.54,155.56 552.92,154.25 558.30,153.19 563.68,152.42 569.06,151.94 574.44,151.79 579.82,151.99 585.20,152.59 590.58,153.63 595.96,155.17 601.34,157.26 606.72,159.99 612.10,163.47 617.48,167.84 622.86,173.32 628.24,180.25 633.62,189.24 639.00,201.79" fill="none" stroke="#69ddd0" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="574.44" cy="151.79" r="5" fill="#69ddd0"/>
+<path d="M721.00 307.00L764.00 307.00" stroke="#69ddd0" stroke-width="3"/>
+<text x="778.00" y="314.00" text-anchor="start" font-size="19" font-weight="600" fill="#69ddd0">增益 9    目标 87 个</text>
+<text x="722.00" y="355.00" text-anchor="start" font-size="17" font-weight="400" fill="#b5c9d9">从 0 到目标</text>
+<text x="1040.00" y="355.00" text-anchor="end" font-size="20" font-weight="400" fill="#edf5fa">1.37 × 10⁴</text>
+<text x="722.00" y="392.00" text-anchor="start" font-size="17" font-weight="400" fill="#b5c9d9">从目标回到 0</text>
+<text x="1040.00" y="392.00" text-anchor="end" font-size="20" font-weight="400" fill="#edf5fa">4.01 × 10²⁰</text>
+<path d="M722.00 265.00L1040.00 265.00" stroke="#335069" stroke-width="1"/>
+<text x="125.00" y="147.00" text-anchor="start" font-size="17" font-weight="600" fill="#ffba78">增益 5</text>
+<text x="552.00" y="145.00" text-anchor="end" font-size="17" font-weight="600" fill="#69ddd0">增益 9</text>
+<text x="370.00" y="487.00" text-anchor="middle" font-size="17" font-weight="400" fill="#b5c9d9">占用的位置数</text>
+<text x="722.00" y="440.00" text-anchor="start" font-size="17" font-weight="400" fill="#b5c9d9">时间单位为一份记录的平均寿命。</text>
+<text x="370.00" y="518.00" text-anchor="middle" font-size="16" font-weight="400" fill="#b5c9d9">纵轴为对数刻度，每向下一格概率缩小一万倍。</text>
+</svg>
