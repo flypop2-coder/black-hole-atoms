@@ -102,8 +102,8 @@ I_1<I_2<I_3.
 
 不同系数产生不同的定向形态：
 
-- $sp$：两方向，直线形，$180^\circ$；
-- $sp^2$：三个共面方向，$120^\circ$；
+- $sp$：两方向，直线形， $180^\circ$；
+- $sp^2$：三个共面方向， $120^\circ$；
 - $sp^3$：四面体方向，约 $109.5^\circ$。
 
 IUPAC也把杂化轨道定义为同一原子上不同角动量轨道的线性组合。[IUPAC Gold Book](https://goldbook.iupac.org/terms/view/HT07049)
@@ -191,9 +191,9 @@ F(r,\theta,\phi)
 
 ```math
 \begin{aligned}
-\Phi_1&=\tfrac12(\Phi_s+\Phi_{p_x}+\Phi_{p_y}+\Phi_{p_z}),\\
-\Phi_2&=\tfrac12(\Phi_s+\Phi_{p_x}-\Phi_{p_y}-\Phi_{p_z}),\\
-\Phi_3&=\tfrac12(\Phi_s-\Phi_{p_x}+\Phi_{p_y}-\Phi_{p_z}),\\
+\Phi_1&=\tfrac12(\Phi_s+\Phi_{p_x}+\Phi_{p_y}+\Phi_{p_z}),\\[2pt]
+\Phi_2&=\tfrac12(\Phi_s+\Phi_{p_x}-\Phi_{p_y}-\Phi_{p_z}),\\[2pt]
+\Phi_3&=\tfrac12(\Phi_s-\Phi_{p_x}+\Phi_{p_y}-\Phi_{p_z}),\\[2pt]
 \Phi_4&=\tfrac12(\Phi_s-\Phi_{p_x}-\Phi_{p_y}+\Phi_{p_z}).
 \end{aligned}
 ```
@@ -220,7 +220,7 @@ F(r,\theta,\phi)
   拍频、旋转或逐渐退相干，而不是保持静止。
 
 - **超辐射会选择特定模式。**<br>
-  旋转黑洞主要放大满足超辐射条件的顺行 $m>0$ 模式；$s$ 态的 $l=m=0$ 通常不会得到同样的放大。因此自然过程很难同时维持等强的 $s,p_x,p_y,p_z$ 成分。[黑洞超辐射模式条件](https://doi.org/10.1038/s41467-022-32301-4)
+  旋转黑洞主要放大满足超辐射条件的顺行 $m>0$ 模式； $s$ 态的 $l=m=0$ 通常不会得到同样的放大。因此自然过程很难同时维持等强的 $s,p_x,p_y,p_z$ 成分。[黑洞超辐射模式条件](https://doi.org/10.1038/s41467-022-32301-4)
 
 ##### 4. 怎样才能形成“引力甲烷”
 
@@ -309,29 +309,29 @@ D_{\rm boundary}(X)>0.
 
 ##### 五条公理
 
-1. **有限可分辨性**
+1\. **有限可分辨性**
 
-   任意有限区域只能承载有限个对外可分辨状态。
+任意有限区域只能承载有限个对外可分辨状态。
 
-2. **终局收缩原则**
+2\. **终局收缩原则**
 
-   如果一个对象仍暴露两个以上可独立操纵的内部部分，它就尚未到达终局；更新过程会继续改变、合并或分解这些部分。
+如果一个对象仍暴露两个以上可独立操纵的内部部分，它就尚未到达终局；更新过程会继续改变、合并或分解这些部分。
 
-3. **无穷分解禁止**
+3\. **无穷分解禁止**
 
-   持续对象不可能无限分解而永远得不到不可分单元。
+持续对象不可能无限分解而永远得不到不可分单元。
 
-4. **存在数守恒**
+4\. **存在数守恒**
 
-   ```math
-   \nu(X\circ Y)=\nu(X)+\nu(Y),
-   ```
+```math
+\nu(X\circ Y)=\nu(X)+\nu(Y),
+```
 
-   且非零存在数不能变成“无”。
+且非零存在数不能变成“无”。
 
-5. **基本单位条件**
+5\. **基本单位条件**
 
-   $|\nu|=1$ 的对象不可继续分解；$|\nu|>1$ 的对象即使表现为一个整体，仍是多个基本单位的复合态。
+$|\nu|=1$ 的对象不可继续分解； $|\nu|>1$ 的对象即使表现为一个整体，仍是多个基本单位的复合态。
 
 #### 黑原子终局定理
 
@@ -341,31 +341,31 @@ D_{\rm boundary}(X)>0.
 
 取终局中任意基本对象 $A$。
 
-1. 由原子定义，$A$ 不能被分成两个独立持续部分。
+1\. 由原子定义， $A$ 不能被分成两个独立持续部分。
 
-2. 假设外界仍能读取 $A$ 的两个独立内部差异，则这两个差异可以被分别寻址。
+2\. 假设外界仍能读取 $A$ 的两个独立内部差异，则这两个差异可以被分别寻址。
 
-3. 根据终局收缩原则，只要内部仍能被分别寻址，系统就还会继续改变或分解，因此不可能满足
+3\. 根据终局收缩原则，只要内部仍能被分别寻址，系统就还会继续改变或分解，因此不可能满足
 
-   ```math
-   T(\mathcal U_\infty)\cong\mathcal U_\infty.
-   ```
+```math
+T(\mathcal U_\infty)\cong\mathcal U_\infty.
+```
 
-4. 所以终局原子必有
+4\. 所以终局原子必有
 
-   ```math
-   D_{\rm interior}(A)=0.
-   ```
+```math
+D_{\rm interior}(A)=0.
+```
 
-5. 但由存在数守恒，$\nu(A)\neq0$，因此它不可能与外界完全无关系；它必须保留非零边界响应：
+5\. 但由存在数守恒， $\nu(A)\neq0$，因此它不可能与外界完全无关系；它必须保留非零边界响应：
 
-   ```math
-   D_{\rm boundary}(A)>0.
-   ```
+```math
+D_{\rm boundary}(A)>0.
+```
 
-6. 因而每个终局原子都满足黑单元定义：内部不可读取，边界仍可作用。
+6\. 因而每个终局原子都满足黑单元定义：内部不可读取，边界仍可作用。
 
-7. 由无穷分解禁止，所有终局复合结构最终都能分解为有限多个这样的基本黑单元。
+7\. 由无穷分解禁止，所有终局复合结构最终都能分解为有限多个这样的基本黑单元。
 
 所以：
 
@@ -412,9 +412,9 @@ D_{\rm boundary}(X)>0.
 
 ```math
 \begin{aligned}
-h_1&=\tfrac12(s+p_x+p_y+p_z),\\
-h_2&=\tfrac12(s+p_x-p_y-p_z),\\
-h_3&=\tfrac12(s-p_x+p_y-p_z),\\
+h_1&=\tfrac12(s+p_x+p_y+p_z),\\[2pt]
+h_2&=\tfrac12(s+p_x-p_y-p_z),\\[2pt]
+h_3&=\tfrac12(s-p_x+p_y-p_z),\\[2pt]
 h_4&=\tfrac12(s-p_x-p_y+p_z).
 \end{aligned}
 ```
@@ -607,7 +607,7 @@ X(t)=\bigl(\ell_X(t),\,\mathcal I_X(t),\,\nu_X\bigr),
 B_i=(\nu_i,q_i,\phi_i,\mathcal V_i),
 ```
 
-其中 $q_i$ 是边界类型，$\phi_i$ 是边界相位，$\mathcal V_i$ 是可形成关系的通道数。
+其中 $q_i$ 是边界类型， $\phi_i$ 是边界相位， $\mathcal V_i$ 是可形成关系的通道数。
 
 这正好符合“基本物质原子”的条件：
 
@@ -632,8 +632,8 @@ B_i=(\nu_i,q_i,\phi_i,\mathcal V_i),
 ```math
 X\longrightarrow
 \begin{cases}
-\varnothing, & \nu_X=0,\\
-B, & |\nu_X|=1,\\
+\varnothing, & \nu_X=0,\\[2pt]
+B, & |\nu_X|=1,\\[2pt]
 B_1\circ B_2\circ\cdots\circ B_N, & |\nu_X|=N.
 \end{cases}
 ```
@@ -891,7 +891,7 @@ X(t)=\bigl(\ell_X(t),\,\mathcal I_X(t),\,\nu_X\bigr),
 B_i=(\nu_i,q_i,\phi_i,\mathcal V_i),
 ```
 
-其中 $q_i$ 是边界类型，$\phi_i$ 是边界相位，$\mathcal V_i$ 是可形成关系的通道数。
+其中 $q_i$ 是边界类型， $\phi_i$ 是边界相位， $\mathcal V_i$ 是可形成关系的通道数。
 
 这正好符合“基本物质原子”的条件：
 
@@ -916,8 +916,8 @@ B_i=(\nu_i,q_i,\phi_i,\mathcal V_i),
 ```math
 X\longrightarrow
 \begin{cases}
-\varnothing, & \nu_X=0,\\
-B, & |\nu_X|=1,\\
+\varnothing, & \nu_X=0,\\[2pt]
+B, & |\nu_X|=1,\\[2pt]
 B_1\circ B_2\circ\cdots\circ B_N, & |\nu_X|=N.
 \end{cases}
 ```
@@ -1184,7 +1184,7 @@ R_{\rm BH}(t)=R_{\rm BH,0}b(t),
 - 黑洞缩得更快：黑洞相对于物质观察者变小。
 - 原子缩得更快：黑洞相对于物质观察者变大。
 
-第二种情况提供了通向“微观黑洞单元”的方向。但要成为基本物质，还需要说明它为什么能长期存在、为什么有稳定的状态和相互作用，以及为什么不会继续消失或分解。$sp^3$ 式结构则还需要四条等价的定向结合通道，这也不能从尺寸变化单独推出。
+第二种情况提供了通向“微观黑洞单元”的方向。但要成为基本物质，还需要说明它为什么能长期存在、为什么有稳定的状态和相互作用，以及为什么不会继续消失或分解。 $sp^3$ 式结构则还需要四条等价的定向结合通道，这也不能从尺寸变化单独推出。
 
 对于宇宙终局，新的推理允许一个更准确的表述：
 
@@ -1294,8 +1294,8 @@ D_{\rm obs}(t)=\frac{D_R}{\ell_0s(t)}.
 
 ```math
 \begin{aligned}
-\text{普通物质标尺}&:\quad \ell=\ell_0s,\\
-\text{黑洞边界尺度}&:\quad R=R_0s^2,\\
+\text{普通物质标尺}&:\quad \ell=\ell_0s,\\[2pt]
+\text{黑洞边界尺度}&:\quad R=R_0s^2,\\[2pt]
 \text{物质核心尺度}&:\quad \rho=\rho_0s^3.
 \end{aligned}
 ```
@@ -1357,9 +1357,9 @@ S,\quad P_x,\quad P_y,\quad P_z.
 
 ```math
 \begin{aligned}
-h_1&=\tfrac12(S+P_x+P_y+P_z),\\
-h_2&=\tfrac12(S+P_x-P_y-P_z),\\
-h_3&=\tfrac12(S-P_x+P_y-P_z),\\
+h_1&=\tfrac12(S+P_x+P_y+P_z),\\[2pt]
+h_2&=\tfrac12(S+P_x-P_y-P_z),\\[2pt]
+h_3&=\tfrac12(S-P_x+P_y-P_z),\\[2pt]
 h_4&=\tfrac12(S-P_x-P_y+P_z).
 \end{aligned}
 ```
@@ -1401,7 +1401,7 @@ I_4=\sum_a|h_a|^4\le16
 }
 ```
 
-其中 $\Omega$ 表示黑洞自旋引起的进动强度，$Q$ 表示四个通道强弱差异产生的方向性作用。
+其中 $\Omega$ 表示黑洞自旋引起的进动强度， $Q$ 表示四个通道强弱差异产生的方向性作用。
 
 当四个通道完全等价时，二阶方向性相互抵消，盘环稳定进动。
 
@@ -1439,16 +1439,16 @@ Q=\operatorname{diag}(q,-q,0),
 
 ```math
 \begin{gathered}
-\text{所有物质持续缩小}\\
-\Downarrow\\
-\text{观测宇宙持续膨胀}\\
-\Downarrow\\
-\text{物质核心进入单向边界}\\
-\Downarrow\\
-\text{黑洞型基本原子形成}\\
-\Downarrow\\
-sp^3\text{式四面体方向响应}\\
-\Downarrow\\
+\text{所有物质持续缩小}\\[2pt]
+\Downarrow\\[2pt]
+\text{观测宇宙持续膨胀}\\[2pt]
+\Downarrow\\[2pt]
+\text{物质核心进入单向边界}\\[2pt]
+\Downarrow\\[2pt]
+\text{黑洞型基本原子形成}\\[2pt]
+\Downarrow\\[2pt]
+sp^3\text{式四面体方向响应}\\[2pt]
+\Downarrow\\[2pt]
 \text{黑原子之间形成关系网络}
 \end{gathered}
 ```
