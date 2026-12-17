@@ -199,6 +199,12 @@ footer{font-size:12px;color:var(--muted);margin-top:12px;border-top:1px solid va
           <p class="explain">把全部物质都分给主黑洞和冷遗留物。第一条从标记数反推，第二条用残留光对应目标真空能反推。</p>
           <div id="timebars" role="img"></div>
           <p class="finding" id="vac"></p><p class="help" id="exposure"></p>
+          <details id="absorb">
+            <summary>如果把被吸收的光能转为冷物质</summary>
+            <p class="explain">单独试算本代的旧光。沿用质量、成分和祖先份额，本项固定无自转、无额外场质量。尺度因子从 2 到 100 期间将光能转入冷物质，反求让两只钟对齐的速率。</p>
+            <div id="conversion"></div>
+            <p id="leak" class="help"></p>
+          </details>
         </section>
         <section>
           <div class="sectionhead"><h2>原子外形从哪里来</h2></div>
@@ -322,7 +328,31 @@ const Aeon = (() => {
     if (!t.finite) return Infinity;
     return x1*t.load*4*g0/7*(10.75/g0)**(4/3);
   }
-  return Object.freeze({base,weights,generation,radiation,defaults});
+  // An independent inverse test with the same cold inventory. No mass field
+  // or primary spin in this branch. Absorption starts at a=2, stops at a=100.
+  function exchange(config={}) {
+    const s=base({...config,chi:0,f:1});
+    if(!s.finite)return {finite:false};
+    const start=2, stop=100, len=Math.log(stop/start);
+    const eps=photon/(rho0*c*c*start);
+    const gain=x=>eps*x/(1+x)*(-Math.expm1(-(1+x)*len));
+    const initial=Math.log(s.V);
+    if (initial<0 || s.a<=stop) return {finite:false};
+    let l=0,r=initial/len;
+    for(let i=0;i<64;i++){
+      const z=(l+r)/2;
+      if(z*len+4/3*Math.log1p(gain(z))<initial) l=z; else r=z;
+    }
+    const beta=(l+r)/2, survival=Math.exp(-beta*len), delta=gain(beta);
+    const sample=s.a*Math.cbrt(1+delta);
+    const after=T0*survival**.25/sample, before=T0/s.a, original=s.a;
+    const hStop=Hv*Math.sqrt(1+(rho0*c*c*(1+delta)/stop**3+photon*survival/stop**4)/vacuum);
+    const nOld=rho0*(1+delta)/(s.X*sample**3);
+    const power=s.input.mass*c*c/(3*s.tau*year);
+    const ceiling=vacuum*s.omega**2/nOld*hStop/(power*(1-stop/sample));
+    return {finite:true,beta,survival,delta,sample,after,before,original,ceiling};
+  }
+  return Object.freeze({base,weights,generation,radiation,exchange,defaults});
 })();
 if (typeof module!=="undefined" && typeof module.exports!=="undefined") module.exports=Aeon;
 </script>
@@ -431,6 +461,12 @@ if (typeof module!=="undefined" && typeof module.exports!=="undefined") module.e
     $("vac").innerHTML="若光子全部传递，旧背景光映出的真空能为目标的 "+num(b.V)+" 倍。"+
       (b.V>1?"这组条件不能同时成立。":"仍需核对其他来源。");
     $("exposure").innerHTML="若只允许部分能量留在自由光内，比例至多为 "+num(Math.min(1,1/b.V))+"。其余能量需要另有去向。";
+    const trial=Aeon.exchange(input);
+    $("conversion").innerHTML=trial.finite?'<table aria-label="独立的光能转换算例"><thead><tr><th>旧光</th><th>自由红移</th><th>加入转换</th></tr></thead><tbody>'+
+      [["取样温度 K",trial.before,trial.after],["保留份额",1,trial.survival],["尺度因子",trial.original,trial.sample]]
+      .map(([label,a,c])=>"<tr><th>"+label+"</th><td>"+fmt(a,5,narrow.matches)+"</td><td>"+fmt(c,5,narrow.matches)+"</td></tr>").join("")+
+      "</tbody></table>":"不在本项假设的转换时段内。";
+    $("leak").innerHTML=trial.finite?"冷质量增加约 "+pct(trial.delta)+"，所需吸收率约为膨胀率的 "+num(trial.beta)+" 倍。温度按光能密度折算。若关停后辐射到取样前，即使把全部预算让给新光，可留下的功率也至多为无自转黑体参照的 "+num(trial.ceiling)+" 倍。":"";
     $("scaleNote").innerHTML="视界跟随背景缩放，本代氢标记的投影半径为 "+num(b.mapped)+
       " m。玻尔半径比它大 "+num(b.ratio)+" 倍。";
     const max=Math.max(.125,b.neffLow,b.neffHigh)*1.05;

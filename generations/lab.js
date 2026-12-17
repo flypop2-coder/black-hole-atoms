@@ -96,6 +96,30 @@ const Aeon = (() => {
     if (!t.finite) return Infinity;
     return x1*t.load*4*g0/7*(10.75/g0)**(4/3);
   }
-  return Object.freeze({base,weights,generation,radiation,defaults});
+  // An independent inverse test with the same cold inventory. No mass field
+  // or primary spin in this branch. Absorption starts at a=2, stops at a=100.
+  function exchange(config={}) {
+    const s=base({...config,chi:0,f:1});
+    if(!s.finite)return {finite:false};
+    const start=2, stop=100, len=Math.log(stop/start);
+    const eps=photon/(rho0*c*c*start);
+    const gain=x=>eps*x/(1+x)*(-Math.expm1(-(1+x)*len));
+    const initial=Math.log(s.V);
+    if (initial<0 || s.a<=stop) return {finite:false};
+    let l=0,r=initial/len;
+    for(let i=0;i<64;i++){
+      const z=(l+r)/2;
+      if(z*len+4/3*Math.log1p(gain(z))<initial) l=z; else r=z;
+    }
+    const beta=(l+r)/2, survival=Math.exp(-beta*len), delta=gain(beta);
+    const sample=s.a*Math.cbrt(1+delta);
+    const after=T0*survival**.25/sample, before=T0/s.a, original=s.a;
+    const hStop=Hv*Math.sqrt(1+(rho0*c*c*(1+delta)/stop**3+photon*survival/stop**4)/vacuum);
+    const nOld=rho0*(1+delta)/(s.X*sample**3);
+    const power=s.input.mass*c*c/(3*s.tau*year);
+    const ceiling=vacuum*s.omega**2/nOld*hStop/(power*(1-stop/sample));
+    return {finite:true,beta,survival,delta,sample,after,before,original,ceiling};
+  }
+  return Object.freeze({base,weights,generation,radiation,exchange,defaults});
 })();
 if (typeof module!=="undefined" && typeof module.exports!=="undefined") module.exports=Aeon;

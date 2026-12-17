@@ -13,6 +13,7 @@ import json
 
 import clocks
 import field
+import exchange
 import constraints as tests
 from core import (G, HERE, ONE, ZERO, T0, H0_KM, MPC, OM, ETA, Y,
                   GMEV, GRE, Transfer, Hole, precise, mixture)
@@ -93,6 +94,8 @@ def results():
     block["ranges"] = {k:[min(i[k] for i in rows),max(i[k] for i in rows)] for k in rows[0]}
     block["holes"] = tests.hole_thresholds()
     block["growth"] = field.literal_growth()
+    block["conversion_bounds"] = [exchange.emission_bound(temperature_limit=D(s))
+                                  for s in ("1",".01",".0001")]
     block["external"] = [field.external(f=D(s)) for s in ("1",".5",".1",".01",".0001")]
     block["radii"] = radii.summary(radii.check())
     block["dark_radiation"] = {str(g):radiation_test(D(".5"),gr=g,gs=g) for g in (GRE,GMEV)}
@@ -112,6 +115,9 @@ def encode(x):
 
 def build():
     return {"history.csv":csv_rows(histories()),"memory.csv":csv_rows(comparisons()),
+            "exchange.csv":csv_rows(exchange.Layer(Transfer(load=D(d)),D(start),D(stop)).solve()
+                                     for d in (1,2,10)
+                                     for start,stop in ((2,10),(2,100),(2,10000),(100,10000))),
             "conditions.csv":csv_rows(row for d in (1,2) for row in clocks.choices(Transfer(load=D(d)))),
             "sensitivity.csv":csv_rows(corners()),"checks.json":encode(results())}
 

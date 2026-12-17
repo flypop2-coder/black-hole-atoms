@@ -54,7 +54,10 @@ const want=JSON.parse(r.stdout);
 assert.equal(want.length,jobs.length);
 for (const [i,j] of jobs.entries()){
   const b=A.base(j);
-  for(const [k,v] of Object.entries(want[i])) if(v!==-1)maxDelta(b[k],v,k,i);
+  const trial=A.exchange(j);
+  assert(trial.finite);
+  for(const [k,v] of Object.entries(want[i])) if(v!==-1)
+    maxDelta(k.startsWith("transfer_")?trial[k.slice(9)]:b[k],v,k,i);
   const l=A.generation(b,-1),p=A.generation(b,0),n=A.generation(b,1);
   for(const key of ['hot','age','bhMass','hawking','radius','evap','mapped','bohr','G','me','mu','alpha','weak','omega','Lambda'])
     maxDelta(l[key]*n[key],p[key]**2,"scaling "+key,i);

@@ -19,6 +19,7 @@ import memory as m
 import constraints as con
 import clocks
 import field
+import exchange
 import radii
 import tables
 from history import Scenario, constants
@@ -337,6 +338,79 @@ class Links(Check):
         for r in rows:
             self.assertTrue(D("5.46e69")<r["vacuum_ratio"]<D("6.23e69"))
             self.assertTrue(r["sample_age_yr"]*2<r["required_age_from_photons_yr"])
+
+
+class Exchange(Check):
+    def test_loss_gain_balance(self):
+        z=exchange.Layer()
+        v=z.solve()
+        beta=v["beta"]
+        for a in (D("1.8"),D(3),D(80),D(120)):
+            w=z.state(a,beta)
+            rate=beta if z.start<a<z.stop else ZERO
+            h=D("1e-20")
+            p=z.state(a*h.exp(),beta)
+            n=z.state(a*(-h).exp(),beta)
+            self.close((p["dust"]-n["dust"])/(2*h),-3*w["dust"]+rate*w["photons"],"1e-33")
+            self.close((p["photons"]-n["photons"])/(2*h),-(4+rate)*w["photons"],"1e-33")
+        self.close(exchange.minus_expm1(D("1e-50")),D("1e-50"),"1e-48")
+
+    def test_inverse(self):
+        for d in (1,2,10):
+            z=exchange.Layer(Transfer(load=D(d)))
+            for a,b in ((2,10),(2,100),(2,10000),(100,10000),(1,1000000)):
+                layer=replace(z,start=D(a),stop=D(b))
+                v=layer.solve()
+                self.close(v["ratio_after"],ONE,"1e-63")
+                self.close(v["photon_scale"],v["number_scale"])
+                self.assertTrue(v["depth_min_any_history"]<v["depth"]<v["depth_max_any_history"])
+                self.assertTrue(0<v["mass_gain_ratio"]<v["epsilon"])
+                self.assertTrue(v["elapsed_low_yr"]<v["elapsed_high_yr"])
+                self.close(v["dust_J_m3"],layer.pair.evaluate()["old_dust_J_m3"])
+                self.close(v["initial_count_per_m3"],layer.pair.evaluate()["n_old_per_m3"]*v["number_scale"]**3)
+                self.assertGreater(v["passive_thermal_min_fraction"],v["survival"])
+                self.assertLess(v["emission_fraction_ceiling"],D("1e-33"))
+
+    def test_benchmark(self):
+        v=exchange.Layer().solve()
+        self.close(v["beta"],D("41.063393505452"),"1e-13")
+        self.close(v["survival"],D("1.71603506551524e-70"),"1e-13")
+        self.assertTrue(v["elapsed_low_yr"]<D("332512359713")<v["elapsed_high_yr"])
+        self.close(v["thermal_entropy_per_marker_kB"],D("1.10059e62"),"1e-5")
+        self.close(v["emission_fraction_ceiling"],D("1.46222731256e-37"),"1e-10")
+
+    def test_bound(self):
+        upper=exchange.emission_bound()
+        self.close(upper["power_fraction_upper"],D("2.07901e-23"),"1e-6")
+        self.close(upper["time_upper_s"],D("4.75889e-6"),"1e-6")
+        for f in map(D,("1",".01",".0001")):
+            ref=exchange.emission_bound(temperature_limit=f)
+            for j in range(12):
+                t=Transfer(Hole(ref["critical_mass_kg"]*(D(".1")**j)/D(j+1)),load=D(j+1))
+                light=con.hawking_source(t)
+                self.assertLessEqual(light["allowed_by_vacuum_J"]/light["schwarz_power_W"],
+                                     ref["time_upper_s"]*(1+D("1e-60")))
+
+    def test_other_rulers(self):
+        base=exchange.Layer().solve()
+        for i in (-3,-1,0,1):
+            link=Scenario(step=D(".5")).link(i)
+            v=exchange.Layer(link).solve()
+            for k in ("beta","number_scale","photon_scale","depth","emission_fraction_ceiling",
+                      "thermal_entropy_per_marker_kB","survival"):
+                self.close(base[k],v[k])
+            self.close(base["elapsed_low_yr"]*D(".5")**i,v["elapsed_low_yr"])
+            self.close(base["sample_energy_T_K"],v["sample_energy_T_K"]*D(".5")**i)
+
+    def test_invalid(self):
+        self.assertRaises(ValueError,exchange.Layer,Transfer(),D(2),D(1))
+        self.assertRaises(ValueError,exchange.Layer,Transfer(Hole(spin=ONE)))
+        self.assertRaises(ValueError,exchange.transfer_rate,D(".9"),ONE,ONE)
+        self.assertEqual(exchange.transfer_rate(ONE,ONE,ONE),ZERO)
+        self.assertRaises(ValueError,exchange.Layer(stop=D("1e11")).solve)
+        self.assertRaises(ValueError,exchange.emission_bound,Transfer(),D(2))
+        self.assertRaises(ValueError,exchange.emission_bound,Transfer(),D(".5"),ONE)
+        self.assertRaises(ValueError,exchange.fraction,-ONE,ONE)
 
 
 class Geometric(Check):

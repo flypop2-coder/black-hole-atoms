@@ -12,7 +12,7 @@
 
 **上一代的一个黑洞对应本代的一个原子，本代的黑洞才对应下一代的原子。** 在这条时间线上，能否看出更早的宇宙留下了多少物质？又能否由本代的数据唯一计算相邻两代的温度、大小、寿命和常数？
 
-[读完整计算](generations/README.md) · [14 页图解](output/pdf/black-hole-atoms-generations-zh.pdf) · [五代的数值和常数表](generations/history.csv) · [118 种元素的尺寸检验](generations/sizes.md) · [下载项目后打开的计算页](generations/index.html)
+[读完整计算](generations/README.md) · [16 页图解](output/pdf/black-hole-atoms-generations-zh.pdf) · [五代的数值和常数表](generations/history.csv) · [118 种元素的尺寸检验](generations/sizes.md) · [下载项目后打开的计算页](generations/index.html)
 
 先追溯上上上代。若相邻两批独立冷物质的贡献依次减半，无穷多代的总量是第一份的两倍。上一代占 50%，上上代占 25%，上上上代单独占 12.5%，更早各代合计再占 12.5%。若每一代都另留同量且永久不减，正质量之和会发散。已落入主黑洞的物质只计一次。**同一份记录可以永久延续，不必每代都多出一份质量。** [无限多代的推导与例外](generations/memory.md)
 
@@ -40,6 +40,8 @@
 **这一组规则不能全部成立。** 即使把本代全部物质都分给这些黑洞和独立遗留物，由数量推回的取样年龄约为 3463 亿年。若原来的背景光自由传播，并按倒数映射产生指定的新真空能，要求的年龄却约为 1.05 万亿年。按前一个时间取样，残光对应的真空能约为目标的 $`5.83\times10^{69}`$ 倍。改变整套单位无法缩小这个比值。[消去自由质量后的必要上界](generations/closure.md)
 
 这给祖先物质的解释增加了具体要求。光、独立冷质量、场中的守恒记录可以有不同的命运。若让[原始场贡献一半质量](generations/field.md)，可以得到与冷质量翻倍几乎相同的热端温度，却仍无法消除旧光的矛盾。若让[额外辐射](generations/limits.md)继续传递，它的退耦时机也会改变允许的份额。
+
+**若原始场把残光转给冷物质，又会怎样？** [给出一套守恒的能量转移规则](generations/exchange.md)后，可以反推出让两种计时一致的吸收率。本代标尺算例中，冷端取样时的等效光温度随之从 1.47 × 10⁻⁸ K 降至 5.33 × 10⁻²⁶ K。普通黑洞被动吸热无法解释整个过程，还需安置光熵并限制后来发出的辐射。[12 组独立条件解](generations/exchange.csv)
 
 能否直接把视界缩成原子外形？对氢-1，即使无自转且只留一代，投影半径也比玻尔半径小约 $`6.39\times10^{43}`$ 倍。若放开各前身的自旋并另设全表通用放大倍数，对照 80 种元素的 250 个标稳定核素，最多符合其中 86 条。这个反例针对特定几何映射。外围模式仍要另求束缚长度和作用机制。[全表数值](generations/envelopes.csv) · [怎样复核](generations/reproduce.md)
 
@@ -498,7 +500,7 @@ python3 -m venv .venv
 
 | 专题 | 文档、计算与数据 |
 |---|---|
-| [前后两代与遗留物](generations/README.md) | [14 页图解](output/pdf/black-hole-atoms-generations-zh.pdf) · [常数](generations/scales.md) · [时间与温度](generations/clocks.md) · [原始场](generations/field.md) · [残光](generations/closure.md) · [118 种元素的尺寸](generations/sizes.md) |
+| [前后两代与遗留物](generations/README.md) | [16 页图解](output/pdf/black-hole-atoms-generations-zh.pdf) · [常数](generations/scales.md) · [时间与温度](generations/clocks.md) · [原始场](generations/field.md) · [残光](generations/closure.md) · [能量转移](generations/exchange.md) · [118 种元素的尺寸](generations/sizes.md) |
 | [证据与反例](bridge/README.md) | [24 页续篇](output/pdf/black-hole-atoms-evidence-zh.pdf) · [118 行对照](bridge/catalogue.md) · [盘与翻转](bridge/disk.md) · [原子占用](bridge/exceptions.md) · [同位素](bridge/masses.md) · [作用与惯性](bridge/forces.md) · [跨代身份](bridge/origin.md) |
 | [黑洞成为下一代的原子](elements/README.md) | [118 种元素](elements/atlas.md) · [自转与冷却](elements/formation.md) · [七个周期的推导](elements/mechanism.md) · [光谱项和分子](elements/properties.md) · [反例与上限](elements/checks.md) · [来源和复算](elements/sources.md) |
 | [五个单元的两种稳定排列](cluster/README.md) | [反冲公式](cluster/derivation.md) · [四面体证明](cluster/proof.md) · [惯性反馈](cluster/feedback.md) · [损耗和噪声](cluster/noise.md) · [格点数据](cluster/lattice.csv) · [轨迹](cluster/joint.csv) |

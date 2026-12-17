@@ -332,6 +332,29 @@
     "years_upper": "5.374657118544515E+11",
     "required_three_minus_u_for_H": "4.697074189396655E-44"
   },
+  "conversion_bounds": [
+    {
+      "temperature_fraction": "1.000000000000000E+0",
+      "span": "5.000000000000000E-1",
+      "critical_mass_kg": "1.200660908549349E+35",
+      "time_upper_s": "4.758887896332830E-6",
+      "power_fraction_upper": "2.079010303515518E-23"
+    },
+    {
+      "temperature_fraction": "1.000000000000000E-2",
+      "span": "5.000000000000000E-1",
+      "critical_mass_kg": "1.200660908549349E+31",
+      "time_upper_s": "4.758887896332830E-12",
+      "power_fraction_upper": "2.079010303515518E-29"
+    },
+    {
+      "temperature_fraction": "1.000000000000000E-4",
+      "span": "5.000000000000000E-1",
+      "critical_mass_kg": "1.200660908549349E+27",
+      "time_upper_s": "4.758887896332830E-18",
+      "power_fraction_upper": "2.079010303515518E-35"
+    }
+  ],
   "external": [
     {
       "cold_share": "1.000000000000000E+0",

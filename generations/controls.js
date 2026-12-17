@@ -103,6 +103,12 @@
     $("vac").innerHTML="若光子全部传递，旧背景光映出的真空能为目标的 "+num(b.V)+" 倍。"+
       (b.V>1?"这组条件不能同时成立。":"仍需核对其他来源。");
     $("exposure").innerHTML="若只允许部分能量留在自由光内，比例至多为 "+num(Math.min(1,1/b.V))+"。其余能量需要另有去向。";
+    const trial=Aeon.exchange(input);
+    $("conversion").innerHTML=trial.finite?'<table aria-label="独立的光能转换算例"><thead><tr><th>旧光</th><th>自由红移</th><th>加入转换</th></tr></thead><tbody>'+
+      [["取样温度 K",trial.before,trial.after],["保留份额",1,trial.survival],["尺度因子",trial.original,trial.sample]]
+      .map(([label,a,c])=>"<tr><th>"+label+"</th><td>"+fmt(a,5,narrow.matches)+"</td><td>"+fmt(c,5,narrow.matches)+"</td></tr>").join("")+
+      "</tbody></table>":"不在本项假设的转换时段内。";
+    $("leak").innerHTML=trial.finite?"冷质量增加约 "+pct(trial.delta)+"，所需吸收率约为膨胀率的 "+num(trial.beta)+" 倍。温度按光能密度折算。若关停后辐射到取样前，即使把全部预算让给新光，可留下的功率也至多为无自转黑体参照的 "+num(trial.ceiling)+" 倍。":"";
     $("scaleNote").innerHTML="视界跟随背景缩放，本代氢标记的投影半径为 "+num(b.mapped)+
       " m。玻尔半径比它大 "+num(b.ratio)+" 倍。";
     const max=Math.max(.125,b.neffLow,b.neffHigh)*1.05;

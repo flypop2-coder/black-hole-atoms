@@ -10,6 +10,7 @@
 python3 generations/history.py --depth 1 --index -1 0 1
 python3 generations/history.py --depth 3 --q 0.5 --index -1 0 1
 python3 generations/history.py --depth inf --q 0.5 --step 0.5 --index -3 -2 -1 0 1
+python3 generations/exchange.py --start 2 --stop 100 --q 0.5
 ```
 
 `--mass` 指本代主黑洞质量，单位 kg。`--spin` 为无量纲 Kerr 自旋，`--q` 为折算后的独立冷物质代际系数，`--depth` 从每次交接向前追溯的代数，`--step` 为长度和时间每代相乘的因子。有限深度是每次交接都使用同样长度的历史窗口。`--helium` 是分给氦的重子比例，`--extra` 是退出时新侧的额外辐射与普通热浴能量比，`--g` 同时设置热能和熵的自由度。更一般的配置可传给 [Transfer](core.py)。`--digits` 控制小数点后的位数。
@@ -23,6 +24,7 @@ python3 generations/history.py --depth inf --q 0.5 --step 0.5 --index -3 -2 -1 0
 | [core.py](core.py) · [history.py](history.py) · [history.csv](history.csv) | 热方程、各代常数和时间。3 套尺度、4 种历史、5 个年代，共 60 行 |
 | [memory.py](memory.py) · [memory.csv](memory.csv) | 12 组保留率，含相位、统计、远古份额和额外辐射 |
 | [clocks.py](clocks.py) · [conditions.csv](conditions.csv) | 两种总份数、六种质量选择与双视界温差 |
+| [exchange.py](exchange.py) · [exchange.csv](exchange.csv) | 3 种冷质量份数与 4 种吸收区间，反求转换率与逃逸辐射上限 |
 | [field.py](field.py) · [constraints.py](constraints.py) · [checks.json](checks.json) | 独立原始场、光子计数、熵、温度、无量纲常数响应和限制 |
 | [tables.py](tables.py) · [sensitivity.csv](sensitivity.csv) | 数值表和六个输入的 64 种高低端组合 |
 | [radii.py](radii.py) · [envelopes.csv](envelopes.csv) | 118 个元素的质量和视界投影上界，99 个元素有表列半径 |
@@ -43,8 +45,8 @@ python3 generations/reader.py --check
 node generations/check.mjs python3
 ```
 
-- 28 项标准库测试包括 128 对随机背景、与[原交接计算](../aeons/model.py)的低温和高温比较、两种积分、变量换算、温度反解、光子不等式、退化参数、端点排序和暴力枚举。
-- 网页测试使用 Node.js。用 412 组输入对比 Python 与 JavaScript 的结果，遍历 8,008 组代数和保留率，包含发散点。页面中的原始场参数按[独立外场分支](field.md)进入温度和投影，旧时钟忽略极小的外场背景修正。辐射条形图独立试用 1% 输入，没有再把它加进主模型。
+- 34 项标准库测试包括 128 对随机背景、与[原交接计算](../aeons/model.py)的低温和高温比较、两种积分、变量换算、温度反解、光子不等式、退化参数、光能移入冷物质的守恒检验、端点排序和暴力枚举。
+- 网页测试使用 Node.js。用 412 组输入对比 Python 与 JavaScript 的结果，遍历 8,008 组代数和保留率，包含发散点。页面中的原始场参数按[独立外场分支](field.md)进入温度和投影，旧时钟忽略极小的外场背景修正。辐射条形图独立试用 1% 输入，没有再把它加进主模型。吸收对照单独采用无自转、无额外场质量和固定的转换区间。
 - 从根目录运行 `python3 verify.py --web` 会连同原项目一并检查。若要更新输出，把 `tables.py` 或 `site.py` 的 `--check` 换成 `--write`。普通检查不改文件。
 
 ### 可选的独立数值方法
@@ -55,7 +57,7 @@ python3 -m venv .venv
 .venv/bin/python generations/independent.py --count 4096
 ```
 
-[独立程序](independent.py)从两侧总能量和数密度建立残差，以对数能量求根。热端从旧侧的真空、尘埃和场直接求积分，冷端积分 $`d\ln a/H`$ ，每十组再反求一次等温质量。沿用相同的假设，避免复用主求根式和年龄级数。固定随机种子 629112。在 Python 3.12.11、SciPy 1.18.1、NumPy 2.5.5 上对 4,096 组输入，最大相对差约 $`3.15\times10^{-14}`$ ，检查阈值 $`3\times10^{-11}`$ 。这是计算一致性，不能代替物理验证。
+[独立程序](independent.py)从两侧总能量和数密度建立残差，以对数能量求根。热端从旧侧的真空、尘埃和场直接求积分，冷端积分 $`d\ln a/H`$ ，每十组再反求一次等温质量。沿用相同的假设，避免复用主求根式和年龄级数。固定随机种子 629112。在 Python 3.12.11、SciPy 1.18.1、NumPy 2.5.5 上对 4,096 组输入，最大相对差约 $`3.15\times10^{-14}`$ ，检查阈值 $`3\times10^{-11}`$ 。还用 SciPy 的 DOP853 方法独立演化旧光、冷物质和时钟，12 组转移的最大相对残差约为 4.12 × 10⁻¹³。这是计算一致性，不能代替物理验证。
 
 ## 输入版本和来源
 

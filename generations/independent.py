@@ -7,13 +7,14 @@ from decimal import Decimal as D
 from math import exp, sqrt, pi, log
 from random import Random
 
-from scipy.integrate import quad
+from scipy.integrate import quad, solve_ivp
 from scipy.optimize import brentq
 
 from core import C, HBAR, KB, YEAR, OM
 import constraints
 import clocks
 import field
+from exchange import Layer
 from history import Scenario
 
 c,h,k,yr,om=map(float,(C,HBAR,KB,YEAR,OM))
@@ -59,6 +60,47 @@ def calc(t,f=1.0):
     return e/k,age,ratio,old_age,present/a
 
 
+def exchange_ode():
+    """Dimensionless old energy equations in log(a), including elapsed time."""
+    peak=0
+    for start,stop in ((2,10),(2,100),(2,10000),(100,10000)):
+        for d in (D(1),D(2),D(10)):
+            pair=Scenario(q=1-1/d).link(0)
+            layer=Layer(pair,D(start),D(stop))
+            x=layer.solve()
+            old=pair.hole.world
+            rho,_,u0=constraints.old_inventory(old)
+            a,b=log(start),log(stop)
+            ud,uv=float(u0/(rho*C*C)),float(u0/old.vacuum)
+            dv=float(rho*C*C/old.vacuum)
+            init=quad(lambda l:1/sqrt(1+dv*exp(-3*l)+uv*exp(-4*l)),0,a)[0]
+            beta=float(x["beta"])
+
+            def ode(l,state):
+                # g=ln(u/u0); m=ln(d/d0); tau=H_vac*(t-t0).
+                g,m,_=state
+                return [-4-beta,-3+beta*ud*exp(g-m),1/sqrt(1+dv*exp(m)+uv*exp(g))]
+            y=solve_ivp(ode,(a,b),[-4*a,-3*a,init],method="DOP853",
+                        rtol=2e-13,atol=3e-15,max_step=(b-a)/80)
+            if not y.success:
+                raise ArithmeticError(y.message)
+            g,m,tau=y.y[:,-1]
+            mu,ph=exp(m+3*b),exp(g+4*b)
+            t_end=log(float(x["number_scale"]))
+            tau+=quad(lambda l:1/sqrt(1+dv*mu*exp(-3*l)+uv*ph*exp(-4*l)),b,t_end)[0]
+            elapsed=tau/(float(old.h_vac)*yr)
+            if not float(x["elapsed_low_yr"])<elapsed<float(x["elapsed_high_yr"]):
+                raise ArithmeticError("clock interval")
+            peak=max(peak,residual(mu,1+float(x["mass_gain_ratio"])),
+                     residual(ph,float(x["survival"])),
+                     abs(float(x["initial_vacuum_ratio"])*ph/mu**(4/3)-1))
+            if (start,stop,d)==(2,100,2):
+                print("exchange reference interval, years:",format(elapsed,".12g"))
+    print("12 exchange histories; peak relative residual:",format(peak,".4g"))
+    if peak>=2e-10:
+        raise ArithmeticError("exchange integration")
+
+
 def run(count):
     rng=Random(629112)
     errors={}
@@ -95,6 +137,7 @@ def run(count):
         print(f"{key:20s} {error:.4g}")
     if max(errors.values())>=3e-11:
         raise ArithmeticError("independent check failed")
+    exchange_ode()
 
 
 if __name__=="__main__":

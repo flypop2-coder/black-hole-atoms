@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 
 from history import Scenario
+from exchange import Layer
 import field
 import memory
 
@@ -32,8 +33,12 @@ def oracle(job):
     v=t.evaluate()
     y=field.external(t,D(job["f"]))
     row=c.row(0)
+    trial=Layer(Scenario(mass=c.mass,q=c.q,depth=c.depth,helium=c.helium).link(0)).solve()
     weights={k:float(memory.relative(c.q,i,c.depth)) for i,k in enumerate(["first","second","third"],1)}
     return {k:float(r) for k,r in dict(**weights,load=t.load,T=y["exit_K"]*c.step,age=y["age_s"]/c.step,
+            transfer_beta=trial["beta"],transfer_delta=trial["mass_gain_ratio"],
+            transfer_sample=trial["number_scale"],transfer_after=trial["sample_energy_T_K"],
+            transfer_survival=trial["survival"],transfer_ceiling=trial["emission_fraction_ceiling"],
             omega=y["omega"]/c.step,TH=row["hawking_K"],RA=row["radius_area_m"],
             tau=row["schwarz_evap_ref_yr"],Tde=row["vacuum_T_K"],V=y["radiation_vacuum_ratio"],
             mapped=y["projected_H_m"]/c.step,a0=row["bohr_m"],

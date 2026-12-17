@@ -58,7 +58,7 @@ figcaption{font-size:9.3pt;color:var(--dim);margin-top:1.6mm}
 .refs{font-size:9.7pt}
 p.eq{font-family:Georgia,Arial,"PingFang SC",sans-serif;font-size:12.7pt}
 .nowrap{white-space:nowrap}
-.toc a{padding:2.25mm .8mm}
+.toc a{padding:1.3mm .8mm}
 #p6 td,#p6 th{padding:1.22mm 1.9mm}
 #p7 td,#p7 th{padding:1.5mm 1.9mm}
 #p11 td,#p11 th{padding:1.18mm 1.9mm}
@@ -67,4 +67,7 @@ p.eq{font-family:Georgia,Arial,"PingFang SC",sans-serif;font-size:12.7pt}
 #p1 figure{margin:8mm 0}
 #p1 h1{font-size:41pt}
 #p1 .hint{margin-top:14mm}
-#p14 td,#p14 th{padding:2.8mm 2mm}
+#p16 td,#p16 th{padding:2.8mm 2mm}
+#p15 .facts b{font-size:16pt}
+#p14 td,#p14 th{padding:1.65mm 1.9mm}
+#p14 h3,#p15 h3{margin:3.5mm 0 1mm}

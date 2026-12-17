@@ -24,7 +24,7 @@ WORK = ROOT/"tmp"/"pdfs"
 PDF = ROOT/"output"/"pdf"/"black-hole-atoms-generations-zh.pdf"
 HOME = "https://github.com/flypop2-coder/black-hole-atoms"
 DOC = HOME+"/blob/main/generations/"
-COUNT = 14
+COUNT = 16
 GREEN,RUST,INK,PALE = "#006957","#ae4818","#143039","#dae7e5"
 
 
@@ -87,6 +87,8 @@ INDEX=[
     ("黑洞的大小与原子外形","氢、氧、金和全表检验"),
     ("让条件选择质量","六种取法与哈勃球计数"),
     ("原始场和自由辐射","固定质量与额外辐射两项检验"),
+    ("旧光去了哪里","带能量转移的两种时钟"),
+    ("算完吸收还要算发射","熵预算与辐射的必要上限"),
     ("数据与复算","来源、校准、程序和限制"),
 ]
 
@@ -100,7 +102,7 @@ def rect(x,y,width,height,col):
 
 
 def frame(i,lead,content,*refs):
-    group="遗留物" if i<5 else "热端与常数" if i<9 else "联合检验" if i<14 else "附录"
+    group="遗留物" if i<5 else "热端与常数" if i<9 else "联合检验" if i<16 else "附录"
     return sheet(i,group,INDEX[i-1][0],lead,content+(sources(*refs) if refs else ""))
 
 
@@ -158,7 +160,7 @@ def cover():
 def contents():
     rows="".join(f'<a href="#p{i}"><em>{i:02}</em><b>{title}</b><span>{short}</span></a>'
                   for i,(title,short) in enumerate(INDEX,1) if i>=3)
-    return frame(2,"先读第 6 页的结果，再读第 9 页的反例。每页下方的“目录”可返回这里。",
+    return frame(2,"先看第 6 页的结果，再比较第 9 与 14 页的两只钟。点各页底部的“目录”可返回。",
                  '<div class="toc">'+rows+'</div><h3>三种不同的确定性</h3>'
                  +paragraph("<b>输入</b>　把本代观测、标尺和一组未测的传递参数写入模型。")
                  +paragraph("<b>推论</b>　求正根、总和、最大份额和必要上界。可独立复算。")
@@ -426,8 +428,51 @@ def new_field():
         ("观测分析，式 5","https://arxiv.org/pdf/2603.13226#page=4"))
 
 
+
+def conversion():
+    with (HERE/"exchange.csv").open(encoding="utf8") as f:
+        data=[x for x in csv.DictReader(f) if D(x["load"])==2]
+    rows=[(int(D(x["start"])),int(D(x["stop"])),nfmt(x["beta"],6),nfmt(x["mass_gain_ratio"]))
+          for x in data]
+    return frame(14,"第 9 页的两只钟能否重新对上？试着让一段时间内被吸收的光能全部转入无压冷物质。重算初始预算，每个标记最后的总质量保持不变。",
+        '<h3>一边失去的能量，另一边必须收到</h3>'
+        +paragraph("把旧光能量密度记作 u，冷物质的静能密度记作 d，转换速率设为膨胀率 H 的 β 倍。取尺度因子的自然对数作时间变量，撇号代表对它求导。")
+        +eq("u′ + 4u = -βu　　　 d′ + 3d = βu")
+        +paragraph("两式相加时转移项消失，光子因膨胀红移的损失另算。转换只能发生在取样面以前。要求剩下的光恰好给出目标真空，再用新的冷质量密度计数，每个指定时段都有唯一的正速率解。")
+        +table(["开启尺度","关闭尺度","反推的 β","共动冷质量增幅"],rows,"numbers")
+        +'<p class="note">沿用第 6 页中列。以参照时刻的尺度因子为 1。这里的开启与关闭尺度是人为选择。</p>'
+        +'<h3>取第二行，从尺度 2 开启，到 100 关闭</h3>'
+        +paragraph("把通常红移扣除后，光保留约 1.716 × 10<sup>-70</sup> 的能量。因为开始时光所占比例很低，即使光几乎全被吸收，冷物质预算也仅多出约 0.00844%。")
+        +table(["本代标尺，按数量取样","自由红移","加上转换"],[
+          ("取样尺度","1.850196 × 10⁸","1.850248 × 10⁸"),
+          ("剩余光等效温度 K","1.47308 × 10<sup>-8</sup>","5.33144 × 10<sup>-26</sup>"),
+          ("残光对应真空能与目标之比","5.82804 × 10<sup>69</sup>","1")],"numbers")
+        +warning("两只钟从本代参照时刻再走约 3325 亿年就能同时对上。这个吻合用到了反求的速率。只要新辐射继续进入同一批光，结果就会改变。"),
+        ("守恒方程和严格时间上下界","exchange.md"),("12 组解","exchange.csv"))
+
+
+def leakage():
+    return frame(15,"吸收能把能量预算配平。若把吸收者认作普通黑洞，还要检查热流方向、消失的光熵和关闭吸收之后新发出的光。",
+        '<h3>一个更热的黑洞能否被动吸光</h3>'
+        +paragraph("若光一直处在黑体平衡，且只有它和黑洞两种热力学对象，正热量从光子转给黑洞时，总熵不下降要求背景光温度至少与黑洞温度一样高。")
+        +facts(("9.86 × 10<sup>-20</sup> K","转换关闭前的等效光温度"),
+               ("1.23 × 10<sup>-3</sup> K","同质量黑洞的温度"),
+               ("1.10 × 10<sup>62</sup>","每标记转出光熵，单位 k<sub>B</sub>"))
+        +paragraph("接近关闭时，两种温度的次序已相反。若由原始场主动完成转换，它如何做功，转走的熵存在哪里？只写一个能量转移率，还回答不了这两个问题。")
+        +'<h3>把全部可用预算让给新发出的光</h3>'
+        +paragraph("再做一次偏宽松的检验。把初始残光取零。假定关闭吸收后黑洞向外发射，光只受宇宙红移，取样前恢复无源传播。若有效功率维持到取样面附近，会有下列差距。")
+        +table(["第 14 页的第二组质量和转换时段","每标记能量 J"],[
+            ("目标真空允许的全部自由光","2.881 × 10<sup>-39</sup>"),
+            ("按理想无自转黑体功率计算的累积下限","1.970 × 10<sup>-2</sup>")],"numbers")
+        +eq("可保留下来的功率 ≤ 1.463 × 10<sup>-37</sup> × 理想黑体参照功率")
+        +paragraph("还能消去特定质量。若发射覆盖的尺度因子跨度至少是取样尺度的一半，膨胀率不超过参照时刻的值，热端不超过普朗克温度，则本组输入下这个比例仍不超过约 2.08 × 10<sup>-23</sup>。")
+        +warning("此界限只针对交接前最后恢复自由红移的辐射。若仍存在源、持续吸收或完全不同的场动力学，就要重新推导光与真空的对应。"),
+        ("无自转功率界限","exchange.md"),("反求速率","exchange.py"),
+        ("独立微分方程积分","independent.py"))
+
+
 def references():
-    return frame(14,"想改变假设，先打开项目中的离线页。想检查表中数字，可以从同一组输入重新生成各张表。下列绿色文字链接至资料和代码。",
+    return frame(16,"想改变假设，先打开项目中的离线页。想检查表中数字，可以从同一组输入重新生成各张表。下列绿色文字链接至资料和代码。",
         table(["使用哪一项","如何复核"],[
             ("本代常数",link("NIST CODATA","https://physics.nist.gov/cuu/Constants/")+"　"+
                      link("SI 定义常数","https://www.bipm.org/en/measurement-units/si-defining-constants")),
@@ -446,13 +491,13 @@ def references():
         +'<h3>哪些量还无法从本代决定</h3>'
         +paragraph("即使准确知道热端温度，单独的前身质量与遗留份额仍有乘积歧义。即使知道两个时代常数的数值关系，若只改变了单位，局域实验仍不能区分。若要识别一个遥远祖先，还需要有年代信息的可读记录。")
         +paragraph("要把一组条件解变成具体预测，至少要有独立的跨代标尺、质量分布、不同载体的传递规则，以及一次可观测而且能与其他来源区分的物理效应。")
-        +'<p class="quote">最紧迫的检验是找出一条守恒的转换规律，在保留足够多标记的同时，解释旧光去了哪里。</p>'
+        +'<p class="quote">能量守恒能让两只钟同时对上。仍需独立解释转移率、熵的去向和新辐射的命运。</p>'
         +'<p class="note">假说与项目归属为 flypop2-coder。原创文字和图示采用 CC BY 4.0，程序采用 Apache-2.0。外部数据和文献遵循各自的许可。数值核对至 2026 年 12 月。</p>')
 
 
 def document():
     pages=[cover(),contents(),heritage(),lasting(),hot(),neighbors(),scales(),temperatures(),
-           clocks_page(),price(),size_page(),choices(),new_field(),references()]
+           clocks_page(),price(),size_page(),choices(),new_field(),conversion(),leakage(),references()]
     if len(pages)!=COUNT or any(f'id="p{i}"' not in s for i,s in enumerate(pages,1)):
         raise ValueError("page order")
     css=(HERE/"reader.css").read_text(encoding="utf8")
@@ -502,7 +547,7 @@ def finalize(raw,output):
     for i in range(1,COUNT+1):
         category = sum(1 for j in parts if j<=i)-1
         pdf.setFillColor(HexColor(GREEN if i<=8 else RUST))
-        pdf.rect(width-6,height-70-53*category,6,32,stroke=0,fill=1)
+        pdf.rect(width-6,height-70-46*category,6,32,stroke=0,fill=1)
         pdf.setFillColor(HexColor(PALE))
         pdf.rect(45,57,width-88,1.4,stroke=0,fill=1)
         pdf.setFillColor(HexColor(GREEN))
