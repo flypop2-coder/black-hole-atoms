@@ -24,6 +24,7 @@ CHECKS = [
     ("bridge/disk.py",),
     ("bridge/tumble.py",),
     ("bridge/attitude.py",),
+    ("bridge/coherent.py", "--check"),
     ("bridge/certificate.py",),
     ("bridge/neutral.py",),
     ("bridge/ions.py",),

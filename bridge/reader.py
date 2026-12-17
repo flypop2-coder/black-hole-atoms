@@ -31,7 +31,7 @@ HOME = "https://github.com/flypop2-coder/black-hole-atoms"
 DOC = HOME+"/blob/main/bridge/"
 NIST = "https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html"
 MASS = "https://www-nds.iaea.org/amdc/"
-COUNT = 23
+COUNT = 24
 GREEN,RUST,INK,PALE = "#006957","#ae4818","#143039","#dae7e5"
 
 
@@ -125,7 +125,7 @@ def contents():
               (15,"极冷末期与极热开端"),(16,"逐元素检验，氢至氩"),
               (17,"钾至氪"),(18,"铷至氙"),
               (19,"铯至镱"),(20,"镥至氡"),
-              (21,"钫至锘"),(22,"铹至鿫"),(23,"资料与复核")]
+              (21,"钫至锘"),(22,"铹至鿫"),(23,"编号与方向能否同时保留"),(24,"资料与复核")]
     return sheet(2,"阅读路线","把三个方向分开验证",
         "从一个黑洞选出序号，给序号求占用，再由物质性质反查来源。"
         "其中一条路走通，不保证另外两条成立。",
@@ -517,8 +517,32 @@ def catalogue(data):
             "atlas")
 
 
+def compatibility():
+    picked = [r for r in build.rows("alignment.csv") if int(r["u"]) in (1,6,8,79,118)]
+    display = [(r["u"],r["equatorial"],r["mean_f"],r["mean_g"],
+                r["mean_g_near_flip"],r["max_mean_with_f_moments"]) for r in picked]
+    return sheet(23,"07　回到出发点","编号与方向能否同时保留",
+        "把第 4 页的整数选择和第 6 页的转动放在同一条环上。让激发的角动量沿环法线，驱动始终绕一根空间固定轴。",
+        '<h3>随时重选，能否保住 8</h3>'
+        '<p>用 s 表示法线与驱动轴的夹角余弦。改变倾角后，角动量沿驱动轴的投影也变了。'
+        '只修改这个投影，保持环尺度 u 和驱动速度 β 不变。</p>'
+        '<p class="eq">F(m, s) = √(u² + m²) − β s m</p>'
+        '<p>要保留到 f，法线的绝对投影必须有时不超过约 0.340，有时至少达到约 0.861。'
+        '跨度至少 2.53 倍。要让同一个不小于 2 的编号始终是最低项，允许的跨度却小于 5/3。'
+        '两者矛盾。若到达零投影，最低项直接退到零。</p>'
+        '<h3>按整段平均能量，只选一次</h3>'
+        '<p>仍取 β = 1/√2，第一列是比较用的输入。中间三列分别使用三组自由转动。'
+        '末列是能保留到 f 的所有取向分布里，最有利的平均驱动所能给出的编号。</p>'
+        +table(("尺度 u","赤道","七周期","九周期","接近翻转","最有利"),display)
+        +'<p>若把相位改写在固定的空间轴上，让薄环去读它，三组转动又有两组会经过相位失去定义的极点。'
+        '另一组虽能保住绕数，沿环相位也不再均匀变化。</p>'
+        '<p class="quote">可以先锁住编号，再让环转动。把环流的反作用计入以后，足够小的环流仍允许附近出现合适的解。'
+        '还须解释谁负责锁定，以及怎样自然地选到新参数。</p>'
+        +sources(("同步选择的界","coherent.md"),("全部 118 组","alignment.csv"),("锁定和反作用","gyrostat.md")))
+
+
 def citations():
-    return sheet(23,"07　复核","资料与复核路径",
+    return sheet(24,"08　复核","资料与复核路径",
         "下载项目后，打开 bridge 文件夹中的 index.html 可比较核素，打开 tumble.html 可观察自由翻转。"
         "两页都能离线使用。在仓库根目录运行 python3 verify.py 可检查本地数据与证明。",
         table(("想复查什么","直接入口"),[
@@ -547,7 +571,7 @@ def document():
     data = build.join()
     pages = [cover(),contents(),light(),selection(),topology(),hybrid(),
              fixes(data),compression(data),ions(),mass_windows(data),isobars(),
-             oxygen(),gold(),forces(),aeons(),*catalogue(data),citations()]
+             oxygen(),gold(),forces(),aeons(),*catalogue(data),compatibility(),citations()]
     if len(pages)!=COUNT or any(f'id="p{i}"' not in s for i,s in enumerate(pages,1)):
         raise ValueError("broken pagination")
     css = (HERE/"reader.css").read_text(encoding="utf8")
@@ -591,7 +615,7 @@ def finalize(raw,output):
                 cmap.set_data(updated.encode("latin1"))
 
     parts = {1:"封面",2:"目录",3:"从自转到整数",6:"从方向到占用",10:"从质量反推元素",
-             12:"氧与金",14:"基本作用和跨代身份",16:"逐元素对照",23:"资料与复核"}
+             12:"氧与金",14:"基本作用和跨代身份",16:"逐元素对照",23:"编号与方向",24:"资料与复核"}
     width,height = float(writer.pages[0].mediabox.width),float(writer.pages[0].mediabox.height)
     scratch = BytesIO()
     pdf = Canvas(scratch,pagesize=(width,height),invariant=1)
@@ -623,7 +647,7 @@ def inspect(output):
     book = PdfReader(output)
     pages = [p.extract_text() for p in book.pages]
     if len(pages)!=COUNT or [book.get_destination_page_number(b) for b in book.outline]!=[
-            0,1,2,5,9,11,13,15,22]:
+            0,1,2,5,9,11,13,15,22,23]:
         raise ValueError("incorrect page order or bookmarks")
     if re.search(r"[\u2e80-\u2fd5\ufffd]","".join(pages)):
         raise ValueError([(i+1,re.findall(r".{0,4}[\u2e80-\u2fd5\ufffd].{0,4}",p)) for i,p in enumerate(pages) if re.search(r"[\u2e80-\u2fd5\ufffd]",p)])
@@ -655,7 +679,7 @@ def inspect(output):
                 links += 1
         if sorted(found)!=([2] if i!=2 else list(range(2,COUNT+1))):
             raise ValueError("navigation on page "+str(i))
-    print(f"PDF ok: {COUNT} pages, 118 rows, 9 bookmarks, {nav} page and {links} source links.")
+    print(f"PDF ok: {COUNT} pages, 118 rows, {len(book.outline)} bookmarks, {nav} page and {links} source links.")
 
 
 def digests(doc):

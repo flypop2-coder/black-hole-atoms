@@ -9,6 +9,9 @@ import assert from "node:assert/strict";
 const raw=readFileSync(new URL("tumble.html",import.meta.url),"utf8");
 const code=raw.match(/<script id="equations">([\s\S]*?)<\/script>/)[1];
 const rotor=runInNewContext(code+"\nrotor");
+const assignments=readFileSync(new URL("alignment.csv",import.meta.url),"utf8").trim().split("\n")
+    .slice(1).map(s=>s.split(","));
+assert.equal(assignments.length,118);
 const expected=JSON.parse(execFileSync(process.argv[2]||"python3",["-B","-c",String.raw`
 import attitude as a
 import json
@@ -30,6 +33,13 @@ for(let i=0;i<expected.length;i++){
     assert.ok(Math.abs(period-p.T)<1e-10);
     assert.ok(dist(p.rates,inverse)<1e-10);
     const setup=p.settings(p.angle);
+    for (const row of assignments) {
+        const u=Number(row[0]);
+        assert.equal(rotor.modes(u,1).join(","),row[2]);
+        assert.equal(rotor.modes(u,p.mean(setup)).join(","),row[3+i]);
+        assert.equal(rotor.modes(u,-p.mean(setup)).join(","),String(-Number(row[3+i])));
+        assert.equal(rotor.modes(u,0).join(","),"0");
+    }
     for(const [t,normal,middle] of trajectory) {
         const state=p.pose(t,setup);
         error=Math.max(error,dist(state.normal,normal),dist(state.y,middle));
@@ -49,5 +59,5 @@ for(let i=0;i<expected.length;i++){
         assert.ok(data.some((v,k)=>Math.abs(v-1/(3+2*k))>1e-8));
     }
 }
-console.log(rows,"poses compared to independent rigid-body integration. Largest vector error",error);
+console.log(rows,"poses and 354 projected assignments compared. Largest vector error",error);
 assert.ok(error<1.e-6);

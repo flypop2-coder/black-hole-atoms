@@ -13,13 +13,17 @@ from scipy.special import sph_harm_y
 import attitude
 
 
-def compare(order, near=False, steps=768):
-    case = attitude.setup(order,near)
+def compare(order, near=False, steps=768, case=None, epsilon=0.):
+    if case is None:
+        case = attitude.setup(order,near)
+    if case.order!=order:
+        raise ValueError("inconsistent harmonic order")
     rates = np.array(case.inverse)
+    internal = epsilon*np.array(case.normal)
 
     def rhs(_,state):
         mat = state.reshape((3,3))
-        x,y,z = rates*mat[2]
+        x,y,z = rates*(mat[2]-internal)
         skew = np.array([[0.,-z,y],[z,0.,-x],[-y,x,0.]])
         return (mat@skew).ravel()
 

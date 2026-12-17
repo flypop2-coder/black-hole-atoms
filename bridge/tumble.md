@@ -178,4 +178,6 @@ q=\sup_x\|I-B\,DF(x)\|_\infty\lt1,\qquad
 
 一个三轴体已经有几种可算的方向运动，**没有事件视界也能做到**。这既扩展了薄环假说，又加强了[无法仅凭角向相似识别黑洞的反例](origin.md)。要辨认宇宙中的前身，还须从黑洞本身推出这些惯量、偏角、记忆和径向能级，并排除没有视界的同类读数。
 
+若希望这同一条环还记住元素编号，请继续看[即时选择为什么与方向平均冲突](coherent.md)。若允许先锁定再翻转，[包括环流反作用的方程](gyrostat.md)给出了可以继续保留这些内积的条件。
+
 [复算步骤](reproduce.md) · [下载项目](https://github.com/flypop2-coder/black-hole-atoms/archive/refs/heads/main.zip)

@@ -13,7 +13,7 @@ python3 verify.py
 python3 verify.py --web
 ```
 
-- 本专题的 [51 个测试](test_bridge.py)还可以用 `python3 bridge/test_bridge.py` 单独运行。它们覆盖光轨道的极限、旋转环、两极、方向矩、占用、核素、离子、热化学和场的反例。
+- 本专题的 [57 个测试](test_bridge.py)还可以用 `python3 bridge/test_bridge.py` 单独运行。它们覆盖光轨道的极限、旋转环、两极、方向矩、占用、核素、离子、热化学和场的反例。
 - `python3 bridge/certificate.py` 用整数核对[给定的非负组合和反例向量](cone.json)。这证明选定的函数族中哪些排布被其它条件强制确定。**它不访问 NIST**，不能独立证明观测标签正确。
 - `python3 bridge/mass.py` 用[向外包住表列值和一份表列不确定度的区间](enclosures.csv)检验精确上下界。两端的整数要除以 100000 才得到以 u 为单位的数值。与质量数 A 区分。
 - `python3 bridge/build.py --check` 从各张表重新拼出 [文字表](catalogue.md)与[单文件实验](index.html)。`node bridge/check.mjs python3` 另用两种算法逐格核对 13,001 个滑块位置、每档 250 条，共 3,250,250 个分类结果。滑块只展示固定 b 的一段，覆盖全部连续参数的证明见[区间法](masses.md)。
@@ -34,6 +34,11 @@ node bridge/track.mjs python3
 2. [attitude.py](attitude.py) 对三组刚体直接求解姿态四元数。每例步数加倍，检查方位闭合、能量和角矩的误差。
 3. [track.mjs](track.mjs) 从[离线页](tumble.html)中取出计算函数，与第二步的姿态在 803 个时刻逐一对比，还测试偏角与安装方向。浏览器可直接打开 `tumble.html`，无网络依赖。
 4. [harmonics.py](harmonics.py) 改用三阶旋转矩阵的九个分量，另用 DOP853 推进。每周期取 768 个时刻，对真实轨迹上的环点直接计算复球谐函数和内积矩阵。
+
+## 把编号和方向放到同一个物体上
+
+- `python3 bridge/coherent.py --check` 复算[极点、投影、平均驱动与相位代价](coherent.md)，检查 [118 组编号](alignment.csv)。每行的 u 是按赤道解设置的输入值。三组被动旋转与最有利平均值均用区间核算整数选择。改变推导时可用 `--write` 重建该表。网页的 354 个转动结果也由 [track.mjs](track.mjs) 对照这张表。
+- `.venv/bin/python bridge/gyrostat.py` 用下文的 NumPy 与 SciPy 环境重做[锁定后的反作用](gyrostat.md)。三组初态各取两个环流方向，同时打印固定参数和重求参数的结果。用能量曲线求参数，另用矩阵微分方程重做姿态。具体的非零算例只作数值检验，局部存在性证明使用隐函数定理。
 
 ## 从公开资料重新计算
 
@@ -108,7 +113,7 @@ python3.12 -m venv .venv
 | [build.py](build.py) | 在上述输入齐全后用 `--write` 重建 118 行 Markdown 及离线页 |
 | [reader.py](reader.py) 与 [样式](reader.css) | `--write` 仅生成 `tmp/pdfs/evidence.html`。`--check` 用标准库核对源码生成的 HTML 与已发布 PDF 的两个摘要 |
 
-若要排印[23 页续篇](../output/pdf/black-hole-atoms-evidence-zh.pdf)，还需系统可找到 Chrome 或 Chromium、覆盖全部中文元素名的字体、pypdf 和 ReportLab。以下是本次所用 Python 包版本。`--pdf` 写入 PDF 和[摘要](../output/pdf/black-hole-atoms-evidence-zh.json)。不同字体、浏览器或生成时间可能改变 PDF 字节。`--inspect` 仅需 pypdf，检查已生成文件中的页数、118 个元素及占用、目录、书签和链接目标。
+若要排印[24 页续篇](../output/pdf/black-hole-atoms-evidence-zh.pdf)，还需系统可找到 Chrome 或 Chromium、覆盖全部中文元素名的字体、pypdf 和 ReportLab。以下是本次所用 Python 包版本。`--pdf` 写入 PDF 和[摘要](../output/pdf/black-hole-atoms-evidence-zh.json)。不同字体、浏览器或生成时间可能改变 PDF 字节。`--inspect` 仅需 pypdf，检查已生成文件中的页数、118 个元素及占用、目录、书签和链接目标。
 
 ```sh
 .venv/bin/python -m pip install pypdf==6.21.4 reportlab==4.4.9

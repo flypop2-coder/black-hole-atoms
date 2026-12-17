@@ -15,6 +15,7 @@ import build
 import attitude
 import certificate
 import charge
+import coherent
 import disk
 import forces
 import ions
@@ -326,6 +327,64 @@ class FreeRotation(unittest.TestCase):
         self.assertLess(result["moment"],1.e-7)
         self.assertLess(result["energy"],2.e-8)
         self.assertAlmostEqual(result["peak"],.75848366,places=6)
+
+
+class JointRing(unittest.TestCase):
+    def test_azimuth_rate_and_cost(self):
+        for s in (-1.,-.3,.035,.340,.861,1.):
+            avg,cost = coherent.phase_check(s)
+            self.assertAlmostEqual(avg,math.copysign(1,s),places=12)
+            self.assertAlmostEqual(cost,(1+s*s)/(2*abs(s)),places=11)
+        with self.assertRaises(ValueError):
+            coherent.local_phase(0,0)
+
+    def test_two_tilt_bounds(self):
+        a,b,ratio,drive,cost = map(float,coherent.bounds())
+        self.assertGreater(ratio,5/3)
+        self.assertLess(drive/math.sqrt(2),math.sqrt(2)-1)
+        self.assertAlmostEqual(math.sqrt(cost-1),.64938317033,places=10)
+        for s in (a,b):
+            self.assertEqual(ring.minimum(3.8,.4*s),(1,))
+        for p in (1,2,3):
+            mean = sum(v**p*w for v,w in disk.tilts())
+            self.assertAlmostEqual(mean,1/(2*p+1))
+
+    def test_transverse_visibilities(self):
+        for m in (1,6,8,79,118):
+            for s in (0.,.34,.95,1.):
+                amp = coherent.weakest(m,s)
+                surface = charge.texture(m,math.asin(s),0.)
+                self.assertAlmostEqual(amp,surface[0],delta=max(amp*1.e-12,1.e-260))
+
+    def test_fixed_axis_crossings(self):
+        self.assertLess(coherent.half_bound().hi*3,tumble.SCALE)
+        for (order,near),expected in zip(coherent.EXAMPLES,(-1,1,-1),strict=True):
+            delta,avg = coherent.scenario(order,near)
+            self.assertGreater((delta*expected).lo,0)
+            case = attitude.setup(order,near)
+            values = [attitude.rotate(q,case.normal)[2] for t,q in attitude.orbit(case,4096)
+                      if t<4096]
+            self.assertEqual(1 if min(values)>0 else -1,expected)
+            self.assertAlmostEqual(sum(values)/len(values),float(avg),places=6)
+
+    def test_projected_assignments(self):
+        import csv
+        data = [tuple(map(int,row[2:])) for row in list(csv.reader(coherent.table().splitlines()))[1:]]
+        self.assertEqual(len(data),118)
+        self.assertEqual(data[7],(8,1,3,2,3))
+        self.assertEqual(data[78],(79,14,30,23,31))
+        s = [1.]+[float(coherent.scenario(*key)[1]) for key in coherent.EXAMPLES]
+        s.append(float(coherent.bounds()[3]))
+        for u,row in enumerate(data,1):
+            for j,c in zip(row,s,strict=True):
+                self.assertEqual((j,),ring.minimum(u,c/math.sqrt(2)))
+
+    def test_uncertain_winner_rejected(self):
+        s = tumble.SCALE
+        with self.assertRaises(ArithmeticError):
+            coherent.certified_mode(1,tumble.Box(4*s//10,5*s//10))
+        with self.assertRaises(ValueError):
+            coherent.certified_mode(1,tumble.val(1))
 
 
 class Mass(unittest.TestCase):

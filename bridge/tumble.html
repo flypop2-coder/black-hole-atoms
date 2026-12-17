@@ -46,6 +46,12 @@ input[type=range]{display:block;accent-color:var(--accent);width:100%;margin:2px
 .pad{margin-top:10px}
 .preset{gap:6px 8px}.preset button{padding:6px 10px;font-size:14px}
 .result{border-top:1px solid var(--line);margin-top:17px;padding-top:15px}
+.joint{margin-top:18px;display:grid;grid-template-columns:minmax(245px,.8fr) 1.2fr;gap:22px;align-items:center}
+.comparison{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:10px}
+.comparison div{display:flex;flex-direction:column;justify-content:space-between;border-top:2px solid var(--line);padding-top:8px;color:var(--sub);font-size:14px}
+.comparison output{font-size:29px;line-height:1.3;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.comparison .now{border-color:var(--accent)}.comparison .now output{color:var(--accent)}
+@media(max-width:902px){.joint{grid-template-columns:1fr;gap:16px}.comparison{gap:10px}.comparison div{font-size:13px}.comparison output{font-size:24px}}
 table{width:100%;border-collapse:collapse;text-align:right;margin:12px 0 9px;white-space:nowrap;font-size:14px}
 th,td{padding:7px 4px;border-bottom:1px solid var(--line)}
 td:nth-child(2){font-weight:600}
@@ -110,6 +116,22 @@ td,th{font-size:12px;padding:7px 2px}.row{gap:6px}.row button{padding:6px 9px;fo
 </div>
 </section>
 </div>
+<section class="panel box joint">
+<div>
+<h2>同一圈环能同时保存编号吗？</h2>
+<label class="row spread control pad" for="scale">环尺度 u　<output for="scale" id="size">8</output></label>
+<input id="scale" type="range" min="1" max="118" value="8" step="1">
+<div class="preset"><button type="button" data-s="1">氢 1</button><button type="button" data-s="8">氧 8</button><button type="button" data-s="79">金 79</button><button type="button" data-s="118">鿫 118</button></div>
+</div>
+<div>
+<div class="comparison" aria-label="三个不同实验选出的有向绕数">
+<div>固定在赤道<output id="fixed"></output></div>
+<div class="now">此刻重选<output id="instant" aria-live="off"></output></div>
+<div>按整段选择<output id="average"></output></div>
+</div>
+<p class="fine">把驱动沿法线投影，比较三个最低能量绕数。固定驱动为 1/√2，元素名仅标出赤道算例。负号表示反向。启动播放或改变偏角，观察编号能否保持。这些整数尚未对应实测原子序数。<a href="https://github.com/flypop2-coder/black-hole-atoms/blob/main/bridge/coherent.md">兼容性证明</a></p>
+</div>
+</section>
 <footer>本页检验三轴刚体上薄环的几何条件，假定各时刻的方向相关量可以保存。真实黑洞、盘面动力学和跨代身份仍待验证。　<a href="../demo/index.html">另一种盘环演示</a>　<a href="https://github.com/flypop2-coder/black-hole-atoms">项目首页</a></footer>
 </main>
 <script id="equations">
@@ -178,9 +200,17 @@ const rotor = (function() {
             }
             return result.map(v=>v/sum);
         }
-        return {C,d,e,lam,T,gamma,angle,rates,count,pose,moments,settings};
+        const mean=setting=>setting.b[0]*sqrt(C)*2*pi/(k*T);
+        return {C,d,e,lam,T,gamma,angle,rates,count,pose,moments,settings,mean};
     }
-    return {plan,pair,cross};
+    function modes(u,s){
+        if(!Number.isInteger(u)||u<1||u>118||!Number.isFinite(s)||Math.abs(s)>1.0000000001)throw RangeError("scale or projection");
+        const b=s*Math.SQRT1_2;
+        const j=Math.floor(u*b/sqrt(1-b*b));
+        const delta=(2*j+1)/(Math.hypot(u,j)+Math.hypot(u,j+1))-b;
+        return Math.abs(delta)<2e-12?[j,j+1]:[delta>0?j:j+1];
+    }
+    return {plan,pair,cross,modes};
 })();
 </script>
 <script>
@@ -287,8 +317,22 @@ const rotor = (function() {
         }
         path(g,[[x(fraction),4],[x(fraction),h-4]],colors.white,1.25,[],.86);
     }
+    function modeText(s){
+        return rotor.modes(el("scale").valueAsNumber,s).join(" / ").replace(/-/g,"−");
+    }
+    function scaleChanged(){
+        const value=el("scale").value;
+        el("size").textContent=value;
+        for(const b of document.querySelectorAll("button[data-s]")){
+            b.dataset.on=value===b.dataset.s;b.setAttribute("aria-pressed",b.dataset.on);
+        }
+        el("fixed").textContent=modeText(1);
+        el("average").textContent=modeText(model.mean(mount));
+        el("instant").textContent=modeText(pose.normal[2]);
+    }
     function update(){
         pose=model.pose(at,mount);draw();plot();
+        el("instant").textContent=modeText(pose.normal[2]);
         el("mid").textContent=signed(pose.y[2]);el("normal").textContent=signed(pose.normal[2]);
         el("clock").textContent=fixed(at,3)+" / "+model.count;
         el("time").value=Math.round(1000*at);
@@ -324,7 +368,7 @@ const rotor = (function() {
              "这组精确解保留到 "+label+" 个角向分量的内积。再到 "+first+"，竖直矩已经不同。":
              first?"从 "+first+" 开始，竖直方向与均匀球面有差别。改动安装角没有改变刚体本身的运动。":
              "竖直矩在显示精度内相符，仍需检查所有方位。";
-        update();
+        update();scaleChanged();
     }
     function choose(){
         id=Number(el("example").value);model=rotor.plan(id);el("time").max=model.count*1000;
@@ -354,6 +398,10 @@ const rotor = (function() {
     el("angle").oninput=()=>setAngle(el("angle").valueAsNumber,el("angle").valueAsNumber===0?"align":"");
     el("match").onclick=()=>setAngle(model.angle,"match");
     el("align").onclick=()=>setAngle(0,"align");
+    el("scale").oninput=scaleChanged;
+    for(const b of document.querySelectorAll("button[data-s]")){
+        b.onclick=()=>{el("scale").value=b.dataset.s;scaleChanged()};
+    }
     el("perturb").onclick=()=>setAngle(model.angle+1,"perturb");
     scene.onpointerdown=e=>{
         scene.setPointerCapture(e.pointerId);

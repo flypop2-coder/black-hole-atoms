@@ -1,6 +1,6 @@
 # 黑洞能成为下一代的原子吗
 
-[项目首页](../README.md) · **[逐一对照 118 种元素](catalogue.md)** · [23 页中文续篇](../output/pdf/black-hole-atoms-evidence-zh.pdf) · [复算与来源](reproduce.md) · [下载完整项目](https://github.com/flypop2-coder/black-hole-atoms/archive/refs/heads/main.zip)
+[项目首页](../README.md) · **[逐一对照 118 种元素](catalogue.md)** · [24 页中文续篇](../output/pdf/black-hole-atoms-evidence-zh.pdf) · [复算与来源](reproduce.md) · [下载完整项目](https://github.com/flypop2-coder/black-hole-atoms/archive/refs/heads/main.zip)
 
 **还没有证明。** 假定上一代宇宙的一个黑洞整体会成为下一代的一个原子，首先要回答一个具体问题。假如面前只有一个黑洞，事先没人说它是氧，能不能凭它的状态算出 8，再由 8 推出氧的性质？
 
@@ -37,6 +37,14 @@ F_m=\sqrt{u^2+m^2}-\beta m.
 - 允许任意共同参数，2026 版样本的确切上限为 **52 / 250**。改成每种元素只要求命中一个稳定核素，另一次优化的上限为 **37 / 80**。撤去公式，只要求质量越大序号越不低，仍最多 **194 / 250**。
 
 这排除了上述共同换算。若原始场随天体环境改变，就要从环境本身预先算出这个变化。按已知序号倒填每个单元的参数，无法检验起源。[质量区间的严格上限](masses.md) · [不同质量数如何共存](isobars.md)
+
+## 同一个黑洞的两件事能同时成立吗
+
+[自由翻转的三个精确解](tumble.md)提供了第一条检验途径。斜装在刚体上的一圈环就能保留立体方向。**若让这条环同时按固定轴投影选取编号，问题出现了。** 要保留到 f，投影的绝对值至少相差 2.53 倍。要让同一个不小于 2 的整数在每一刻都最低，允许的跨度却小于 5/3。
+
+换成按整个记录的平均能量选一次，原本选出 8 的参数，在三种运动里分别给出 1、3、2。原本选出 79 的参数则给出 14、30、23。这些都是条件计算，尚无对应天体的实测输入。[相位、投影与不等式](coherent.md) · [全部 118 组](alignment.csv)
+
+一种可行的顺序是先选定并锁住整数，再让外层承担方向变化。若环流带有角动量，主体也要响应。[包括反作用的局部证明](gyrostat.md)表明，反作用足够小时，允许参数随之变化，仍能找到合适的运动。它没有解释锁定机制或自然形成的概率。
 
 ## 把 118 个元素全部过一遍
 
@@ -76,4 +84,4 @@ F_m=\sqrt{u^2+m^2}-\beta m.
 
 下载并解压[完整项目](https://github.com/flypop2-coder/black-hole-atoms/archive/refs/heads/main.zip)，打开 [bridge/index.html](index.html) 即可断网尝试质量反推。先选氧、金和锡，切换 0.16 与 0.19591，注意总分上升时哪些原来正确的核素反而错了。打开 [bridge/tumble.html](tumble.html) 可播放三组自由转动，比较不同安装角的方向平均。GitHub 文件页只显示源码。
 
-[前册 36 页](../output/pdf/black-hole-atoms-118-zh.pdf) · [续篇 23 页](../output/pdf/black-hole-atoms-evidence-zh.pdf) · [全部复算方法](reproduce.md) · [署名和许可](../README.md#来源与许可)
+[前册 36 页](../output/pdf/black-hole-atoms-118-zh.pdf) · [续篇 24 页](../output/pdf/black-hole-atoms-evidence-zh.pdf) · [全部复算方法](reproduce.md) · [署名和许可](../README.md#来源与许可)

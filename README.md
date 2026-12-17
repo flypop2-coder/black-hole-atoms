@@ -6,7 +6,7 @@
 
 > **研究状态**　这是一套公开的探索性数学模型，尚未经过同行评议。下文的证明是给定规则后的数学结论。跨代宇宙、黑洞成为原子、四种基本作用的共同起源，都没有由这些计算得到实验证实。
 
-[下载完整项目](https://github.com/flypop2-coder/black-hole-atoms/archive/refs/heads/main.zip) · **[118 种元素逐项对照](bridge/catalogue.md)** · [23 页证据与反例](output/pdf/black-hole-atoms-evidence-zh.pdf) · [36 页原图册](output/pdf/black-hole-atoms-118-zh.pdf) · [阅读路线](#阅读路线) · [本地复算](#本地复算) · [资料索引](#资料索引) · [历史问答](archive/README.md) · [勘误](docs/errata.md)
+[下载完整项目](https://github.com/flypop2-coder/black-hole-atoms/archive/refs/heads/main.zip) · **[118 种元素逐项对照](bridge/catalogue.md)** · [24 页证据与反例](output/pdf/black-hole-atoms-evidence-zh.pdf) · [36 页原图册](output/pdf/black-hole-atoms-118-zh.pdf) · [阅读路线](#阅读路线) · [本地复算](#本地复算) · [资料索引](#资料索引) · [历史问答](archive/README.md) · [勘误](docs/errata.md)
 
 ## 周期表证明了黑洞的身份吗
 
@@ -18,9 +18,10 @@
 | 已知序号，能否排完周期表 | [新旧 118 行并排](bridge/catalogue.md)。可核对的中性主组态由 95 / 108 提高到 108 / 108 | [新式看过答案](bridge/exceptions.md)。109 至 118 只作外推。搬到三至八次正离子时只符合 326 / 615 |
 | 只给原子质量，能否反推出序号 | [共同换算的严格上限](bridge/masses.md)为 250 个标稳定基态中的 52 个 | [再加一个中性计数](bridge/isobars.md)能容纳同位素。旋转项的改善仅有氪-83 一项 |
 | 盘面能否留下立体轨道 | [斜装薄环的自由翻转](bridge/tumble.md)有三组严格解。其一在七周期内保留到 f 的全部方向内积，另外两组能到 g | [法线对准中间轴会失败](bridge/disk.md)。仍须解释真实盘的运动、记忆、排斥与能量 |
+| 一条环能否兼顾编号和方向 | [同步选择有冲突](bridge/coherent.md)。只靠固定轴投影即时选最低项，连 2 都无法在所需的全部倾角保持 | [先锁定再转动](bridge/gyrostat.md)可容纳小环流的反作用，但需要相应改变参数和足够长的保存时间 |
 | 什么结果才能识别前身 | [具有相同外部记录的两类前身](bridge/origin.md)会给出完全一样的元素结果 | 需先找出视界带来的差异，再算出能穿过交接留下的可测量 |
 
-**可以自己试。** 下载 ZIP 后双击 `bridge/index.html`，先选“金-197”，再选“氧-16”。把同一系数用到整张表，观察哪些元素和同位素会变。也可直接读[所有问题的回答](bridge/README.md)、[离子外推检验](bridge/ions.md)、[氧的物态与金的稳定性](bridge/chemistry.md)和[复算方法](bridge/reproduce.md)。
+**可以自己试。** 解压后打开 `bridge/tumble.html`，先选氧，再播放翻转，比较固定赤道、此刻重选和整段平均三个编号。打开 `bridge/index.html`，先选“金-197”，再选“氧-16”。把同一系数用到整张表，观察哪些元素和同位素会变。也可直接读[所有问题的回答](bridge/README.md)、[离子外推检验](bridge/ions.md)、[氧的物态与金的稳定性](bridge/chemistry.md)和[复算方法](bridge/reproduce.md)。
 
 ## 一个黑洞如何区分出不同元素
 
@@ -280,6 +281,10 @@ $`\gamma`$ 是速度阻尼， $`\omega`$ 控制记录更新的快慢， $`\alpha
 
 **如果法线偏离中间轴呢？** 在同一套无外力矩方程下，安装偏角不超过约 12.92° 仍达不到 d 的要求。但有一组约 19.76° 的解能准确保留到 f。另两组到 g，其中一组的中间轴会翻过至少约 165.6°。这三组都通过区间证明和独立轨迹复算。它们也表明，无视界的普通三轴体就能给出所需的方向几何。[从运动方程到存在性证明](bridge/tumble.md) · [离线演示源码](bridge/tumble.html)
 
+**同一圈环可以边转边保留编号吗？** 若驱动绕固定轴，只让相对投影随姿态变化，保留到 f 所需的投影跨度至少为 2.53 倍。让不小于 2 的同一个整数始终处在最低能量，允许的跨度却不足 5/3。原先在赤道选出 8 的参数，按三组运动的整段平均能量只选到 1、3、2。[全部 118 组计算](bridge/alignment.csv) · [适用条件和证明](bridge/coherent.md)
+
+一个可研究的顺序是先锁住编号，再让外层提供方向。[把已锁定的角动量计回整个单元](bridge/gyrostat.md)，可以证明当它占比足够小时，原解附近存在新的运动解。这需要相应的惯量、安装角与初始条件。还没有从黑洞本身推出这些条件。
+
 ### 没有电子时，怎样定义一个方向
 
 在这个假说里，一个黑洞已经是**一个完整原子**。设想从不同方位用另一个完整单元试探它。记录从中心发起、首先被指定邻居接收的比例 $`p`$ ，再记录这些消息最初朝向的平均贡献 $`d\mathbf n`$ 。这给出一个无方向的标量与一个三分量的方向矢量。它们可以由周围物质承担，也可以由单元间的场承担。这里把可重复区分的角向响应称为候选轨道。
@@ -456,7 +461,7 @@ python3 -m venv .venv
 
 | 专题 | 文档、计算与数据 |
 |---|---|
-| [证据与反例](bridge/README.md) | [23 页续篇](output/pdf/black-hole-atoms-evidence-zh.pdf) · [118 行对照](bridge/catalogue.md) · [盘与翻转](bridge/disk.md) · [原子占用](bridge/exceptions.md) · [同位素](bridge/masses.md) · [作用与惯性](bridge/forces.md) · [跨代身份](bridge/origin.md) |
+| [证据与反例](bridge/README.md) | [24 页续篇](output/pdf/black-hole-atoms-evidence-zh.pdf) · [118 行对照](bridge/catalogue.md) · [盘与翻转](bridge/disk.md) · [原子占用](bridge/exceptions.md) · [同位素](bridge/masses.md) · [作用与惯性](bridge/forces.md) · [跨代身份](bridge/origin.md) |
 | [黑洞成为下一代的原子](elements/README.md) | [118 种元素](elements/atlas.md) · [自转与冷却](elements/formation.md) · [七个周期的推导](elements/mechanism.md) · [光谱项和分子](elements/properties.md) · [反例与上限](elements/checks.md) · [来源和复算](elements/sources.md) |
 | [五个单元的两种稳定排列](cluster/README.md) | [反冲公式](cluster/derivation.md) · [四面体证明](cluster/proof.md) · [惯性反馈](cluster/feedback.md) · [损耗和噪声](cluster/noise.md) · [格点数据](cluster/lattice.csv) · [轨迹](cluster/joint.csv) |
 | [原始场和质量](relics/README.md) | [路径定理](relics/paths.md) · [平移与反馈](relics/inertia.md) · [稳定上限](relics/bound.md) · [有限记录](relics/capacity.md) · [自转和极性](relics/spin.md) |
