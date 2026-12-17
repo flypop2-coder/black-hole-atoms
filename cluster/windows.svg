@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="548" viewBox="0 0 1080 548" role="img" aria-labelledby="title desc">
+<title id="title">固定惯性时的回复区间</title>
+<desc id="desc">三种构型共同恢复要求中心与外点的惯性之比约在 0.397 和 0.682 之间。四面体在约 0.807 至 1.389 之间有三个增长方向。</desc>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="1080" height="548" fill="#0a1c2c" rx="16"/>
+<text x="36.00" y="49.00" font-size="27" font-weight="600" fill="#f0f7fb" text-anchor="start">中心惯性怎样影响构型的稳定性</text>
+<text x="1042.00" y="47.00" font-size="19" font-weight="400" fill="#b6cbd9" text-anchor="end">μ = 中心惯性 ÷ 一个近邻的惯性</text>
+<path d="M34.00 72.00 L1046.00 72.00" stroke="#30485b" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="36.00" y="134.00" font-size="20" font-weight="400" fill="#f0f7fb" text-anchor="start">三种都回复</text>
+<text x="36.00" y="204.00" font-size="20" font-weight="400" fill="#f0f7fb" text-anchor="start">四面体回复</text>
+<path d="M246.19 128.00 L355.52 128.00" stroke="#65b9fa" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<circle cx="246.19" cy="128.00" r="6.00" fill="#0a1c2c" stroke="#65b9fa" stroke-width="2.5"/>
+<text x="246.19" y="112.00" font-size="18" font-weight="600" fill="#65b9fa" text-anchor="middle">0.3968</text>
+<circle cx="355.52" cy="128.00" r="6.00" fill="#0a1c2c" stroke="#65b9fa" stroke-width="2.5"/>
+<text x="355.52" y="112.00" font-size="18" font-weight="600" fill="#65b9fa" text-anchor="middle">0.6824</text>
+<path d="M190.00 198.00 L403.29 198.00" stroke="#65e3ca" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<circle cx="403.29" cy="198.00" r="6.00" fill="#0a1c2c" stroke="#65e3ca" stroke-width="2.5"/>
+<text x="403.29" y="182.00" font-size="18" font-weight="600" fill="#65e3ca" text-anchor="middle">0.8072</text>
+<path d="M626.19 198.00 L1013.00 198.00" stroke="#65e3ca" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<circle cx="626.19" cy="198.00" r="6.00" fill="#0a1c2c" stroke="#65e3ca" stroke-width="2.5"/>
+<text x="626.19" y="182.00" font-size="18" font-weight="600" fill="#65e3ca" text-anchor="middle">1.3895</text>
+<text x="390.00" y="135.00" font-size="18" font-weight="400" fill="#b6cbd9" text-anchor="start">直线、正三角形、正四面体同时满足</text>
+<text x="514.74" y="205.00" font-size="18" font-weight="400" fill="#ff937f" text-anchor="middle">三种形变放大</text>
+<path d="M34.00 231.00 L1046.00 231.00" stroke="#30485b" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="36.00" y="266.00" font-size="20" font-weight="600" fill="#f0f7fb" text-anchor="start">正四面体的最大形变特征值</text>
+<text x="1043.00" y="266.00" font-size="17" font-weight="400" fill="#b6cbd9" text-anchor="end">取所有非旋转特征值中的最大值</text>
+<rect x="403.29" y="282.00" width="222.90" height="188.00" fill="#ff937f" opacity="0.085"/>
+<text x="36.00" y="309.00" font-size="18" font-weight="400" fill="#ff937f" text-anchor="start">放大</text>
+<text x="36.00" y="360.00" font-size="18" font-weight="400" fill="#65e3ca" text-anchor="start">回复</text>
+<path d="M190.00 318.00 L1013.00 318.00" stroke="#b6cbd9" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="166.00" y="324.00" font-size="17" font-weight="400" fill="#b6cbd9" text-anchor="end">0.0</text>
+<path d="M190.00 395.00 L1013.00 395.00" stroke="#30485b" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="166.00" y="401.00" font-size="17" font-weight="400" fill="#b6cbd9" text-anchor="end">−0.2</text>
+<path d="M190.00 472.00 L1013.00 472.00" stroke="#30485b" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="166.00" y="478.00" font-size="17" font-weight="400" fill="#b6cbd9" text-anchor="end">−0.4</text>
+<path d="M190.00 371.71 L192.67 371.36 L195.33 371.03 L198.00 370.72 L200.66 370.43 L203.33 370.16 L206.00 369.91 L208.66 369.67 L211.33 369.46 L214.00 369.25 L216.66 369.07 L219.33 368.90 L221.99 368.74 L224.66 368.60 L227.33 368.48 L229.99 368.36 L232.66 368.26 L235.32 368.18 L237.99 368.10 L240.66 368.04 L243.32 368.00 L245.99 367.96 L248.66 367.93 L251.32 367.92 L253.99 367.92 L256.65 367.92 L259.32 367.94 L261.99 367.97 L264.65 368.01 L267.32 368.05 L269.98 367.26 L272.65 365.81 L275.32 364.38 L277.98 362.97 L280.65 361.59 L283.32 360.22 L285.98 358.88 L288.65 357.55 L291.31 356.25 L293.98 354.97 L296.65 353.71 L299.31 352.47 L301.98 351.25 L304.64 350.04 L307.31 348.86 L309.98 347.70 L312.64 346.55 L315.31 345.42 L317.98 344.32 L320.64 343.23 L323.31 342.16 L325.97 341.11 L328.64 340.07 L331.31 339.06 L333.97 338.06 L336.64 337.08 L339.30 336.12 L341.97 335.17 L344.64 334.25 L347.30 333.34 L349.97 332.44 L352.64 331.57 L355.30 330.71 L357.97 329.87 L360.63 329.04 L363.30 328.23 L365.97 327.44 L368.63 326.66 L371.30 325.90 L373.96 325.15 L376.63 324.43 L379.30 323.71 L381.96 323.02 L384.63 322.34 L387.30 321.67 L389.96 321.02 L392.63 320.39 L395.29 319.77 L397.96 319.16 L400.63 318.57 L403.29 318.00" stroke="#65e3ca" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M403.29 318.00 L406.08 317.42 L408.86 316.85 L411.65 316.30 L414.44 315.76 L417.22 315.24 L420.01 314.74 L422.80 314.25 L425.58 313.78 L428.37 313.33 L431.15 312.89 L433.94 312.46 L436.73 312.05 L439.51 311.66 L442.30 311.28 L445.09 310.92 L447.87 310.57 L450.66 310.24 L453.44 309.92 L456.23 309.62 L459.02 309.33 L461.80 309.06 L464.59 308.80 L467.38 308.55 L470.16 308.33 L472.95 308.11 L475.73 307.91 L478.52 307.73 L481.31 307.56 L484.09 307.40 L486.88 307.26 L489.66 307.13 L492.45 307.02 L495.24 306.92 L498.02 306.84 L500.81 306.77 L503.60 306.72 L506.38 306.67 L509.17 306.65 L511.95 306.63 L514.74 306.63 L517.53 306.65 L520.31 306.68 L523.10 306.72 L525.89 306.78 L528.67 306.85 L531.46 306.93 L534.24 307.03 L537.03 307.15 L539.82 307.27 L542.60 307.41 L545.39 307.57 L548.18 307.73 L550.96 307.91 L553.75 308.11 L556.53 308.32 L559.32 308.54 L562.11 308.78 L564.89 309.03 L567.68 309.29 L570.47 309.57 L573.25 309.86 L576.04 310.17 L578.82 310.48 L581.61 310.82 L584.40 311.16 L587.18 311.52 L589.97 311.90 L592.75 312.28 L595.54 312.68 L598.33 313.10 L601.11 313.53 L603.90 313.97 L606.69 314.42 L609.47 314.89 L612.26 315.38 L615.04 315.87 L617.83 316.38 L620.62 316.91 L623.40 317.45 L626.19 318.00" stroke="#ff937f" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M626.19 318.00 L631.02 318.99 L635.86 320.03 L640.70 321.10 L645.53 322.22 L650.37 323.38 L655.20 324.58 L660.04 325.83 L664.87 327.12 L669.71 328.45 L674.54 329.83 L679.38 331.25 L684.21 332.71 L689.05 334.22 L693.88 335.77 L698.72 337.37 L703.55 339.01 L708.39 340.70 L713.22 342.44 L718.06 344.22 L722.89 346.05 L727.73 347.93 L732.56 349.86 L737.40 351.83 L742.23 353.86 L747.07 355.93 L751.90 358.06 L756.74 360.24 L761.57 362.46 L766.41 364.75 L771.24 367.08 L776.08 369.47 L780.91 371.92 L785.75 374.42 L790.58 376.98 L795.42 379.60 L800.25 382.28 L805.09 385.02 L809.92 387.83 L814.76 390.69 L819.59 393.62 L824.43 396.62 L829.27 399.69 L834.10 402.82 L838.94 406.03 L843.77 409.32 L848.61 412.68 L853.44 416.11 L858.28 419.63 L863.11 423.23 L867.95 426.92 L872.78 430.70 L877.62 434.58 L882.45 438.54 L887.29 442.62 L892.12 446.79 L896.96 451.08 L901.79 455.48 L906.63 460.00 L911.46 464.65 L916.30 469.44 L921.13 474.37 L925.97 476.30 L930.80 477.33 L935.64 478.36 L940.47 479.39 L945.31 480.42 L950.14 481.46 L954.98 482.49 L959.81 483.52 L964.65 484.56 L969.48 485.60 L974.32 486.63 L979.15 487.67 L983.99 488.71 L988.82 489.75 L993.66 490.80 L998.49 491.84 L1003.33 492.88 L1008.16 493.93 L1013.00 494.97" stroke="#65e3ca" fill="none" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M403.29 287.00 L403.29 478.00" stroke="#ff937f" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" stroke-dasharray="4 6"/>
+<circle cx="403.29" cy="318.00" r="4.80" fill="#0a1c2c" stroke="#ff937f" stroke-width="2"/>
+<path d="M626.19 287.00 L626.19 478.00" stroke="#ff937f" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.75" stroke-dasharray="4 6"/>
+<circle cx="626.19" cy="318.00" r="4.80" fill="#0a1c2c" stroke="#ff937f" stroke-width="2"/>
+<circle cx="285.70" cy="359.02" r="5.50" fill="#65e3ca" stroke="#0a1c2c" stroke-width="2.0"/>
+<text x="285.70" y="395.02" font-size="18" font-weight="400" fill="#65e3ca" text-anchor="middle">−0.1065</text>
+<circle cx="477.09" cy="307.82" r="5.50" fill="#ff937f" stroke="#0a1c2c" stroke-width="2.0"/>
+<text x="477.09" y="296.82" font-size="18" font-weight="400" fill="#ff937f" text-anchor="middle">+0.0264</text>
+<circle cx="732.29" cy="349.75" r="5.50" fill="#65e3ca" stroke="#0a1c2c" stroke-width="2.0"/>
+<text x="732.29" y="385.75" font-size="18" font-weight="400" fill="#65e3ca" text-anchor="middle">−0.0825</text>
+<text x="190.00" y="521.00" font-size="18" font-weight="400" fill="#f0f7fb" text-anchor="middle">0.25</text>
+<text x="285.70" y="521.00" font-size="18" font-weight="400" fill="#f0f7fb" text-anchor="middle">0.5</text>
+<text x="477.09" y="521.00" font-size="18" font-weight="400" fill="#f0f7fb" text-anchor="middle">1</text>
+<text x="732.29" y="521.00" font-size="18" font-weight="400" fill="#f0f7fb" text-anchor="middle">5/3</text>
+<text x="859.88" y="521.00" font-size="18" font-weight="400" fill="#f0f7fb" text-anchor="middle">2</text>
+<text x="1013.00" y="521.00" font-size="18" font-weight="400" fill="#f0f7fb" text-anchor="middle">2.4</text>
+<text x="36.00" y="521.00" font-size="18" font-weight="400" fill="#f0f7fb" text-anchor="start">惯性比 μ</text>
+</svg>

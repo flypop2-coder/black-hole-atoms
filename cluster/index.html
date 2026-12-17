@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>五个单元会排成什么形状？ · 黑洞与终局物质</title>
+<style>
+:root{--paper:#0b1724;--panel:#102234;--ink:#f1f6fc;--sub:#adbfce;--line:#284054;--accent:#66e4c9;--gold:#ffc377;
+font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:1210px;margin:auto;padding:32px 34px 54px}
+header,section,aside,div{min-width:0}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(25px,3.25vw,41px);font-weight:650;letter-spacing:-.025em;line-height:1.32;margin:13px 0 9px}
+h2,.big{font-size:19px;font-weight:600}
+p,.muted,small{color:var(--sub)}
+small{font-size:13px}
+nav,.row,.title,.play,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{padding-bottom:14px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px;letter-spacing:.06em}
+nav span{color:var(--accent)}
+nav a,footer a{color:var(--sub);font-size:14px;text-decoration:none;padding-block:4px}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration:underline}
+button,input{font:inherit;accent-color:var(--accent);cursor:pointer}
+button{border:1px solid #38556b;color:var(--ink);font-size:14px;background:#162d41;min-height:40px;border-radius:9px;padding:7px 13px}
+button:hover{background:#213d56}
+button:focus-visible,a:focus-visible,input:focus-visible,svg:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:#123d40}
+output,strong,b{font-weight:600}
+output{color:var(--accent)}
+input[type=range]{display:block;width:100%;min-width:0;height:28px;margin:3px 0}
+.wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(375px,1fr);gap:18px;margin:23px 0 16px}
+.panel{border-radius:18px;border:1px solid var(--line);background:var(--panel);padding:22px 24px}
+#space{display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 50%,#193b51,#0c1d2e 75%);overflow:hidden}
+#canvas{display:block;width:100%;min-height:260px;max-height:374px;flex:1;touch-action:none;cursor:grab;user-select:none}
+#canvas:active{cursor:grabbing}
+#canvas text,#trace text{pointer-events:none}
+#lineup{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;border-top:1px solid var(--line);padding-top:12px}
+.unit{text-align:center;min-width:0;line-height:1.45}
+.unit b{font-size:19px;display:block}
+.unit small{font-size:14px}
+.mini{min-height:32px;padding:4px 9px;font-size:13px;border-radius:7px}
+#pose{display:flex;gap:8px;align-items:center}
+#pose strong{font-size:16px}
+#controls{display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.options button{font-size:15px}
+.ends{font-size:13px;color:var(--sub);margin-top:-3px}
+.chart{border-top:1px solid var(--line);padding-top:14px}
+#trace{width:100%;display:block;cursor:crosshair;touch-action:pan-y;user-select:none;margin-top:3px}
+.legend{gap:7px;justify-content:flex-start;font-size:13px;flex-wrap:wrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:1px;margin-right:5px}
+#play{background:var(--accent);color:#072728;min-width:86px;font-weight:650;border-color:transparent}
+#play:hover{background:#99f9e5}
+.play{justify-content:flex-start;gap:8px;margin:9px 0 0}
+#clock{margin-left:auto;color:var(--ink)}
+#time{margin-top:8px}
+#state{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;align-items:center}
+#state>div+div{padding-left:20px;border-left:1px solid var(--line)}
+#state strong{display:block;font-size:clamp(17px,1.65vw,21px)}
+#status{color:var(--accent)}
+#state small{font-size:14px}
+#prompt{font-size:15px;margin:17px 3px}
+details{padding:14px 0 0;border-top:1px solid var(--line);font-size:15px}
+summary{cursor:pointer;font-weight:600;font-size:16px;margin-bottom:8px}
+details p{margin:8px 0}
+footer a{white-space:nowrap}
+footer{font-size:14px;color:var(--sub);margin-top:23px}
+@media(max-width:930px){
+ main{padding:23px 20px 35px}.wrap{grid-template-columns:1fr 355px;gap:12px}
+ .panel{padding:16px}#controls{gap:10px}.unit b{font-size:16px}
+ .options button{padding:5px 7px}.play{gap:6px}.play button{padding:6px 9px}
+}
+@media(max-width:780px){
+ main{max-width:640px;padding:17px 14px 34px}.wrap{display:flex;flex-direction:column;gap:12px;margin:15px 0 12px}
+ #canvas{flex:none;height:min(68vw,350px);min-height:190px}
+ #controls{display:contents}#space{order:2}.setup,.chart{padding:14px 16px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}.setup{order:1}.chart{order:3}
+ #state{grid-template-columns:1fr 1fr;gap:12px}#state>div:first-child{grid-column:1/-1}#state>div+div{padding:0;border-left:0}#state small{font-size:13px}
+ .setup h2,.big,h2{font-size:17px}.options{margin:7px 0 3px}header p{font-size:14px}
+ nav{letter-spacing:0}.title{flex-wrap:wrap;gap:5px}
+}
+@media(max-width:390px){
+ main{padding-left:9px;padding-right:9px}#space,.setup,.chart,#state{padding:12px}
+ #lineup{gap:2px}.unit b{font-size:14px}.unit small,.mini{font-size:12px}#pose strong{font-size:14px}
+ .play button{font-size:13px;padding:6px 7px}#play{min-width:64px}#clock{font-size:13px}
+ nav,nav a{font-size:12px}.title small{font-size:12px}h1{font-size:23px}#state small{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<nav><span>黑洞与终局物质　/　五体实验</span><a href="joint.csv" download>下载两组数据 ↓</a></nav>
+<header>
+<h1>五个单元会排成什么形状？</h1>
+<p>起初每个单元的惯性都是 1。只改变四个外点的初始高度，观察位置和惯性怎样一起变化。</p>
+</header>
+<noscript>本实验需要启用 JavaScript。也可直接查看同目录的 joint.csv 和 shapes.svg。</noscript>
+<div class="wrap">
+<section id="space" class="panel" aria-labelledby="geometry">
+<div class="row"><div id="pose"><strong id="geometry">相对位置</strong><small>拖动旋转</small></div><button class="mini" id="reset">还原视角</button></div>
+<svg viewBox="0 0 520 356" id="canvas" role="img" aria-label="可旋转的五个单元。拖动或用方向键旋转投影。" tabindex="0"></svg>
+<div class="title"><small>当前惯性</small><small>编号固定，线段只标示间距</small></div>
+<div id="lineup"></div>
+</section>
+<aside id="controls" class="panel">
+<section class="setup">
+<div class="row"><label for="height" class="big">初始半高</label><output for="height" id="z">0.30 R</output></div>
+<div class="options">
+<button id="caseA" aria-pressed="true">A　半高 0.30</button>
+<button id="caseB" aria-pressed="false">B　半高 0.01</button>
+</div>
+<input type="range" id="height" min="1" max="60" value="30" aria-label="初始半高，单位为平衡半径的百分之一">
+<div class="row ends"><span>0.01 R　接近平面</span><span>0.60 R</span></div>
+</section>
+<section class="chart">
+<div class="title"><h2>惯性随时间变化</h2><small>点按曲线区域跳转</small></div>
+<svg id="trace" viewBox="0 0 406 176" role="img" aria-label="五个单元的惯性曲线，横轴是时间，纵轴是惯性"></svg>
+<div class="legend" id="legend"></div>
+<div class="play"><button id="play">播放</button><button id="start">起点</button><button id="end">末帧</button><output for="time" id="clock">0 / 240</output></div>
+<input type="range" id="time" min="0" max="240" value="0" aria-label="经过的时间">
+</section>
+</aside>
+</div>
+<section id="state" class="panel">
+<div><small>当前位置与模板的比较</small><strong id="status" aria-live="polite"></strong></div>
+<div><small>中心加四邻　最大差</small><strong id="tetra">—</strong></div>
+<div><small>三角双锥　最大差</small><strong id="bip">—</strong></div>
+</section>
+<p id="prompt">选择 A 或 B，再点击“起点”和“播放”。观察原先在中央的 0 号是否仍在中央。也可以把时间移到末帧，再改变初始半高。</p>
+<details>
+<summary>实验规则、读数与适用范围</summary>
+<p>每一步都先计算全部五个单元相互接通的方向和数量。方向改变加速度，数量改变各自的惯性。0 号作为移动的坐标原点，已从另外四个点的加速度中减去它的加速度。画面按五点的平均位置居中。</p>
+<p>长度用四面体平衡半径 R 表示，时间用 R 的 3/2 次方作单位。外点的初始水平坐标为正负 0.7 R，高度交错，另有固定的微小不对称偏移。速度初值为零。更新速率 0.25，速度阻尼 0.5。四阶 Runge–Kutta 积分步长为 0.1。</p>
+<p>图上连线表示十对点的相对位置。四面体模板固定理论半径，试遍五种中心。双锥模板按当前赤道边长和极间距拟合，试遍十种极点组合。所列最大差是各模板最合适的编号下，边长偏差绝对值的最大值。低于 0.001 R 时标为接近该模板。两种误差的定义不同，不能用其大小比较稳定性。曲线重合时后绘的颜色会覆盖前一条。</p>
+<p>这是忽略传递迟延和离散涨落的连续平均模型。参数由一个目标四面体反求，在两种排列间保持相同。单条轨迹只反映选定起点的演化。完整假设、方程与局部稳定性证明见同目录的 <a href="feedback.md">feedback.md</a>。</p>
+</details>
+<footer>探索性模型，未作天体或化学实证。　<a href="shapes.svg">实验图</a>　<a href="windows.svg">固定惯性的区间图</a>　<a href="README.md">专题说明</a></footer>
+</main>
+<script id="model">
+// SPDX-License-Identifier: Apache-2.0
+// Independent integrator in relative positions / R. No force points at
+// an ideal angle. Shape templates are used only after evolution.
+"use strict";
+const Model = (() => {
+  const w = Math.sqrt(3 / 8), mu = 5 / 3, beta = .1, a = 4*w**3;
+  const R = (w*(mu+a)+4*mu+a*(mu+2*a))/(2*(mu+a));
+  const C = 4*(2-beta*(mu+1));
+  const O = mu*(2-beta*(mu+1))+3*w*(2-2*beta);
+  const t = (mu-1)/(mu*C-O), b = 1-t*O;
+  const rate = .25, drag = .5;
+  const offsets = [[.001,-.003,.002],[0,-.002,.005],
+                   [.002,-.004,.003],[.002,.005,-.004]];
+  const signs = [[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]];
+  const pairs = [];
+  for (let i=0; i<5; i++) for (let j=i+1; j<5; j++) pairs.push([i,j]);
+
+  // State stores 5 positions, 5 velocities and 5 inertias. The relative
+  // position and velocity of point 0 stay zero by subtraction.
+  function initial(z) {
+    const x = new Float64Array(35);
+    x.fill(1,30);
+    for (let i=0;i<4;i++) {
+      for (let k=0;k<3;k++) x[3*(i+1)+k] = signs[i][k]*(k===2?z:.7)+offsets[i][k];
+    }
+    return x;
+  }
+
+  // Scratch space is private. All time steps are evaluated synchronously.
+  const h = new Float64Array(25), e = new Float64Array(75);
+  const degree = new Float64Array(5), first = new Float64Array(15);
+  function derivative(x,d) {
+    degree.fill(0);
+    first.fill(0);
+    for (let i=0;i<5;i++) {
+      const m = x[30+i];
+      if (!(m>0 && m<=3.4)) throw Error("惯性超过接收规则的适用范围");
+      let contacts = 0;
+      for (let j=0;j<5;j++) {
+        if (i===j) continue;
+        const u = 3*i, v = 3*j, l = i*5+j;
+        const sq = (x[v]-x[u])**2+(x[v+1]-x[u+1])**2+(x[v+2]-x[u+2])**2;
+        if (sq<1e-12) throw Error("两单元重合，方程不再适用");
+        h[l] = x[30+j]/Math.sqrt(sq);
+        degree[i] += h[l];
+        contacts += h[l]*(2-beta*(m+x[30+j]));
+        for (let k=0;k<3;k++) {
+          e[3*l+k] = h[l]*(x[v+k]-x[u+k])/sq;
+          first[u+k] += e[3*l+k];
+        }
+      }
+      d[30+i] = rate*(b-m+t*m*contacts);
+    }
+    for (let i=0;i<5;i++) {
+      for (let k=0;k<3;k++) {
+        let exchange = 0;
+        for (let j=0;j<5;j++) {
+          const l = i*5+j;
+          exchange += h[l]*first[3*j+k]-e[3*l+k]*degree[j];
+        }
+        const l = 3*i+k;
+        d[l] = x[l+15];
+        d[l+15] = first[l]+exchange/(2*R)-drag*x[l+15];
+      }
+    }
+    for (let i=3;i<15;i++) d[15+i] -= d[15+i%3];
+    d.fill(0,15,18);
+  }
+
+  function sample(x) {
+    const p = Array.from({length:5}, (_,i) => [...x.slice(3*i,3*i+3)]);
+    const edges = pairs.map(([i,j]) => Math.hypot(...p[i].map((u,k)=>u-p[j][k])));
+    let tetra=Infinity, center, bip=Infinity, poles;
+    for(let i=0;i<5;i++) {
+      const err = Math.max(...pairs.map((q,j)=>Math.abs(edges[j]-(q.includes(i)?1:Math.sqrt(8/3)))));
+      if(err<tetra) { tetra=err; center=i; }
+    }
+    pairs.forEach((pair,l) => {
+      const equator = pairs.map(([i,j])=> !pair.includes(i)&&!pair.includes(j));
+      const side = edges.reduce((s,v,i)=>s+(equator[i]?v:0),0)/3;
+      const target = Math.sqrt(side*side/3+(edges[l]/2)**2);
+      const err = Math.max(...edges.map((d,i)=>i===l?0:Math.abs(d-(equator[i]?side:target))));
+      if (err<bip) { bip=err; poles=pair; }
+    });
+    return {p, mass:[...x.slice(30)], tetra, center, bip, poles};
+  }
+
+  function compute(z,end=240,steps=10) {
+    const x = initial(z);
+    const [k1,k2,k3,k4,tmp] = Array.from({length:5},()=>new Float64Array(35));
+    const dt=1/steps, rows=[sample(x)];
+    for (let n=1;n<=end;n++) {
+      for (let j=0;j<steps;j++) {
+        derivative(x,k1);
+        for (let i=0;i<35;i++) tmp[i] = x[i]+dt*k1[i]*.5;
+        derivative(tmp,k2);
+        for (let i=0;i<35;i++) tmp[i] = x[i]+dt*k2[i]*.5;
+        derivative(tmp,k3);
+        for (let i=0;i<35;i++) tmp[i] = x[i]+dt*k3[i];
+        derivative(tmp,k4);
+        for (let i=0;i<35;i++) x[i] += dt*(k1[i]+2*k2[i]+2*k3[i]+k4[i])/6;
+      }
+      rows.push(sample(x));
+    }
+    return rows;
+  }
+  return {pairs, compute, R, b, alpha:R*t, beta, rate, drag};
+})();
+</script>
+<script>
+"use strict";
+const el = id=>document.getElementById(id);
+const colors = ["#ffc275","#60dfbd","#73bdff","#ff90a3","#bbb0ff"];
+const body = el("canvas"), trace = el("trace"), slider = el("height"), time = el("time");
+let az, tilt, frames=[], playing=false, token, dragged, lastZ=0, chartY;
+const label = (x,y,text,anchor="middle",size=14,color="#b2c6d8") =>
+  '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+color+'" font-size="'+size+'">'+text+'</text>';
+const line = (x,y,u,v,color,weight=1,dash="") =>
+  '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+weight+'" stroke-dasharray="'+dash+'"/>';
+const circle = (x,y,r,fill,stroke="none",width=1) =>
+  '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'"/>';
+const tickX = t=>40+350*t/240;
+const markup = colors.map((c,i)=>'<div class="unit"><small style="color:'+c+'">'+i+' 号</small><b id="m'+i+'"></b></div>');
+el("lineup").innerHTML=markup.join("");
+el("legend").innerHTML=colors.map((c,i)=>'<span><span class="dot" style="background:'+c+'"></span>'+i+' 号</span>').join("");
+
+function projected(sample, angle=az, pitch=tilt) {
+  const points = sample.p;
+  const avg = [0,1,2].map(k=>points.reduce((s,p)=>s+p[k],0)/5);
+  const ca = Math.cos(angle), sa=Math.sin(angle), ct=Math.cos(pitch), st=Math.sin(pitch);
+  return points.map(p=>{
+    const [x,y,z] = p.map((a,k)=>a-avg[k]), q=sa*x+ca*y;
+    return [ca*x-sa*y, st*q-ct*z, ct*q+st*z];
+  });
+}
+
+function home() {
+  // Both preset experiments use the same camera throughout.
+  az=.38;
+  tilt=.13;
+}
+function space(row) {
+  const p=projected(row);
+  const scale=139/Math.max(1.03,...p.map(q=>Math.hypot(...q)));
+  const dots=p.map(([x,y,z],i)=>({x:260+x*scale,y:178+y*scale,z,i}));
+  let s="";
+  for(const r of [scale,scale/2]) s+=circle(260,178,r,"none","#2c485b",1);
+  s+=line(42,178,478,178,"#2c485b",1,"3 6")+line(260,15,260,341,"#2c485b",1,"3 6");
+  for(const [i,j] of Model.pairs) {
+    const a=dots[i],b=dots[j], depth=(a.z+b.z)/2;
+    s+=line(a.x,a.y,b.x,b.y,depth<-.02?"#4f7993":"#96bdcf",depth<-.02?1.5:2,depth<-.02?"6 6":"");
+  }
+  for(const {x,y,z,i} of dots.sort((a,b)=>a.z-b.z)) {
+    const r=19+2.5*z;
+    s+=circle(x,y,r+6,"#102237")+circle(x,y,r+2,"#0b1d2d",colors[i],1.3);
+    s+=circle(x,y,r-2,colors[i])+label(x,y+6,i,"middle",18,"#0c1e2d");
+  }
+  body.innerHTML=s;
+}
+function plot(){
+  const masses=frames.flatMap(q=>q.mass);
+  const bottom=Math.floor(Math.min(...masses)*10-.35)/10;
+  const top=Math.ceil(Math.max(...masses)*10+.35)/10;
+  chartY=u=>147-133*(u-bottom)/(top-bottom);
+  let s="";
+  for(const t of [0,60,120,180,240]){
+    s+=line(tickX(t),14,tickX(t),147,"#30485d")+label(tickX(t),168,t);
+  }
+  for(let n=0;n<=4;n++){
+    const v=bottom+(top-bottom)*n/4, y=chartY(v);
+    s+=line(40,y,390,y,"#30485d")+label(32,y+5,v.toFixed(2),"end",13);
+  }
+  for (const i of [4,3,2,1,0]){
+    const points=frames.map((q,t)=>tickX(t).toFixed(2)+","+chartY(q.mass[i]).toFixed(2)).join(" ");
+    s+='<polyline points="'+points+'" fill="none" stroke="'+colors[i]+'" stroke-width="2.6" stroke-linejoin="round"/>';
+  }
+  trace.innerHTML=s+'<g id="cursor"></g>';
+}
+function describeError(v){
+  return (v<.00001?"< 0.00001":v.toFixed(5))+" R";
+}
+function paint(){
+  const t=Number(time.value), q=frames[t], x=tickX(t);
+  space(q);
+  el("clock").textContent=t+" / 240";
+  time.setAttribute("aria-valuetext",t+" 个时间单位");
+  let cursor=line(x,9,x,151,"#ecf5fb",1.5,"3 3");
+  q.mass.forEach((m,i)=>{
+    el("m"+i).textContent=m.toFixed(4);
+    cursor+=circle(x,chartY(m),3.9,colors[i],"#102234",1.3);
+  });
+  el("cursor").innerHTML=cursor;
+  el("tetra").textContent=describeError(q.tetra);
+  el("bip").textContent=describeError(q.bip);
+  const status=q.tetra<.001 ? "接近四面体，中心为 "+q.center+" 号" :
+    q.bip<.001 ? "接近双锥，两极为 "+q.poles.join("、")+" 号" : "与两种模板均有差距";
+  if (el("status").textContent!==status) el("status").textContent=status;
+}
+function pause(){
+  playing=false;
+  cancelAnimationFrame(token);
+  el("play").textContent="播放";
+}
+function move(t){
+  pause();
+  time.value=t;
+  paint();
+}
+function calculate(){
+  pause();
+  const z=Number(slider.value)/100;
+  if(z===lastZ) return;
+  try{ frames=Model.compute(z); }
+  catch(e){slider.value=Math.round(100*lastZ);el("status").textContent=e.message;return;}
+  lastZ=z;
+  el("z").textContent=z.toFixed(2)+" R";
+  slider.setAttribute("aria-valuetext",el("z").textContent);
+  el("caseA").setAttribute("aria-pressed",String(z===.3));
+  el("caseB").setAttribute("aria-pressed",String(z===.01));
+  home();plot();paint();
+}
+el("play").onclick=()=>{
+  if(playing) {pause();return;}
+  if(Number(time.value)>=240) {time.value=0;paint();}
+  playing=true;
+  el("play").textContent="暂停";
+  const start=performance.now(), initial=Number(time.value);
+  const tick=now=>{
+    if(!playing) return;
+    const t=Math.min(240,initial+Math.floor(Math.max(0,now-start)*.012));
+    if(t!==Number(time.value)) {time.value=t;paint();}
+    if(t>=240) pause();
+    else token=requestAnimationFrame(tick);
+  };
+  token=requestAnimationFrame(tick);
+};
+el("caseA").onclick=()=>{slider.value=30;calculate();};
+el("caseB").onclick=()=>{slider.value=1;calculate();};
+el("reset").onclick=()=>{home();paint();};
+el("start").onclick=()=>move(0);
+el("end").onclick=()=>move(240);
+slider.oninput=calculate;
+time.oninput=()=>move(time.value);
+trace.onclick=e=>{
+  const p=trace.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+  const x=p.matrixTransform(trace.getScreenCTM().inverse()).x;
+  move(Math.round(240*(x-40)/350));
+};
+body.onpointerdown=e=>{
+  dragged={x:e.clientX,y:e.clientY,az,tilt,id:e.pointerId};
+  body.setPointerCapture(e.pointerId);
+};
+body.onpointermove=e=>{
+  if(!dragged||e.pointerId!==dragged.id) return;
+  az=dragged.az+(e.clientX-dragged.x)*.012;
+  tilt=dragged.tilt+(e.clientY-dragged.y)*.012;
+  space(frames[Number(time.value)]);
+};
+body.onlostpointercapture=()=>{dragged=null;};
+body.onkeydown=e=>{
+  if(!["ArrowRight","ArrowLeft","ArrowUp","ArrowDown"].includes(e.key)) return;
+  e.preventDefault();
+  az+=e.key==="ArrowRight" ? .14 : e.key==="ArrowLeft" ? -.14 : 0;
+  tilt+=e.key==="ArrowDown" ? .14 : e.key==="ArrowUp" ? -.14 : 0;
+  space(frames[Number(time.value)]);
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden) pause();});
+time.value=240;
+calculate();
+</script>
+</body>
+</html>
