@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>前后两代宇宙 · 遗留物计算器</title>
+<style>/* BHA-CSS */</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="rail"><span class="emblem" aria-hidden="true"></span>黑洞与终局物质 <span aria-hidden="true">/</span> 跨代计算
+      <span class="right">条件模型　·　离线</span></div>
+    <h1>更早的宇宙，留下了多少？</h1>
+    <p>一个黑洞对应下一代的一个原子。沿用这个假设，改变传递规则，比较前后两代的温度、时钟、半径和常数。</p>
+    <p class="caution">这里展示假设的推论。相邻宇宙尚无实测数据，数值成立还需要通过下方的残光检验。</p>
+  </header>
+  <nav aria-label="算例">
+    <span>从算例开始</span>
+    <button data-preset="one">只看上一代</button><button data-preset="three">只算三代</button>
+    <button data-preset="forever">无限代留一半</button><button data-preset="scaled">每代标尺减半</button>
+    <button data-preset="field">一半来自场</button><button data-preset="solar">太阳质量</button>
+    <button id="reset">重置</button>
+  </nav>
+  <div class="workspace">
+    <aside aria-label="输入参数">
+      <div class="sectionhead"><h2>传递规则</h2><span class="pill">本代为 0</span></div>
+      <label for="depth">追溯多少代</label>
+      <select id="depth"><option value="1">1 代</option><option value="2">2 代</option>
+        <option value="3">3 代</option><option value="7">7 代</option><option value="20">20 代</option>
+        <option value="100">100 代</option><option value="1000">1,000 代</option>
+        <option value="inf" selected>无限多代</option></select>
+      <div class="line"><label for="q">冷物质保留率</label><output id="qVal" for="q">50%</output></div>
+      <input id="q" type="range" min="0" max="1000" step="1" value="500">
+      <p class="help">第一份来自主黑洞。更早各代只加尚未并入它的独立冷物质。</p>
+      <label for="step">每代长度与时间的倍率</label>
+      <select id="step">
+        <option value="0.25">× 0.25</option><option value="0.5">× 0.5</option><option value="1" selected>× 1　沿用标尺</option>
+        <option value="2">× 2</option><option value="4">× 4</option>
+      </select>
+      <p class="help">质量、温度反向变化。保持无量纲耦合相同。</p>
+      <div class="line"><label for="mass">本代主黑洞质量</label><output id="massVal" for="mass"></output></div>
+      <input id="mass" type="range" min="12" max="32" value="26" step=".01">
+      <div class="ends"><span>10¹² kg</span><span>对数刻度</span><span>10³² kg</span></div>
+      <div class="line"><label for="spin">自旋绝对值 |χ|</label><output id="spinVal" for="spin"></output></div>
+      <input id="spin" type="range" min="0" max="1000" step="1" value="0">
+      <div class="line"><label for="field">原始场对最终质量的贡献</label><output id="fieldVal" for="field"></output></div>
+      <input id="field" type="range" min="0" max="99" step="1" value="0">
+      <p class="help">另设旧场能量密度随尺度因子的倒数下降，局部视界仍只由黑洞自身决定。</p>
+      <div class="line"><label for="helium">氦占净重子的比例</label><output id="heliumVal" for="helium"></output></div>
+      <input id="helium" type="range" min="0" max="1000" value="245" step="1">
+      <p class="help">其余为氢。热自由度按 106.75 计算，固定净重子与光子数之比。</p>
+    </aside>
+    <div class="out">
+      <section class="stop" id="diverge" hidden>
+        <h2>正质量的总和发散</h2>
+        <p>无限代各加一份新质量且全部保留，前 N 代就有 N 份。这个分支没有有限的总质量，无法继续计算热端。可以选择有限代数，或降低保留率。</p>
+        <button id="recover">改成每代保留 90%</button>
+      </section>
+      <div id="calc">
+        <section class="history">
+          <div class="sectionhead"><h2>谁贡献了冷质量</h2><span id="factor"></span></div>
+          <div class="figure" id="strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="legend" id="shares"></div>
+          <p id="summary" role="status" aria-live="polite"></p>
+        </section>
+        <section>
+          <div class="sectionhead"><h2>三代的尺度</h2><button class="textbutton" id="download">导出 CSV ↓</button></div>
+          <div id="answer"></div>
+          <p class="help">热端取标记停止增重时刻。每列的黑洞将传给右边一代。蒸发采用同质量无自转黑体参照。旧年龄按尘埃与真空背景近似。</p>
+          <p class="help" id="regime"></p>
+          <details id="constbox"><summary>比较常数、原子外形和普朗克尺度</summary><div id="constants"></div>
+            <p class="help">统一使用本代的米、秒、千克和开尔文。无量纲常数在这个例子中按输入保持一致。强耦合在每代对应的 Z 玻色子能标比较。</p>
+          </details>
+        </section>
+        <section>
+          <div class="sectionhead"><h2>同一批光，两次计时</h2><span class="pill">本代 → 下一代</span></div>
+          <p class="explain">把全部物质都分给主黑洞和冷遗留物。第一条从标记数反推，第二条用残留光对应目标真空能反推。</p>
+          <div id="timebars" role="img"></div>
+          <p class="finding" id="vac"></p><p class="help" id="exposure"></p>
+        </section>
+        <section>
+          <div class="sectionhead"><h2>原子外形从哪里来</h2></div>
+          <p id="scaleNote"></p>
+          <p class="help">几何投影低于普朗克长度时，经典外推本身失去依据。这里用氢-1 的单物种算例，独立于上面的氢氦混合值。</p>
+        </section>
+        <section>
+          <div class="sectionhead"><h2>如果留下的是自由辐射</h2><span class="pill">独立试算</span></div>
+          <p class="explain">每代新输入普通热浴能量的 1%。试用与输入参数相同的代数和保留率，比较两种退耦时机。这里的能量没有再次加入上面的质量预算。</p>
+          <div id="neff"></div>
+          <p class="help">虚线标出一组指定数据与正额外辐射先验下的 95% 上限 0.107。这个比较不约束普通冷质量。</p>
+        </section>
+        <details class="method">
+          <summary>量的定义、公式与局限</summary>
+          <p>冷物质系数 C 等于 1 + q + q² + …，每个标记的旧冷质量为 X = CM。原始场的贡献为 1 − f。混合标记的最终平均质量为 m，每标记普通热熵为 σ k<sub>B</sub>。</p>
+          <p>取相同标尺时，Ω = fm/(3X)。热根满足 Aθ⁴ + 2fBm c²θ³/3 = (ℏc)³ρ<sub>Λ</sub>/Ω²，其中 θ = k<sub>B</sub>T，A = π²g/30，B = 2π²g/(45σ)。温度按每代的标尺换算。若让旧光全部传递，过高的真空能倍数表示这一组规则不能同时成立。</p>
+          <p>本页沿用 H₀ = 67.4 km s⁻¹ Mpc⁻¹，Ωₘ = 0.315，T₀ = 2.72548 K。计算中的时间按儒略年换算。永久正真空下整代的固有时间无穷长。若改变真空演化，需另加动力学。</p>
+          <p>同目录的 README.md、closure.md、field.md、sizes.md 和 reproduce.md 收录推导、数据来源与可复算脚本。</p>
+        </details>
+      </div>
+    </div>
+  </div>
+  <footer><span>黑洞与终局物质　/　公开研究假说</span><span>数值只表示所选参数的计算结果</span></footer>
+</main>
+<noscript>请在浏览器中启用 JavaScript，或阅读随附的 README.md 静态表。</noscript>
+<script>/* BHA-ENGINE */</script>
+<script>/* BHA-CONTROL */</script>
+</body></html>

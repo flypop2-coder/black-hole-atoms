@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>前后两代宇宙 · 遗留物计算器</title>
+<style>/* SPDX-License-Identifier: Apache-2.0 */
+:root{--paper:#f7f6f0;--sheet:#fffefa;--ink:#162f35;--muted:#50666c;--teal:#006753;--copper:#9d401b;--fine:#d6ddd7;--soft:#e4f0e9;--warning:#fcf0e6;--a:#006854;--b:#609686;--d:#c86431;--e:#e6b778;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.65}
+@media(prefers-color-scheme:dark){:root{--paper:#121c20;--sheet:#19272c;--ink:#e3eee9;--muted:#adbfbe;--teal:#72d9b2;--copper:#ffaf7e;--fine:#34494a;--soft:#193e38;--warning:#423129;--a:#6ad5aa;--b:#418b81;--d:#f6936b;--e:#eed098}}
+*{box-sizing:border-box}
+body{margin:0}
+main{width:min(1160px,94%);margin:0 auto;padding:25px 0 32px}
+h1,h2,p{margin:0}
+h1{font-family:"Songti SC",STSong,"Noto Serif CJK SC",serif;font-size:clamp(25px,4.5vw,46px);line-height:1.25;letter-spacing:.02em;margin:21px 0 10px}
+h2{font-size:19px;line-height:1.45;letter-spacing:.02em}
+header>p{font-size:16px;max-width:56em}
+.rail,footer,.sectionhead,.line,.ends,nav,.legend,.barlabel{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rail{justify-content:flex-start;padding-bottom:11px;border-bottom:1px solid var(--fine);font-size:14px;color:var(--teal);font-weight:600}
+.emblem{border:2px solid currentColor;border-radius:50%;width:19px;height:19px;position:relative;margin-right:4px}
+.emblem:before{content:"";position:absolute;inset:3px;background:var(--teal);border-radius:50%}
+.emblem:after{content:"";position:absolute;left:-6px;right:-6px;top:7px;border-top:1px solid currentColor;transform:rotate(-26deg)}
+.right{margin-left:auto;color:var(--muted);font-size:13px;font-weight:500}
+.caution{font-size:14px;color:var(--copper);margin-top:6px}
+nav{justify-content:flex-start;flex-wrap:wrap;margin:21px 0 18px}
+nav>span{color:var(--muted);font-size:14px;margin-right:4px}
+button,select{appearance:none;font:inherit;cursor:pointer;background:var(--sheet);color:var(--ink);border:1px solid var(--fine);border-radius:7px;font-size:14px;padding:7px 13px;min-height:38px}
+button:hover,select:hover{border-color:var(--teal)}
+button[aria-pressed="true"]{background:var(--teal);color:var(--sheet);border-color:var(--teal)}
+:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+#reset,.textbutton{color:var(--teal);border:0;background:transparent;text-decoration:underline;text-underline-offset:4px}
+#reset{margin-left:auto}
+.workspace{display:grid;grid-template-columns:minmax(282px,30%) minmax(0,1fr);gap:21px;align-items:start}
+aside,section,.method{background:var(--sheet);padding:22px 24px;border-radius:13px;border:1px solid var(--fine)}
+aside{padding:21px}
+.out,.workspace>*{min-width:0}
+section,.method{margin-bottom:16px}
+.sectionhead{margin-bottom:13px;flex-wrap:wrap}
+.pill,#factor{font-size:13px;color:var(--teal);background:var(--soft);padding:3px 9px;border-radius:5px;font-weight:550}
+label{display:block;font-size:14px;line-height:1.5;font-weight:600}
+.line,aside>label{margin-top:19px}
+.line{flex-wrap:wrap;row-gap:3px}
+output,num,.legend b,#factor,.barlabel b{font-variant-numeric:tabular-nums}
+output{font-size:14px;color:var(--teal);font-weight:600}
+select{appearance:auto;display:block;margin:7px 0 9px;width:100%;padding:9px 10px}
+input[type="range"]{accent-color:var(--teal);margin:5px 0 0;width:100%;height:23px;cursor:pointer}
+.ends,.help,.explain{color:var(--muted);font-size:13px;line-height:1.65}
+.ends{font-size:12px}
+.help{margin-top:6px}
+.explain{font-size:14px;margin:4px 0 12px}
+.history{border-top:3px solid var(--teal)}
+.figure{display:flex;overflow:hidden;border-radius:5px;margin:18px 0 14px;height:27px}
+.figure i,.legend em{background:var(--a)}
+.figure i:nth-child(2),.legend div:nth-child(2) em{background:var(--b)}
+.figure i:nth-child(3),.legend div:nth-child(3) em{background:var(--d)}
+.figure i:nth-child(4),.legend div:nth-child(4) em{background:var(--e)}
+.legend{align-items:flex-start;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 13px}
+.legend div{font-size:13px;color:var(--muted)}
+.legend em{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.legend b{display:block;font-size:clamp(16px,1.5vw,21px);line-height:1.5;color:var(--ink)}
+#summary,.finding,.stop p,#scaleNote{font-size:15px}
+#answer,.matrix{width:100%}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:14px;line-height:1.4}
+th,td{text-align:right;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--fine);padding:9px 6px}
+th:first-child{text-align:left;width:32%;font-weight:500;color:var(--muted)}
+tr>*:nth-child(3){background:var(--soft)}
+thead th{font-weight:600;color:var(--teal);background:var(--paper)}
+td{white-space:nowrap}
+th small{font-weight:400;color:var(--muted);font-size:12px;margin-left:4px;white-space:nowrap}
+sup{font-size:.73em;line-height:0}
+num{font-weight:625;white-space:nowrap}
+td num{font-weight:500}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--teal);font-size:14px;font-weight:600;padding:6px 0}
+details[open] summary{margin-bottom:10px}
+.method p{font-size:14px;line-height:1.8;margin:9px 0}
+.barlabel{font-size:14px;line-height:1.5;margin:10px 0 5px;flex-wrap:wrap}
+.bar{height:11px;background:var(--fine);border-radius:3px;position:relative}
+.bar i{background:var(--teal);display:block;height:100%;border-radius:3px}
+.bar.warn i{background:var(--copper)}
+.bar em{position:absolute;border-left:2px dashed var(--ink);top:-4px;bottom:-4px}
+.finding,.stop{color:var(--copper);background:var(--warning);border-radius:6px;margin-top:19px;padding:13px 15px}
+#regime:not(:empty){color:var(--copper)}
+.stop{padding:25px;margin:0;display:grid;gap:14px;justify-items:start}
+[hidden]{display:none!important}
+#neff{margin-bottom:16px}
+footer{font-size:12px;color:var(--muted);margin-top:12px;border-top:1px solid var(--fine);padding-top:16px;flex-wrap:wrap}
+@media(max-width:1050px){
+ .workspace{grid-template-columns:265px minmax(0,1fr);gap:13px}
+ aside,section,.method{padding:16px}
+ td,th{padding:8px 3px;font-size:13px}
+ th small{display:block;margin:1px 0 0}
+}
+@media(max-width:820px){
+ .workspace{display:block}
+ aside{margin-bottom:16px}
+ aside .line,aside>label{margin-top:12px}
+ .help{font-size:13px}
+ .legend b{font-size:18px}
+ #reset{margin-left:0}
+}
+@media(max-width:550px){
+ main{padding:14px 0;width:calc(100% - 22px)}
+ .rail,.right{font-size:11px;gap:5px}
+ header>p{font-size:14px}
+ h1{margin-top:16px}
+ h2{font-size:17px}
+ nav{gap:6px;margin:13px 0}
+ nav>span{display:none}
+ button{padding:5px 9px;font-size:13px}
+ select{font-size:16px}
+ aside,section,.method{padding:12px}
+ th,td{padding:8px 1px;font-size:clamp(10px,3vw,13px)}
+ th:first-child{width:27%}
+ th small{font-size:10px}
+ td sup{font-size:.72em}
+ .legend{grid-template-columns:1fr 1fr;row-gap:9px}
+ .help,.legend div{font-size:12px}
+ .barlabel{font-size:13px}
+ #summary,.finding,.stop p,#scaleNote{font-size:14px}
+}
+@media print{
+ :root{color-scheme:light;--paper:white;--sheet:white;--ink:black;--muted:#333;--teal:#064;--copper:#742;--fine:#aaa;--soft:#eee;--warning:white}
+ main{width:100%}nav,button,aside,.right{display:none}section,th,td{break-inside:avoid}
+ .workspace{display:block}section{margin:8px 0}details{break-before:auto}
+ *{print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="rail"><span class="emblem" aria-hidden="true"></span>黑洞与终局物质 <span aria-hidden="true">/</span> 跨代计算
+      <span class="right">条件模型　·　离线</span></div>
+    <h1>更早的宇宙，留下了多少？</h1>
+    <p>一个黑洞对应下一代的一个原子。沿用这个假设，改变传递规则，比较前后两代的温度、时钟、半径和常数。</p>
+    <p class="caution">这里展示假设的推论。相邻宇宙尚无实测数据，数值成立还需要通过下方的残光检验。</p>
+  </header>
+  <nav aria-label="算例">
+    <span>从算例开始</span>
+    <button data-preset="one">只看上一代</button><button data-preset="three">只算三代</button>
+    <button data-preset="forever">无限代留一半</button><button data-preset="scaled">每代标尺减半</button>
+    <button data-preset="field">一半来自场</button><button data-preset="solar">太阳质量</button>
+    <button id="reset">重置</button>
+  </nav>
+  <div class="workspace">
+    <aside aria-label="输入参数">
+      <div class="sectionhead"><h2>传递规则</h2><span class="pill">本代为 0</span></div>
+      <label for="depth">追溯多少代</label>
+      <select id="depth"><option value="1">1 代</option><option value="2">2 代</option>
+        <option value="3">3 代</option><option value="7">7 代</option><option value="20">20 代</option>
+        <option value="100">100 代</option><option value="1000">1,000 代</option>
+        <option value="inf" selected>无限多代</option></select>
+      <div class="line"><label for="q">冷物质保留率</label><output id="qVal" for="q">50%</output></div>
+      <input id="q" type="range" min="0" max="1000" step="1" value="500">
+      <p class="help">第一份来自主黑洞。更早各代只加尚未并入它的独立冷物质。</p>
+      <label for="step">每代长度与时间的倍率</label>
+      <select id="step">
+        <option value="0.25">× 0.25</option><option value="0.5">× 0.5</option><option value="1" selected>× 1　沿用标尺</option>
+        <option value="2">× 2</option><option value="4">× 4</option>
+      </select>
+      <p class="help">质量、温度反向变化。保持无量纲耦合相同。</p>
+      <div class="line"><label for="mass">本代主黑洞质量</label><output id="massVal" for="mass"></output></div>
+      <input id="mass" type="range" min="12" max="32" value="26" step=".01">
+      <div class="ends"><span>10¹² kg</span><span>对数刻度</span><span>10³² kg</span></div>
+      <div class="line"><label for="spin">自旋绝对值 |χ|</label><output id="spinVal" for="spin"></output></div>
+      <input id="spin" type="range" min="0" max="1000" step="1" value="0">
+      <div class="line"><label for="field">原始场对最终质量的贡献</label><output id="fieldVal" for="field"></output></div>
+      <input id="field" type="range" min="0" max="99" step="1" value="0">
+      <p class="help">另设旧场能量密度随尺度因子的倒数下降，局部视界仍只由黑洞自身决定。</p>
+      <div class="line"><label for="helium">氦占净重子的比例</label><output id="heliumVal" for="helium"></output></div>
+      <input id="helium" type="range" min="0" max="1000" value="245" step="1">
+      <p class="help">其余为氢。热自由度按 106.75 计算，固定净重子与光子数之比。</p>
+    </aside>
+    <div class="out">
+      <section class="stop" id="diverge" hidden>
+        <h2>正质量的总和发散</h2>
+        <p>无限代各加一份新质量且全部保留，前 N 代就有 N 份。这个分支没有有限的总质量，无法继续计算热端。可以选择有限代数，或降低保留率。</p>
+        <button id="recover">改成每代保留 90%</button>
+      </section>
+      <div id="calc">
+        <section class="history">
+          <div class="sectionhead"><h2>谁贡献了冷质量</h2><span id="factor"></span></div>
+          <div class="figure" id="strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="legend" id="shares"></div>
+          <p id="summary" role="status" aria-live="polite"></p>
+        </section>
+        <section>
+          <div class="sectionhead"><h2>三代的尺度</h2><button class="textbutton" id="download">导出 CSV ↓</button></div>
+          <div id="answer"></div>
+          <p class="help">热端取标记停止增重时刻。每列的黑洞将传给右边一代。蒸发采用同质量无自转黑体参照。旧年龄按尘埃与真空背景近似。</p>
+          <p class="help" id="regime"></p>
+          <details id="constbox"><summary>比较常数、原子外形和普朗克尺度</summary><div id="constants"></div>
+            <p class="help">统一使用本代的米、秒、千克和开尔文。无量纲常数在这个例子中按输入保持一致。强耦合在每代对应的 Z 玻色子能标比较。</p>
+          </details>
+        </section>
+        <section>
+          <div class="sectionhead"><h2>同一批光，两次计时</h2><span class="pill">本代 → 下一代</span></div>
+          <p class="explain">把全部物质都分给主黑洞和冷遗留物。第一条从标记数反推，第二条用残留光对应目标真空能反推。</p>
+          <div id="timebars" role="img"></div>
+          <p class="finding" id="vac"></p><p class="help" id="exposure"></p>
+        </section>
+        <section>
+          <div class="sectionhead"><h2>原子外形从哪里来</h2></div>
+          <p id="scaleNote"></p>
+          <p class="help">几何投影低于普朗克长度时，经典外推本身失去依据。这里用氢-1 的单物种算例，独立于上面的氢氦混合值。</p>
+        </section>
+        <section>
+          <div class="sectionhead"><h2>如果留下的是自由辐射</h2><span class="pill">独立试算</span></div>
+          <p class="explain">每代新输入普通热浴能量的 1%。试用与输入参数相同的代数和保留率，比较两种退耦时机。这里的能量没有再次加入上面的质量预算。</p>
+          <div id="neff"></div>
+          <p class="help">虚线标出一组指定数据与正额外辐射先验下的 95% 上限 0.107。这个比较不约束普通冷质量。</p>
+        </section>
+        <details class="method">
+          <summary>量的定义、公式与局限</summary>
+          <p>冷物质系数 C 等于 1 + q + q² + …，每个标记的旧冷质量为 X = CM。原始场的贡献为 1 − f。混合标记的最终平均质量为 m，每标记普通热熵为 σ k<sub>B</sub>。</p>
+          <p>取相同标尺时，Ω = fm/(3X)。热根满足 Aθ⁴ + 2fBm c²θ³/3 = (ℏc)³ρ<sub>Λ</sub>/Ω²，其中 θ = k<sub>B</sub>T，A = π²g/30，B = 2π²g/(45σ)。温度按每代的标尺换算。若让旧光全部传递，过高的真空能倍数表示这一组规则不能同时成立。</p>
+          <p>本页沿用 H₀ = 67.4 km s⁻¹ Mpc⁻¹，Ωₘ = 0.315，T₀ = 2.72548 K。计算中的时间按儒略年换算。永久正真空下整代的固有时间无穷长。若改变真空演化，需另加动力学。</p>
+          <p>同目录的 README.md、closure.md、field.md、sizes.md 和 reproduce.md 收录推导、数据来源与可复算脚本。</p>
+        </details>
+      </div>
+    </div>
+  </div>
+  <footer><span>黑洞与终局物质　/　公开研究假说</span><span>数值只表示所选参数的计算结果</span></footer>
+</main>
+<noscript>请在浏览器中启用 JavaScript，或阅读随附的 README.md 静态表。</noscript>
+<script>/* SPDX-License-Identifier: Apache-2.0
+ * SI scenario engine for the offline calculator. No external data or libraries.
+ * Uses dimensionless square roots and Simpson quadrature, separately checked
+ * against the Python Decimal kernels. See scales.md, field.md and closure.md.
+ */
+"use strict";
+const Aeon = (() => {
+  const pi=Math.PI,c=299792458,h=6.62607015e-34,hb=h/(2*pi),k=1.380649e-23;
+  const G=6.67430e-11, year=31557600, mp=1.67262192595e-27, me=9.1093837139e-31;
+  const alpha=.0072973525643,u=1.66053906892e-27,mH=1.00782503191*u,mHe=4.00260325465*u;
+  const H0=67400*pi/(648000e6*149597870700), om=.315, T0=2.72548;
+  const Hv=H0*Math.sqrt(1-om),Tde=hb*Hv/(2*pi*k), mPl=Math.sqrt(hb*c/G);
+  const vacuum=3*c*c*Hv*Hv/(8*pi*G),rho0=vacuum*om/(1-om)/(c*c);
+  const photon=pi**2*(k*T0)**4/(15*(hb*c)**3),eta=6.115e-10, g=106.75;
+  const A=pi*pi*g/30;
+  const defaults=Object.freeze({mass:1e26,q:.5,depth:Infinity,chi:0,step:1,f:1,y:.245});
+  const time=a => 2*Math.asinh(Math.sqrt((1-om)/om)*a**1.5)/(3*Hv*year);
+  function weights(q,n) {
+    if (!Number.isFinite(q) || q<0 || q>1 ||
+        (n!==Infinity && (!Number.isSafeInteger(n) || n<1))) throw RangeError("history");
+    if (q===1 && n===Infinity) return {finite:false};
+    const sum=t=>q===1?t:t===Infinity?1/(1-q):q===0?1:-Math.expm1(t*Math.log(q))/(1-q);
+    const total=sum(n);
+    const share=j=>j>n?0:q**(j-1)/total;
+    const tail=j=>j>n?0:q**(j-1)*sum(n-j+1)/total;
+    let count;
+    const target=.99*total;
+    if (q===0) count=1;
+    else if (q===1) count=Math.ceil(target);
+    else count=Math.max(1,Math.ceil(Math.log1p(-target*(1-q))/Math.log(q)));
+    if (count>1 && sum(count-1)>=target) count--;
+    if (sum(count)<target) count++;
+    return {finite:true,load:total,first:share(1),second:share(2),third:share(3),
+            older:tail(4),from3:tail(3),cover:count};
+  }
+  function base(config={}) {
+    const input={...defaults,...config};
+    const {mass,q,depth,chi,f,y,step}=input;
+    if (![mass,chi,step,f,y].every(Number.isFinite) || mass<1e10 || mass>1e34 ||
+        Math.abs(chi)>1 || step<.1 || step>10 || f<.01 || f>1 || y<0 || y>1)
+      throw RangeError("parameter outside calculator range");
+    const w=weights(q,depth);
+    if (!w.finite) return {input,...w};
+    const X=mass*w.load, nu=1/(1-.75*y);
+    const mf=nu*((1-y)*mH+y*mHe/4),sigma=7.04*nu/eta,B=2*pi*pi*g/(45*sigma);
+    const omega=f*mf/(3*X),scale=(vacuum*(hb*c)**3/(A*omega**2))**.25;
+    const mix=2*f*B*mf*c*c/(3*A*scale);
+    let z=1;
+    for (let i=0;i<4;i++) z-=((z+mix)*z**3-1)/((4*z+3*mix)*z*z);
+    const theta=scale*z, T=theta/k, n=B*(theta/(hb*c))**3;
+    const radiation=A*theta**4/(hb*c)**3, r=n*mf*c*c/radiation;
+    const Hr=Math.sqrt(8*pi*G*radiation/(3*c*c)),Hc=Hr*Math.sqrt(1+r);
+    let area=0;
+    for (let i=1;i<=64;i++) {
+      const x=i/64;
+      area+=(i===64?1:i%2?4:2)*x/Math.sqrt(1+r*(2*f/3+(1-f)*x+f*x**3/3));
+    }
+    const age=area/(192*Hr);
+    const N=4*pi*n*(c/Hc)**3/3;
+    const a=Math.cbrt(rho0/(X*n))/omega, aLight=(photon/vacuum/omega**2)**.25;
+    const V=(aLight/a)**4;
+    const b=Math.sqrt((1-chi)*(1+chi)), rg=G*mass/c**2, RA=rg*Math.sqrt(2*(1+b));
+    const TH=hb*c/(8*pi*k*rg)*2*b/(1+b);
+    const tau=5120*pi*G**2*mass**3/(hb*c**4)/year;
+    const a0=hb/(alpha*me*c), mapped=f*2*G*mH/(3*c*c*w.load)*Math.sqrt((1+b)/2);
+    const alphaG=G*mp**2/(hb*c), TinPlanck=theta/(mPl*c*c);
+    const sourceDepth=depth===Infinity?"∞":String(depth);
+    let neffLow=0,neffHigh=0;
+    if (w.load) {
+      neffLow=.01*w.load*4*10.75/7;
+      neffHigh=.01*w.load*4*g/7*(10.75/g)**(4/3);
+    }
+    const aTime=time(a);
+    return {input,...w,X,nu,mf,sigma,omega,T,age,N,TinPlanck,a,aLight,V,r,RA,TH,tau,alphaG,a0,
+            mapped,neffLow,neffHigh,sourceDepth,Efold:1/(Hv*year),Tde,
+            Tph:T0/a,aTime,lightTime:time(aLight),wave:omega*T,
+            Tnow:T0,needLog:Math.log10(V),TPlanck:mPl*c**2/k,
+            fieldToDust:3*(1-f)/f,
+            fieldAtRef:3*(1-f)/f/a**2,ratio:a0/mapped,
+            sampleApprox:f!==1,plWarning:TinPlanck>=1};
+  }
+  function generation(b,i) {
+    if (!b.finite || !Number.isInteger(i) || Math.abs(i)>12) throw RangeError("no generation");
+    const {mass,step}=b.input,s=step**i;
+    return {index:i,scale:s,hot:b.T/s,age:b.age*s,bhMass:mass/s,diameter:2*b.RA*s,
+            radius:b.RA*s,hawking:b.TH/s,evap:b.tau*s,bohr:b.a0*s,mapped:b.mapped*s,
+            sample:b.aTime*s,cmb:b.Tph/s,vacuumTemperature:b.Tde/s,vacuumEfold:b.Efold*s,
+            light:b.lightTime*s,oldWave:b.wave/s,c,h,k,G:G*s*s,mp:mp/s,me:me/s,
+            alpha,alphaG:b.alphaG,mu:mp/me,strong:.118,weak:1.1663787e-5*s*s,
+            planckLength:s*Math.sqrt(hb*G/c**3),planckT:b.TPlanck/s,
+            incoming:mass*step/s,Lambda:3*(Hv/(s*c))**2,omega:b.omega*step};
+  }
+  function radiation(q,n=Infinity,x1=.01,g0=g) {
+    if (![x1,g0].every(Number.isFinite) || x1<0 || g0<=0) throw RangeError("radiation");
+    const t=weights(q,n);
+    if (!t.finite) return Infinity;
+    return x1*t.load*4*g0/7*(10.75/g0)**(4/3);
+  }
+  return Object.freeze({base,weights,generation,radiation,defaults});
+})();
+if (typeof module!=="undefined" && typeof module.exports!=="undefined") module.exports=Aeon;
+</script>
+<script>/* SPDX-License-Identifier: Apache-2.0 */
+"use strict";
+(() => {
+  const $=id=>document.getElementById(id);
+  const narrow=window.matchMedia("(max-width:550px)");
+  const val=id=>Number($(id).value);
+  const fmt=(x,n=4,compact=false)=>{
+    if (!Number.isFinite(x)) return "∞";
+    if (x===0) return "0";
+    const v=Number(x.toPrecision(n));
+    const e=Math.floor(Math.log10(Math.abs(v)));
+    if (e>=-2 && e<4) return String(v);
+    const a=+((v/10**e).toPrecision(n));
+    return compact?a+"e"+e:a+"×10<sup>"+String(e).replace("-","−")+"</sup>";
+  };
+  const num=(x,n=4)=>"<num>"+fmt(x,n)+"</num>";
+  const pct=x=>x===0?"0%":x===1?"100%":x<1e-5?fmt(x*100,3)+"%":+(x*100).toPrecision(5)+"%";
+  const examples={one:{depth:1},three:{depth:3},forever:{},scaled:{step:.5},field:{depth:1,f:.5},solar:{mass:1.3271244e20/6.67430e-11,depth:1}};
+  const fields=["depth","q","step","mass","spin","field","helium"];
+  let massOverride=null, selected=null, current, values;
+  const mainRows=[
+    ["hot","热端温度","K"],["age","热端年龄","s"],["incoming","前身质量","kg"],
+    ["bhMass","传出黑洞质量","kg"],["radius","视界半径","m"],["diameter","等面积直径","m"],
+    ["hawking","黑洞温度","K"],["evap","蒸发参照","年"],["sample","数量匹配年龄","年"],
+    ["cmb","取样背景光","K"],["vacuumTemperature","晚期视界温度","K"],
+    ["vacuumEfold","真空膨胀时标","年"],["whole","整代固有时间","年"]
+  ];
+  const extraRows=[
+    ["bohr","玻尔半径","m"],["mapped","氢视界投影","m"],["oldWave","旧波等效温度","K"],
+    ["G","引力常数","SI"],["mp","质子质量","kg"],["me","电子质量","kg"],
+    ["alpha","精细结构常数",""],["mu","质子电子质量比",""],["alphaG","质子引力耦合",""],
+    ["strong","相应能标强耦合",""],["weak","费米常数","GeV⁻²"],
+    ["c","光速","m/s"],["h","普朗克常数","J s"],["k","玻尔兹曼常数","J/K"],
+    ["planckLength","普朗克长度","m"],["planckT","普朗克温度","K"],
+    ["Lambda","宇宙学常数","m⁻²"],["omega","入代长度比 Ω",""]
+  ];
+  const rows=(defs,label)=>{
+    const cell=(v,k)=>k==="whole"?"∞":fmt(v[k],narrow.matches?3:4,narrow.matches);
+    return '<table aria-label="'+label+'"><thead><tr><th scope="col">比较项目</th>'+
+      '<th scope="col">上一代</th><th scope="col">本代</th><th scope="col">下一代</th></tr></thead><tbody>'+
+      defs.map(([k,title,unit])=>'<tr data-key="'+k+'"><th scope="row">'+title+
+        (unit?"<small>"+unit+"</small>":"")+'</th>'+values.map(v=>'<td>'+cell(v,k)+'</td>').join("")+
+        '</tr>').join("")+'</tbody></table>';
+  };
+  const bar=(label,value,total,units,alarm=false,limit=null)=>{
+    const line=limit===null?"":'<em style="left:'+limit/total*100+'%"></em>';
+    return '<div class="barlabel"><span>'+label+'</span><b>'+num(value)+' '+units+'</b></div>'+
+      '<div class="bar'+(alarm?' warn':'')+'"><i style="width:'+value/total*100+'%"></i>'+line+'</div>';
+  };
+  function preset(name) {
+    const sc={...Aeon.defaults,...examples[name]};
+    $("depth").value=sc.depth===Infinity?"inf":String(sc.depth);
+    $("step").value=String(sc.step);
+    $("q").value=Math.round(1000*sc.q);
+    $("spin").value=Math.round(1000*sc.chi);
+    $("mass").value=Math.log10(sc.mass);
+    $("field").value=Math.round(100*(1-sc.f));
+    $("helium").value=Math.round(1000*sc.y);
+    massOverride=sc.mass;
+    selected=name;
+    update();
+  }
+  function read() {
+    return {q:val("q")/1000,depth:$("depth").value==="inf"?Infinity:val("depth"),chi:val("spin")/1000,
+            mass:massOverride??10**val("mass"),step:val("step"),f:(100-val("field"))/100,y:val("helium")/1000};
+  }
+  function update() {
+    const input=read();
+    $("qVal").textContent=(val("q")/10)+"%";
+    $("massVal").innerHTML=fmt(input.mass,5)+" kg";
+    $("spinVal").textContent=input.chi.toFixed(3);
+    $("fieldVal").textContent=val("field")+"%";
+    $("heliumVal").textContent=val("helium")/10+"%";
+    for(const id of ["mass","spin","field","q","helium"]) {
+      const v=id==="mass"?input.mass.toExponential(4)+" kg":$(id+"Val").textContent;
+      $(id).setAttribute("aria-valuetext",v);
+    }
+    for (const b of document.querySelectorAll("[data-preset]"))
+      b.setAttribute("aria-pressed",String(b.dataset.preset===selected));
+    const b=current=Aeon.base(input);
+    $("calc").hidden=!b.finite;
+    $("diverge").hidden=b.finite;
+    if (!b.finite) {values=null;return;}
+    values=[-1,0,1].map(i=>Aeon.generation(b,i));
+    $("factor").innerHTML="合计 "+fmt(b.load,5)+" 份";
+    const shares=[b.first,b.second,b.third,b.older],labels=["上一代","上上代","上上上代","更早各代"];
+    shares.forEach((x,i)=>$("strip").children[i].style.width=100*x+"%");
+    $("shares").innerHTML=labels.map((label,i)=>"<div><em></em>"+label+"<b>"+pct(shares[i])+"</b></div>").join("");
+    const one=input.depth===1?"只取紧邻上一代，保留率不影响结果。":"";
+    $("summary").innerHTML=one+"第三代及更早合计 "+pct(b.from3)+"，最近 "+b.cover.toLocaleString("zh-CN")+" 代覆盖至少 99%。";
+    $("answer").innerHTML=rows(mainRows,"三代温度、时间和黑洞半径");
+    $("constants").innerHTML=rows(extraRows,"常数与长度对照");
+    let flags=[];
+    if (b.N<1) flags.push("每个哈勃球平均只有 "+num(b.N)+" 个标记，需检验能量如何分布。");
+    if (b.TinPlanck>=1) flags.push("热端已到普朗克尺度，表中只有形式外推值。");
+    if (input.chi===1) flags.push("极端自旋处的零温只是公式极限。");
+    if (b.tau<b.aTime) flags.push("蒸发参照时间早于数量取样，恒定冷质量存活的设定需要另加机制。");
+    if (b.sampleApprox) flags.push("计时忽略了原始场对旧膨胀率的微小修正。");
+    $("regime").innerHTML=flags.join(" ");
+    const end=Math.max(b.lightTime,b.aTime);
+    $("timebars").innerHTML=bar("数量匹配年龄",b.aTime,end,"年")+bar("目标真空所需年龄",b.lightTime,end,"年",true);
+    $("timebars").setAttribute("aria-label","按数量 "+b.aTime.toPrecision(4)+" 年，按旧光 "+b.lightTime.toPrecision(4)+" 年");
+    $("vac").innerHTML="若光子全部传递，旧背景光映出的真空能为目标的 "+num(b.V)+" 倍。"+
+      (b.V>1?"这组条件不能同时成立。":"仍需核对其他来源。");
+    $("exposure").innerHTML="若只允许部分能量留在自由光内，比例至多为 "+num(Math.min(1,1/b.V))+"。其余能量需要另有去向。";
+    $("scaleNote").innerHTML="视界跟随背景缩放，本代氢标记的投影半径为 "+num(b.mapped)+
+      " m。玻尔半径比它大 "+num(b.ratio)+" 倍。";
+    const max=Math.max(.125,b.neffLow,b.neffHigh)*1.05;
+    $("neff").innerHTML=[[106.75,b.neffHigh],[10.75,b.neffLow]].map(([g,v])=>
+      bar("g = "+g+"，ΔN<sub>eff</sub>",v,max,v>=.107?"超过上限":"低于上限",v>=.107,.107)).join("");
+  }
+  function download() {
+    if (!current.finite) return;
+    const data=[["条件算例","单位","上一代","本代","下一代"],
+      ...[...mainRows,...extraRows].map(([key,name,unit])=>[name,unit,...values.map(v=>key==="whole"?"inf":v[key])]),
+      [],["参数","取值"],...Object.entries(current.input).map(([k,v])=>[k,v===Infinity?"inf":v]),
+      ["load",current.load],["third",current.third],["third_and_older",current.from3],
+      ["vacuum_ratio",current.V],["age_from_photons_yr",current.lightTime],
+      ["units_per_Hubble_ball",current.N],["conditional_only","未获实证，参阅 README.md"]];
+    const csv=data.map(row=>row.map(q=>'"'+String(q).replaceAll('"','""')+'"').join(",")).join("\r\n");
+    const url=URL.createObjectURL(new Blob(["\uFEFF"+csv+"\r\n"],{type:"text/csv;charset=utf-8"}));
+    const a=document.createElement("a");a.download="generations.csv";a.href=url;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+  }
+  fields.forEach(id=>$(id).addEventListener("input",()=>{
+    if (id==="mass") massOverride=null;
+    selected=null;update();
+  }));
+  narrow.addEventListener("change",update);
+  document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>preset(b.dataset.preset)));
+  $("download").addEventListener("click",download);
+  $("reset").addEventListener("click",()=>preset("forever"));
+  $("recover").addEventListener("click",()=>{$("q").value=900;selected=null;update();$("q").focus();});
+  preset("forever");
+})();
+</script>
+</body></html>

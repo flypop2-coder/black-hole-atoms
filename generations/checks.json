@@ -1,0 +1,522 @@
+{
+  "1": {
+    "horizon_to_hydrogen": {
+      "projection_m": "8.285282057586709E-55",
+      "bohr_m": "5.291772105467402E-11",
+      "bohr_over_projection": "6.386954685051193E+43",
+      "gravitational_coupling": "3.218341273776199E-42",
+      "trial_gravity_radius_m": "1.199870475458131E+29",
+      "trial_gravity_mass_required_kg": "3.794612852842688E+12",
+      "coulomb_ground_state_eV": "1.360569312284358E+1",
+      "projection_over_lpl": "5.126221996148735E-20",
+      "bohr_ratio_to_tabulated": "1.000000000005178E+0"
+    },
+    "thermal_transfer": {
+      "direct_rescaled_hawking_K": "1.798364415032992E+50",
+      "hawking_over_target": "4.398293357274276E+22",
+      "schwarz_over_target": "4.398293357274276E+22",
+      "schwarz_efolds": "5.213808863820414E+1",
+      "schwarz_redshift_only_yr": "9.138954222216410E+11",
+      "schwarz_fraction_of_energy_density": "2.672164744478861E-91",
+      "spin_gap_for_equality": "6.461623180941627E-47"
+    },
+    "entropy_tests": {
+      "visible_entropy_equal_max_kg": "1.311117881864417E-26",
+      "visible_entropy_fraction_max": "1.311117881864417E-52",
+      "bh_equal_thermal_kg": "7.291504361430860E-4",
+      "bh_equal_in_planck": "3.350206444695841E+4",
+      "primary_horizon_over_visible": "1.880900059521719E+58"
+    },
+    "overlap": {
+      "reference_density_kg_m3": "2.687849376577885E-27",
+      "reference_photons_per_m3": "4.107178061233268E+8",
+      "reference_photon_J_m3": "4.174678380800375E-14",
+      "reference_primaries_per_m3": "2.687849376577885E-53",
+      "sample_expansion": "1.648336884329129E+8",
+      "sample_age_yr": "3.442832737513037E+11",
+      "from_reference_yr": "3.304870391072966E+11",
+      "sample_photon_K": "1.653472676557418E-8",
+      "sample_photon_J_m3": "5.655084720603047E-47",
+      "sample_photon_over_vacuum": "1.076496852267900E-37",
+      "required_expansion_from_photons": "3.614792030833942E+25",
+      "required_age_from_photons_yr": "1.044177092432469E+12",
+      "assigned_vacuum_J_m3": "1.214998407671278E+60",
+      "vacuum_ratio": "2.312860064860646E+69",
+      "photon_survival_upper": "4.323651115746390E-70",
+      "mass_factor_required": "1.054658890658819E+52",
+      "photon_reference_kg": "9.481738682118586E-27",
+      "photon_upper_kg": "9.529107977617257E-27",
+      "photon_upper_over_pl": "4.378311714065976E-19"
+    },
+    "vacuum_step": {
+      "before": "1.133885076056464E-123",
+      "target": "1.133885076056464E-123",
+      "factor": "2.312860064860646E+69",
+      "photon_floor": "2.622517510552473E-54"
+    },
+    "hawking_source": {
+      "schwarz_power_W": "3.561622144778494E-20",
+      "steady_J": "1.970122386291831E-2",
+      "sample_de_sitter_J": "1.970122373523760E-2",
+      "trial_wave_needed_J": "4.074016286614220E-39",
+      "steady_over_trial_wave": "4.835823540433449E+36",
+      "allowed_by_vacuum_J": "4.074016286614220E-39",
+      "steady_over_vacuum": "4.835823540433449E+36"
+    },
+    "opacity": {
+      "optical_required": "1.597168562985966E+2",
+      "optical_trial_upper": "6.950115331254784E-28",
+      "all_mass_trial_ceiling": "2.986839440059469E-1"
+    },
+    "common_survival_bound": {
+      "q_upper": "4.352475456518032E-70",
+      "third_and_older_upper": "1.894404259959185E-139",
+      "older_than_third_upper": "8.245348046195559E-209"
+    },
+    "expansion_limits": {
+      "one_per_hubble_GeV": "1.711660643160734E+15",
+      "one_per_hubble_primary_kg": "2.359948557059065E+27",
+      "tensor_H_per_s": "7.144522558154808E+37",
+      "tensor_exit_GeV": "5.785508498766920E+15",
+      "tensor_primary_upper_kg": "2.696188662662397E+28"
+    },
+    "early": {
+      "omega": "6.822313988967074E-54",
+      "primary_kg": "1.000000000000000E+26",
+      "load": "1.000000000000000E+0",
+      "marker_mass_kg": "2.046694196690122E-27",
+      "baryons_per_unit": "1.225114854517611E+0",
+      "entropy_per_unit_kB": "1.410434763009645E+10",
+      "extra_to_visible": "0",
+      "exit_K": "4.088777780269482E+27",
+      "exit_GeV": "3.523436076743633E+14",
+      "old_matched_wave_K": "2.789492584811023E-26",
+      "exit_age_s": "1.886892119603534E-36",
+      "exit_H_per_s": "2.649860025410769E+35",
+      "exit_free_time_s": "3.773784239207067E-36",
+      "exit_T_over_planck": "2.885956724730382E-5",
+      "radiation_J_m3": "1.128659508025119E+97",
+      "matter_J_m3": "3.476692262822070E+72",
+      "rho_m_over_r": "3.080372989463792E-25",
+      "old_dust_J_m3": "5.393968466566988E-35",
+      "old_H_per_s": "1.807817712016454E-18",
+      "n_new_per_m3": "1.890043880207396E+82",
+      "n_old_per_m3": "6.001599316677209E-78",
+      "old_spacing_m": "5.502723202870878E+25",
+      "new_spacing_m": "3.754130548435969E-28",
+      "units_per_hubble_ball": "1.146446530324233E+2",
+      "radius_projected_m": "1.013271941766395E-54",
+      "projected_over_planck": "6.269257799385275E-20",
+      "entropy_shortfall_factor": "1.880900059521719E+58",
+      "evaporation_over_old_efold": "1.520641873131643E+44"
+    },
+    "primary": {
+      "radius_bl_m": "1.485232053823733E-1",
+      "radius_area_m": "1.485232053823733E-1",
+      "diameter_area_m": "2.970464107647466E-1",
+      "hawking_K": "1.226900670594017E-3",
+      "crossing_radius_s": "4.954200861930066E-10",
+      "angular_frequency_rad_s": "0",
+      "entropy_kB": "2.652886829696343E+68",
+      "schwarz_evap_ref_s": "8.411477899702108E+61",
+      "schwarz_evap_ref_yr": "2.665436503315242E+54",
+      "de_sitter_small_parameter": "4.478146033542177E-28",
+      "mass_in_planck_units": "4.594671111241588E+33"
+    },
+    "cmb": {
+      "scale_at_equal": "2.221434925681824E+3",
+      "age_at_equal_yr": "1.477107473611468E+11",
+      "wait_for_equal_yr": "1.339145127171396E+11"
+    }
+  },
+  "2": {
+    "horizon_to_hydrogen": {
+      "projection_m": "4.142641028793355E-55",
+      "bohr_m": "5.291772105467402E-11",
+      "bohr_over_projection": "1.277390937010239E+44",
+      "gravitational_coupling": "3.218341273776199E-42",
+      "trial_gravity_radius_m": "1.199870475458131E+29",
+      "trial_gravity_mass_required_kg": "3.794612852842688E+12",
+      "coulomb_ground_state_eV": "1.360569312284358E+1",
+      "projection_over_lpl": "2.563110998074368E-20",
+      "bohr_ratio_to_tabulated": "1.000000000005178E+0"
+    },
+    "thermal_transfer": {
+      "direct_rescaled_hawking_K": "3.596728830065984E+50",
+      "hawking_over_target": "6.220126117152773E+22",
+      "schwarz_over_target": "6.220126117152773E+22",
+      "schwarz_efolds": "5.248466222848411E+1",
+      "schwarz_redshift_only_yr": "9.199702904397233E+11",
+      "schwarz_fraction_of_energy_density": "6.680411861197151E-92",
+      "spin_gap_for_equality": "3.230811590470814E-47"
+    },
+    "entropy_tests": {
+      "visible_entropy_equal_max_kg": "1.311117881864417E-26",
+      "visible_entropy_fraction_max": "6.555589409322085E-53",
+      "bh_equal_thermal_kg": "7.291504361430860E-4",
+      "bh_equal_in_planck": "3.350206444695841E+4",
+      "primary_horizon_over_visible": "1.880900059521719E+58"
+    },
+    "overlap": {
+      "reference_density_kg_m3": "2.687849376577885E-27",
+      "reference_photons_per_m3": "4.107178061233268E+8",
+      "reference_photon_J_m3": "4.174678380800375E-14",
+      "reference_primaries_per_m3": "1.343924688288942E-53",
+      "sample_expansion": "1.850195595487964E+8",
+      "sample_age_yr": "3.463082298239978E+11",
+      "from_reference_yr": "3.325119951799907E+11",
+      "sample_photon_K": "1.473076688025080E-8",
+      "sample_photon_J_m3": "3.562480139213323E-47",
+      "sample_photon_over_vacuum": "6.781505221589495E-38",
+      "required_expansion_from_photons": "5.112087915163544E+25",
+      "required_age_from_photons_yr": "1.050251960650551E+12",
+      "assigned_vacuum_J_m3": "3.061604138827590E+60",
+      "vacuum_ratio": "5.828042162358300E+69",
+      "photon_survival_upper": "1.715842082369825E-70",
+      "mass_factor_required": "2.109317781317638E+52",
+      "photon_reference_kg": "9.481738682118586E-27",
+      "photon_upper_kg": "9.529107977617257E-27",
+      "photon_upper_over_pl": "4.378311714065976E-19"
+    },
+    "vacuum_step": {
+      "before": "1.133885076056464E-123",
+      "target": "1.133885076056464E-123",
+      "factor": "5.828042162358300E+69",
+      "photon_floor": "6.608330030525921E-54"
+    },
+    "hawking_source": {
+      "schwarz_power_W": "3.561622144778494E-20",
+      "steady_J": "1.970122386291831E-2",
+      "sample_de_sitter_J": "1.970122374916773E-2",
+      "trial_wave_needed_J": "2.880764542929352E-39",
+      "steady_over_trial_wave": "6.838887236124060E+36",
+      "allowed_by_vacuum_J": "2.880764542929352E-39",
+      "steady_over_vacuum": "6.838887236124060E+36"
+    },
+    "opacity": {
+      "optical_required": "1.606410525393431E+2",
+      "optical_trial_upper": "3.475057665627392E-28",
+      "all_mass_trial_ceiling": "1.493419720029735E-1"
+    },
+    "common_survival_bound": {
+      "q_upper": "4.352475456518032E-70",
+      "third_and_older_upper": "1.894404259959185E-139",
+      "older_than_third_upper": "8.245348046195559E-209"
+    },
+    "expansion_limits": {
+      "one_per_hubble_GeV": "1.711660643160734E+15",
+      "one_per_hubble_primary_kg": "1.179974278529533E+27",
+      "tensor_H_per_s": "7.144522558154808E+37",
+      "tensor_exit_GeV": "5.785508498766920E+15",
+      "tensor_primary_upper_kg": "1.348094331331199E+28"
+    },
+    "early": {
+      "omega": "3.411156994483537E-54",
+      "primary_kg": "1.000000000000000E+26",
+      "load": "2.000000000000000E+0",
+      "marker_mass_kg": "2.046694196690122E-27",
+      "baryons_per_unit": "1.225114854517611E+0",
+      "entropy_per_unit_kB": "1.410434763009645E+10",
+      "extra_to_visible": "0",
+      "exit_K": "5.782404990386860E+27",
+      "exit_GeV": "4.982891085885496E+14",
+      "old_matched_wave_K": "1.972469122789465E-26",
+      "exit_age_s": "9.434460598017668E-37",
+      "exit_H_per_s": "5.299720050821539E+35",
+      "exit_free_time_s": "1.886892119603534E-36",
+      "exit_T_over_planck": "4.081359140535543E-5",
+      "radiation_J_m3": "4.514638032100477E+97",
+      "matter_J_m3": "9.833570700561152E+72",
+      "rho_m_over_r": "2.178152629433725E-25",
+      "old_dust_J_m3": "3.814111680215920E-35",
+      "old_H_per_s": "1.807817712016454E-18",
+      "n_new_per_m3": "5.345851377739137E+82",
+      "n_old_per_m3": "2.121885787393502E-78",
+      "old_spacing_m": "7.782025783485112E+25",
+      "new_spacing_m": "2.654571168258647E-28",
+      "units_per_hubble_ball": "4.053300579300269E+1",
+      "radius_projected_m": "5.066359708831976E-55",
+      "projected_over_planck": "3.134628899692637E-20",
+      "entropy_shortfall_factor": "1.880900059521719E+58",
+      "evaporation_over_old_efold": "1.520641873131643E+44"
+    },
+    "primary": {
+      "radius_bl_m": "1.485232053823733E-1",
+      "radius_area_m": "1.485232053823733E-1",
+      "diameter_area_m": "2.970464107647466E-1",
+      "hawking_K": "1.226900670594017E-3",
+      "crossing_radius_s": "4.954200861930066E-10",
+      "angular_frequency_rad_s": "0",
+      "entropy_kB": "2.652886829696343E+68",
+      "schwarz_evap_ref_s": "8.411477899702108E+61",
+      "schwarz_evap_ref_yr": "2.665436503315242E+54",
+      "de_sitter_small_parameter": "4.478146033542177E-28",
+      "mass_in_planck_units": "4.594671111241588E+33"
+    },
+    "cmb": {
+      "scale_at_equal": "2.221434925681824E+3",
+      "age_at_equal_yr": "1.477107473611468E+11",
+      "wait_for_equal_yr": "1.339145127171396E+11"
+    }
+  },
+  "ranges": {
+    "H0_km_s_Mpc": [
+      "6.690000000000000E+1",
+      "6.790000000000000E+1"
+    ],
+    "Omega_m": [
+      "3.080000000000000E-1",
+      "3.220000000000000E-1"
+    ],
+    "T0_K": [
+      "2.724910000000000E+0",
+      "2.726050000000000E+0"
+    ],
+    "eta_B": [
+      "6.077000000000000E-10",
+      "6.153000000000000E-10"
+    ],
+    "G_SI": [
+      "6.674150000000000E-11",
+      "6.674450000000000E-11"
+    ],
+    "Y": [
+      "2.400000000000000E-1",
+      "2.500000000000000E-1"
+    ],
+    "T_vac_K": [
+      "2.170218341184104E-30",
+      "2.225283185311914E-30"
+    ],
+    "exit_K": [
+      "5.732997956464303E+27",
+      "5.831863525811874E+27"
+    ],
+    "exit_age_s": [
+      "9.275220909992682E-37",
+      "9.597665998900482E-37"
+    ],
+    "omega": [
+      "3.395678258936498E-54",
+      "3.426778610666395E-54"
+    ],
+    "units_per_hubble_ball": [
+      "3.944534003280555E+1",
+      "4.165619485598315E+1"
+    ],
+    "sample_age_yr": [
+      "3.420022500638890E+11",
+      "3.507058837340192E+11"
+    ],
+    "required_age_from_photons_yr": [
+      "1.037268996226799E+12",
+      "1.063514549424075E+12"
+    ],
+    "vacuum_ratio": [
+      "5.464916028401971E+69",
+      "6.219808000223385E+69"
+    ],
+    "photon_upper_kg": [
+      "9.075311233215648E-27",
+      "1.000015293838616E-26"
+    ]
+  },
+  "holes": {
+    "cmb_equal_kg": "4.501594840519898E+22",
+    "lifetime_one_efold_kg": "1.873517201658697E+11",
+    "planck_kg": "2.176434342717898E-8",
+    "nariai_kg": "4.297539389925808E+52"
+  },
+  "growth": {
+    "efold_limit": "3.066262752092743E+1",
+    "years_upper": "5.374657118544515E+11",
+    "required_three_minus_u_for_H": "4.697074189396655E-44"
+  },
+  "external": [
+    {
+      "cold_share": "1.000000000000000E+0",
+      "omega": "6.822313988967074E-54",
+      "exit_K": "4.088777780269482E+27",
+      "age_s": "1.886892119603534E-36",
+      "radiation_J_m3": "1.128659508025119E+97",
+      "matter_J_m3": "3.476692262822070E+72",
+      "old_cold_J_m3": "5.393968466566988E-35",
+      "old_field_J_m3": "0",
+      "old_field_to_cold": "0",
+      "field_today_over_matter": "0",
+      "projected_H_m": "8.285282057586709E-55",
+      "radiation_vacuum_ratio": "2.312860064860646E+69",
+      "exit_over_planck": "2.885956724730382E-5"
+    },
+    {
+      "cold_share": "5.000000000000000E-1",
+      "omega": "3.411156994483537E-54",
+      "exit_K": "5.782404990386860E+27",
+      "age_s": "9.434460598017668E-37",
+      "radiation_J_m3": "4.514638032100477E+97",
+      "matter_J_m3": "9.833570700561152E+72",
+      "old_cold_J_m3": "1.907055840107960E-35",
+      "old_field_J_m3": "5.721167520323880E-35",
+      "old_field_to_cold": "3.000000000000000E+0",
+      "field_today_over_matter": "5.520765563455049E-17",
+      "projected_H_m": "4.142641028793355E-55",
+      "radiation_vacuum_ratio": "2.312860064860646E+69",
+      "exit_over_planck": "4.081359140535543E-5"
+    },
+    {
+      "cold_share": "1.000000000000000E-1",
+      "omega": "6.822313988967074E-55",
+      "exit_K": "1.292985063193904E+28",
+      "age_s": "1.886892119603534E-37",
+      "radiation_J_m3": "1.128659508025119E+99",
+      "matter_J_m3": "1.099426627400248E+74",
+      "old_cold_J_m3": "1.705722598147747E-36",
+      "old_field_J_m3": "4.605451014998918E-35",
+      "old_field_to_cold": "2.700000000000000E+1",
+      "field_today_over_matter": "9.937378014219089E-17",
+      "projected_H_m": "8.285282057586709E-56",
+      "radiation_vacuum_ratio": "2.312860064860646E+69",
+      "exit_over_planck": "9.126196478827591E-5"
+    },
+    {
+      "cold_share": "1.000000000000000E-2",
+      "omega": "6.822313988967074E-56",
+      "exit_K": "4.088777780269482E+28",
+      "age_s": "1.886892119603534E-38",
+      "radiation_J_m3": "1.128659508025119E+101",
+      "matter_J_m3": "3.476692262822070E+75",
+      "old_cold_J_m3": "5.393968466566988E-38",
+      "old_field_J_m3": "1.602008634570395E-35",
+      "old_field_to_cold": "2.970000000000000E+2",
+      "field_today_over_matter": "1.093111581564100E-16",
+      "projected_H_m": "8.285282057586709E-57",
+      "radiation_vacuum_ratio": "2.312860064860646E+69",
+      "exit_over_planck": "2.885956724730382E-4"
+    },
+    {
+      "cold_share": "1.000000000000000E-4",
+      "omega": "6.822313988967074E-58",
+      "exit_K": "4.088777780269482E+29",
+      "age_s": "1.886892119603534E-40",
+      "radiation_J_m3": "1.128659508025119E+105",
+      "matter_J_m3": "3.476692262822070E+78",
+      "old_cold_J_m3": "5.393968466566988E-41",
+      "old_field_J_m3": "1.618028720916099E-36",
+      "old_field_to_cold": "2.999700000000000E+4",
+      "field_today_over_matter": "1.104042697379741E-16",
+      "projected_H_m": "8.285282057586709E-59",
+      "radiation_vacuum_ratio": "2.312860064860646E+69",
+      "exit_over_planck": "2.885956724730382E-3"
+    }
+  ],
+  "radii": {
+    "elements": 118,
+    "entries": 3722,
+    "flagged": 1036,
+    "available": 99,
+    "least_gap": [
+      "9.569813533000000E+41",
+      "Au"
+    ],
+    "max_length": "2.433402041000000E-52",
+    "stable": 250,
+    "stable_elements": 80,
+    "widest_pair": [
+      [
+        1,
+        1
+      ],
+      [
+        79,
+        197
+      ]
+    ],
+    "scale_span": "9.989951468650131E+1",
+    "minimax_multiplicative": "9.994974471528244E+0",
+    "min_uniform_relative": "9.801782991106144E-1",
+    "cover": {
+      "0": [
+        86,
+        24
+      ],
+      "5": [
+        109,
+        27
+      ],
+      "20": [
+        144,
+        39
+      ],
+      "50": [
+        202,
+        58
+      ]
+    }
+  },
+  "dark_radiation": {
+    "106.75": {
+      "ratio": "2.000000000000000E-2",
+      "delta": "5.715847125445906E-2",
+      "allowed": true,
+      "ratio_limit": "3.743976969700801E-2",
+      "q_limit_for_infinite": "7.329043399324343E-1"
+    },
+    "10.75": {
+      "ratio": "2.000000000000000E-2",
+      "delta": "1.228571428571429E-1",
+      "allowed": false,
+      "ratio_limit": "1.741860465116279E-2",
+      "q_limit_for_infinite": "4.259012016021362E-1"
+    }
+  },
+  "pulse": {
+    "-4": {
+      "alpha": "9.987507809245809E-1",
+      "mu": "1.002503127605795E+0",
+      "alpha_G": "9.993751952718163E-1",
+      "alpha_s": "1.000000000000000E+0"
+    },
+    "-3": {
+      "alpha": "1.008788393148316E+0",
+      "mu": "9.826522356650732E-1",
+      "alpha_G": "1.004384584284484E+0",
+      "alpha_s": "1.000000000000000E+0"
+    },
+    "-2": {
+      "alpha": "1.003757040047308E+0",
+      "mu": "9.925280548191384E-1",
+      "alpha_G": "1.001876758911648E+0",
+      "alpha_s": "1.000000000000000E+0"
+    },
+    "-1": {
+      "alpha": "1.001250781575623E+0",
+      "mu": "9.975031223974601E-1",
+      "alpha_G": "1.000625195353196E+0",
+      "alpha_s": "1.000000000000000E+0"
+    },
+    "0": {
+      "alpha": "1.000000000000000E+0",
+      "mu": "1.000000000000000E+0",
+      "alpha_G": "1.000000000000000E+0",
+      "alpha_s": "1.000000000000000E+0"
+    },
+    "1": {
+      "alpha": "9.993751952718163E-1",
+      "mu": "1.001250781575623E+0",
+      "alpha_G": "9.996875488230391E-1",
+      "alpha_s": "1.000000000000000E+0"
+    },
+    "2": {
+      "alpha": "9.990629393158281E-1",
+      "mu": "1.001876758911648E+0",
+      "alpha_G": "9.995313598461171E-1",
+      "alpha_s": "1.000000000000000E+0"
+    },
+    "3": {
+      "alpha": "9.989068479265173E-1",
+      "mu": "1.002189894323668E+0",
+      "alpha_G": "9.994532745088773E-1",
+      "alpha_s": "1.000000000000000E+0"
+    }
+  }
+}

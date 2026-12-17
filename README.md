@@ -6,7 +6,42 @@
 
 > **研究状态**　这是一套公开的探索性数学模型，尚未经过同行评议。下文的证明是给定规则后的数学结论。跨代宇宙、黑洞成为原子、四种基本作用的共同起源，都没有由这些计算得到实验证实。
 
-[下载完整项目](https://github.com/flypop2-coder/black-hole-atoms/archive/refs/heads/main.zip) · **[118 种元素逐项对照](bridge/catalogue.md)** · [24 页证据与反例](output/pdf/black-hole-atoms-evidence-zh.pdf) · [36 页原图册](output/pdf/black-hole-atoms-118-zh.pdf) · [阅读路线](#阅读路线) · [本地复算](#本地复算) · [资料索引](#资料索引) · [历史问答](archive/README.md) · [勘误](docs/errata.md)
+[下载完整项目](https://github.com/flypop2-coder/black-hole-atoms/archive/refs/heads/main.zip) · **[前后两代的计算与冲突](generations/README.md)** · **[118 种元素逐项对照](bridge/catalogue.md)** · [24 页证据与反例](output/pdf/black-hole-atoms-evidence-zh.pdf) · [36 页原图册](output/pdf/black-hole-atoms-118-zh.pdf) · [阅读路线](#阅读路线) · [本地复算](#本地复算) · [资料索引](#资料索引) · [历史问答](archive/README.md) · [勘误](docs/errata.md)
+
+## 前后两代宇宙能算到什么程度
+
+**上一代的一个黑洞对应本代的一个原子，本代的黑洞才对应下一代的原子。** 在这条时间线上，能否看出更早的宇宙留下了多少物质？又能否由本代的数据唯一计算相邻两代的温度、大小、寿命和常数？
+
+[读完整计算](generations/README.md) · [14 页图解](output/pdf/black-hole-atoms-generations-zh.pdf) · [五代的数值和常数表](generations/history.csv) · [118 种元素的尺寸检验](generations/sizes.md) · [下载项目后打开的计算页](generations/index.html)
+
+先追溯上上上代。若相邻两批独立冷物质的贡献依次减半，无穷多代的总量是第一份的两倍。上一代占 50%，上上代占 25%，上上上代单独占 12.5%，更早各代合计再占 12.5%。若每一代都另留同量且永久不减，正质量之和会发散。已落入主黑洞的物质只计一次。**同一份记录可以永久延续，不必每代都多出一份质量。** [无限多代的推导与例外](generations/memory.md)
+
+### 同一个本代可以对应不同的过去与未来
+
+下面是一次条件计算。取本代主黑洞质量 $`10^{26}`$ kg、无自转，设每代保留一半独立冷物质，向前累计无限代。以本代物理量作参照，假设每代的长度和时间都减半，质量和温度加倍，引力常数变成四分之一。另一种同样符合本代输入的选择是各代用相同标尺，此时三列都读中列。没有跨代观测可以据此选定其中一组。
+
+| 每列所处的宇宙 | 上一代 | 本代 | 下一代 |
+|---|---:|---:|---:|
+| 热端标记停止增重时的温度 K | 2.891 × 10²⁷ | 5.782 × 10²⁷ | 1.156 × 10²⁸ |
+| 当时的形式年龄 s | 1.887 × 10⁻³⁶ | 9.434 × 10⁻³⁷ | 4.717 × 10⁻³⁷ |
+| 这一代晚期黑洞的视界面积半径 m | 0.2970 | 0.1485 | 0.07426 |
+| 黑洞本身的霍金温度 K | 6.135 × 10⁻⁴ | 1.227 × 10⁻³ | 2.454 × 10⁻³ |
+| 孤立黑洞的理想黑体蒸发时间 年 | 5.331 × 10⁵⁴ | 2.665 × 10⁵⁴ | 1.333 × 10⁵⁴ |
+| 数量匹配时的自由背景光温度 K | 7.365 × 10⁻⁹ | 1.473 × 10⁻⁸ | 2.946 × 10⁻⁸ |
+| 极晚期宇宙学视界温度 K | 1.099 × 10⁻³⁰ | 2.198 × 10⁻³⁰ | 4.395 × 10⁻³⁰ |
+| 引力常数，SI | 2.670 × 10⁻¹⁰ | 6.674 × 10⁻¹¹ | 1.669 × 10⁻¹¹ |
+| 玻尔半径 m | 1.058 × 10⁻¹⁰ | 5.292 × 10⁻¹¹ | 2.646 × 10⁻¹¹ |
+| 正真空永久不衰变时，整代的固有时间 | ∞ | ∞ | ∞ |
+
+热端还没有稳定的中性原子。“标记”仅指后来可以分到一份原子质量的身份。表中温度没有给出大爆炸的最高温度，也没有证明一个有限寿命的黑洞能在无限长的冷末期存活。[五种温度与时钟](generations/clocks.md) · [常数的换算与真正可比较的量](generations/scales.md)
+
+### 数量和残光能否同时对上
+
+**这一组规则不能全部成立。** 即使把本代全部物质都分给这些黑洞和独立遗留物，由数量推回的取样年龄约为 3463 亿年。若原来的背景光自由传播，并按倒数映射产生指定的新真空能，要求的年龄却约为 1.05 万亿年。按前一个时间取样，残光对应的真空能约为目标的 $`5.83\times10^{69}`$ 倍。改变整套单位无法缩小这个比值。[消去自由质量后的必要上界](generations/closure.md)
+
+这给祖先物质的解释增加了具体要求。光、独立冷质量、场中的守恒记录可以有不同的命运。若让[原始场贡献一半质量](generations/field.md)，可以得到与冷质量翻倍几乎相同的热端温度，却仍无法消除旧光的矛盾。若让[额外辐射](generations/limits.md)继续传递，它的退耦时机也会改变允许的份额。
+
+能否直接把视界缩成原子外形？对氢-1，即使无自转且只留一代，投影半径也比玻尔半径小约 $`6.39\times10^{43}`$ 倍。若放开各前身的自旋并另设全表通用放大倍数，对照 80 种元素的 250 个标稳定核素，最多符合其中 86 条。这个反例针对特定几何映射。外围模式仍要另求束缚长度和作用机制。[全表数值](generations/envelopes.csv) · [怎样复核](generations/reproduce.md)
 
 ## 周期表证明了黑洞的身份吗
 
@@ -72,6 +107,7 @@
 
 | 想先弄明白的问题 | 本页位置 | 详细推导 |
 |---|---|---|
+| 无限多代会留下多少物质 | [前后两代](#前后两代宇宙能算到什么程度) | [无限代](generations/memory.md) · [温度和常数](generations/scales.md) · [残光](generations/closure.md) |
 | 已经证明黑洞与元素有对应关系了吗 | [最新结论](#周期表证明了黑洞的身份吗) | [逐项答疑](bridge/README.md) · [核素上限](bridge/masses.md) · [外推与反例](bridge/ions.md) |
 | 一个黑洞怎样区分出 118 种候选状态 | [元素周期表](#一个黑洞如何区分出不同元素) | [整数绕数与占用](elements/mechanism.md) · [逐个元素](elements/atlas.md) |
 | 一个黑洞怎样既由旧原子形成，又是新原子 | [核心假说](#核心假说) | [标尺、边界和身份](docs/model.md) |
@@ -417,6 +453,7 @@ h_i=\frac1{\sqrt N}S+
 
 | 打开的文件 | 可以怎样试 |
 |---|---|
+| [generations/index.html](generations/index.html) | 改变追溯代数、保留率、黑洞质量、自旋、标尺和原始场贡献，查看三代数值及残光检验，可导出 CSV |
 | [bridge/index.html](bridge/index.html) | 调整同一质量系数，同时查看 250 个核素和 118 个元素，检查新旧中性排布与拟合依据 |
 | [bridge/tumble.html](bridge/tumble.html) | 播放三种自由转动，拖动查看方向，比较法线对准中间轴、计算偏角和偏大 1° 的结果 |
 | [elements/index.html](elements/index.html) | 搜索 118 种元素，输入交接前的自转圈数，切换电荷和填入规则，查占用、光谱项和连接代价，调整方向损耗 |
@@ -427,14 +464,14 @@ h_i=\frac1{\sqrt N}S+
 
 ### 从仓库根目录验证
 
-使用 Python 3.10 或更新版本。第一条只用标准库，不改写已发布的数据。第二条包含第一条的全部检查，并调用 Node.js 验证七个离线页的计算。任选一条运行。
+使用 Python 3.10 或更新版本。第一条只用标准库，不改写已发布的数据。第二条包含第一条的全部检查，并调用 Node.js 验证八个离线页的计算。任选一条运行。
 
 ```sh
 python3 verify.py
 python3 verify.py --web
 ```
 
-若只关心本次检验，见[重算系数、离子和核素上限](bridge/reproduce.md)。若要复查原元素表，见[离线与在线复算](elements/sources.md#怎样复算)。离线模式检查保存结果的一致性，在线模式会重新读取 NIST 和 PubChem。
+前后两代与遗留物请看[输入、数据和独立复核](generations/reproduce.md)。元素身份检验见[重算系数、离子和核素上限](bridge/reproduce.md)。若要复查原元素表，见[离线与在线复算](elements/sources.md#怎样复算)。离线模式检查保存结果的一致性，在线模式会重新读取 NIST 和 PubChem。
 
 若只关心五体研究，可单独运行以下命令。最后一条核对已发布的图。
 
@@ -461,6 +498,7 @@ python3 -m venv .venv
 
 | 专题 | 文档、计算与数据 |
 |---|---|
+| [前后两代与遗留物](generations/README.md) | [14 页图解](output/pdf/black-hole-atoms-generations-zh.pdf) · [常数](generations/scales.md) · [时间与温度](generations/clocks.md) · [原始场](generations/field.md) · [残光](generations/closure.md) · [118 种元素的尺寸](generations/sizes.md) |
 | [证据与反例](bridge/README.md) | [24 页续篇](output/pdf/black-hole-atoms-evidence-zh.pdf) · [118 行对照](bridge/catalogue.md) · [盘与翻转](bridge/disk.md) · [原子占用](bridge/exceptions.md) · [同位素](bridge/masses.md) · [作用与惯性](bridge/forces.md) · [跨代身份](bridge/origin.md) |
 | [黑洞成为下一代的原子](elements/README.md) | [118 种元素](elements/atlas.md) · [自转与冷却](elements/formation.md) · [七个周期的推导](elements/mechanism.md) · [光谱项和分子](elements/properties.md) · [反例与上限](elements/checks.md) · [来源和复算](elements/sources.md) |
 | [五个单元的两种稳定排列](cluster/README.md) | [反冲公式](cluster/derivation.md) · [四面体证明](cluster/proof.md) · [惯性反馈](cluster/feedback.md) · [损耗和噪声](cluster/noise.md) · [格点数据](cluster/lattice.csv) · [轨迹](cluster/joint.csv) |
