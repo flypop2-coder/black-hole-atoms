@@ -1,0 +1,532 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 (code) / CC-BY-4.0 (original text) -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>一个黑洞，一个原子 · 118 个位置</title>
+<style>
+:root {
+  --bg:#f6f6ef; --ink:#182d35; --line:#cfd7d6; --muted:#4f6466; --card:#fffefa;
+  --ok:#d8ede6; --ok-t:#085747; --bad:#ffe1ca; --bad-t:#8b340d;
+  --na:#e8eaf0; --na-t:#495268; --focus:#0b6964; --tone:#136c61; --accent:#d06a34;
+}
+@media(prefers-color-scheme:dark) {
+  :root {
+    --bg:#121c21; --ink:#eff9f6; --line:#425359; --muted:#afc4c5; --card:#1b2a30;
+    --ok:#1e453f; --ok-t:#bcefdc; --bad:#61371e; --bad-t:#ffdcba;
+    --na:#2e3949; --na-t:#d1d6e9; --focus:#8be6da; --tone:#7cdbcf; --accent:#ffb177;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 11px;min-width:0}
+button,select{cursor:pointer}
+button:hover:not(:disabled){border-color:var(--focus);color:var(--focus)}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+a{color:var(--focus);text-underline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2{line-height:1.3;letter-spacing:-.025em}
+h1{font-size:clamp(23px,2.5vw,36px)}
+h2{font-size:25px}
+h3{font-size:15px;line-height:1.7}
+main{max-width:1536px;margin:0 auto;padding:24px clamp(14px,3vw,48px) 18px}
+header,.line,.controls,.legend,.examples,.title,.share,.choose{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.line,.controls,.share{justify-content:space-between}
+header{padding-bottom:18px}
+.fine,small,footer{color:var(--muted);font-size:13px}
+.kicker{font-size:12px;font-weight:650;color:var(--focus);letter-spacing:.1em;margin-bottom:5px}
+header p.fine{font-size:14px;margin-top:8px}
+form{display:flex;gap:6px}
+input{max-width:232px;flex:1}
+#problem{font-size:13px;color:var(--bad-t);max-width:270px}
+.controls{padding:14px 0;border-block:1px solid var(--line);gap:15px}
+.controls label{display:flex;gap:8px;align-items:center;font-size:14px}
+.controls label>span{color:var(--muted)}
+select{padding-right:7px}
+#charge{min-width:85px}
+#status{font-weight:600;color:var(--focus)}
+.layout{display:grid;grid-template-columns:minmax(0,2.55fr) minmax(340px,1fr);gap:clamp(18px,2vw,32px);align-items:start;margin-top:20px}
+.chart,.card{min-width:0}
+#grid{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px;grid-auto-rows:auto}
+.tile{display:flex;width:100%;min-width:0;flex-direction:column;align-items:center;justify-content:center;min-height:45px;aspect-ratio:1/1.03;border:1px solid transparent;border-radius:6px;padding:2px 4px;line-height:1.12;position:relative}
+.tile span{display:block;font-size:clamp(10px,.82vw,13px);width:100%;text-align:left}
+.tile strong{font-size:clamp(16px,1.42vw,23px);letter-spacing:-.035em;font-weight:640}
+.ok{color:var(--ok-t);background:var(--ok)}
+.bad{color:var(--bad-t);background:var(--bad)}
+.tile.bad:after{content:"×";font-size:14px;position:absolute;right:3px;top:2px;font-weight:700}
+.na{color:var(--na-t);background:var(--na)}
+.tile.na{border:1px dashed var(--muted)}
+.tile[aria-pressed=true]{outline:2.5px solid var(--ink);outline-offset:0;z-index:1}
+.tile:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.tile[aria-pressed=true] strong{text-decoration:underline;text-underline-offset:2px}
+.stub{color:var(--muted);font-size:12px;text-align:center;align-self:center;line-height:1.4}
+.gap{height:10px;grid-column:1/-1;grid-row:8}
+.hint{grid-column:4/13;grid-row:1/4;align-self:center;padding:4px 4% 4px 0}
+.hint strong{display:block;font-size:clamp(16px,1.4vw,21px);font-weight:600}
+.hint p{font-size:14px;margin-top:5px;color:var(--muted)}
+.legend{margin:18px 0 14px;color:var(--muted);font-size:13px;gap:10px 18px}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{display:inline-grid;place-items:center;min-width:18px;height:18px;font-size:15px;border-radius:4px;font-style:normal;font-weight:650}
+.legend i.na{border:1px dashed var(--muted)}
+.examples{gap:8px}
+.examples button{font-size:14px}
+.below{border-top:1px solid var(--line);padding-top:14px}
+.below>.fine{margin-top:8px}
+.bond{margin-top:15px;border-block:1px solid var(--line);padding:12px 0}
+#picked{color:var(--tone);font-size:14px;font-weight:600}
+#costs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:9px 0}
+#costs>div{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;padding:6px 12px;border-radius:6px;color:var(--muted);background:var(--card);font-size:14px}
+#costs>div.minimum{background:var(--ok);color:var(--ok-t)}
+.slider{display:flex;align-items:center;gap:8px;font-size:14px}
+.slider input{flex:1;max-width:none;padding:0;min-height:28px;accent-color:var(--tone);cursor:pointer}
+.slider button{padding:3px 7px}
+#gas{margin:6px 0 2px}
+@media(max-width:520px){
+  #costs>div{display:block;font-size:13px;line-height:1.4;padding:6px}
+  #costs b{display:block}
+  .slider{font-size:13px;flex-wrap:wrap}
+  .slider button{font-size:13px;min-height:36px}
+}
+.card{background:var(--card);padding:18px 20px;border:1px solid var(--line);border-radius:15px}
+.chart .mobile{display:none}
+.stamp{position:relative;display:grid;place-items:center;width:70px;height:70px}
+.stamp svg{display:block;position:absolute;inset:0;height:100%;width:100%;color:var(--tone)}
+.stamp b{font-size:23px}
+.title{gap:14px}
+.next{display:flex;gap:6px}
+.next button{width:35px;padding:3px 0;font-size:20px}
+#idline{color:var(--muted);margin-top:2px;font-size:13px}
+.head{padding-bottom:14px}
+#formula{font-size:16px;margin-top:12px;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tags span{font-size:13px;font-weight:550;border-radius:6px;padding:3px 7px}
+.unit{border-top:1px solid var(--line);padding:13px 0}
+.unit:last-child{padding-bottom:0}
+.config{font-size:17px;line-height:1.5;font-weight:550;margin:4px 0;overflow-wrap:anywhere}
+.unit p+p,.unit h3+p{margin-top:5px}
+#change{color:var(--focus)}
+#rsc{white-space:nowrap;font-size:13px}
+#bands{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.band{display:flex;align-items:center;gap:12px;font-size:13px;line-height:1}
+.band>span{min-width:42px}
+.slots{display:flex;gap:4px;flex-wrap:wrap}
+.slot{background:var(--bg);border-radius:4px;display:inline-flex;gap:2px;padding:3px 4px}
+.slot i{background:var(--line);height:14px;width:6px;border-radius:2px;display:block}
+.slot i.one{background:var(--tone)}
+.slot i.two{background:var(--accent)}
+em{color:var(--tone);font-style:normal;font-weight:550}
+details{margin-top:12px;font-size:14px}
+details p{margin-top:6px}
+summary{cursor:pointer;color:var(--focus);font-weight:550}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:15px 0;border-top:1px solid var(--line);margin-top:24px}
+footer a{white-space:nowrap}
+@media(max-width:1199px) {
+  .layout{grid-template-columns:1fr}
+  .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
+  .head,.channels{grid-column:1}
+  .reading,.extras{grid-column:2}
+  .reading{grid-row:1/3;border:none;padding-top:0}
+  .extras{grid-column:1/-1}
+  .chart{max-width:940px;width:100%;margin:0 auto}
+  .tile strong{font-size:20px}
+}
+@media(max-width:859px) {
+  main{padding-top:16px}
+  header{align-items:flex-start}
+  .chart{display:contents}
+  .layout{gap:12px}
+  .below{grid-row:5}
+  .legend{margin:0}
+  .chart .mobile{display:flex;margin:0;gap:7px;flex-wrap:wrap}
+  #grid{grid-template-columns:repeat(auto-fit,minmax(47px,1fr));gap:6px;grid-auto-rows:minmax(49px,auto)}
+  .tile:not(.shown),.hint,.stub,.gap{display:none}
+  .tile{grid-column:auto!important;grid-row:auto!important;aspect-ratio:auto;min-width:0}
+  .tile span{font-size:11px}
+  .tile strong{font-size:19px}
+  .mobile::before{content:"周期";display:flex;align-items:center;color:var(--muted);font-size:13px}
+  .mobile button{flex:1;padding:5px 0}
+  .mobile button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+  .chart .below>.fine{display:none}
+  input,select{font-size:16px}
+  .choose{gap:9px 18px}
+}
+@media(max-width:680px) {
+  form{width:100%}
+  input{max-width:none}
+  .controls{gap:9px}
+  .layout{margin-top:14px;gap:14px}
+  .controls label{font-size:13px;gap:4px}
+  .choose{gap:7px 10px}
+  .legend{margin:0;gap:7px 12px}
+  .below{padding-top:12px}
+  .card{display:block;padding:16px}
+  .reading{padding-top:13px;border-top:1px solid var(--line)}
+  .stamp{width:58px;height:58px}
+  .stamp b{font-size:19px}
+  .title{gap:10px}
+  h2{font-size:22px}
+  .next button{width:30px}
+  .unit p{font-size:15px}
+  .unit p.fine{font-size:13px}
+  #formula{font-size:15px}
+}
+@media(max-width:420px) {
+  .controls label>span{display:none}
+  header p.fine{font-size:13px}
+  .mobile::before{display:none}
+  .chart .mobile{gap:4px}
+  .mobile button{font-size:12px}
+  .mobile button[aria-pressed=true]{flex:1.85}
+  .mobile button[aria-pressed=true]::after{content:"周期"}
+  .title{gap:6px}
+  .choose{gap:4px}
+  .choose select{font-size:14px;padding-left:5px;padding-right:1px}
+  #charge{min-width:56px}
+  #field{max-width:92px}
+  #grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  .tile{padding:3px}
+  .tile strong{font-size:17px}
+  .next button{width:27px}
+  .legend{font-size:12px;gap:7px}
+  .legend span{gap:4px}
+  .card{padding:12px}
+  .head .line{gap:4px}
+  .stamp{width:50px;height:50px}
+  .next{gap:3px}
+  h2{font-size:19px}
+  #idline{font-size:12px}
+}
+@media(pointer:coarse){
+  button,input,select{min-height:44px}
+  .next button{min-width:44px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <p class="kicker">黑洞与终局物质　/　元素篇</p>
+    <h1>一个黑洞，一个原子</h1>
+    <p class="fine">假定上代黑洞的外场能保留整数绕数。沿同一套规则，排到第 118 个位置。</p>
+  </div>
+  <div>
+    <form id="lookup" role="search">
+      <input id="query" aria-label="查找元素" placeholder="序数、符号或中英文名" type="search" maxlength="36" autocomplete="off">
+      <button type="submit">查找</button>
+    </form>
+    <div id="problem" role="alert"></div>
+  </div>
+</header>
+<noscript>请允许本地脚本，或直接阅读 <a href="atlas.md">逐元素文字版</a>。</noscript>
+<div class="controls">
+  <div class="choose">
+    <label><span>占用规则</span>
+      <select id="mode" aria-label="占用规则">
+        <option value="fixed">固定次序</option>
+        <option value="screened">加入阻塞</option>
+        <option value="relaxed" selected>阻塞后重排</option>
+      </select>
+    </label>
+    <label><span>电荷 q</span><select id="charge" aria-label="正电荷数"></select></label>
+    <label><span>核对</span><select id="field" aria-label="核对指标">
+      <option value="state">完整占用</option>
+      <option value="joint">光谱项</option>
+      <option value="j">总角动量 J</option>
+    </select></label>
+  </div>
+  <p id="status" role="status"></p>
+</div>
+<div class="layout">
+  <section class="chart" aria-label="元素选择与核对">
+    <nav class="mobile" id="periods" aria-label="按周期查看"></nav>
+    <div id="grid" role="group" aria-label="按原子序数排列的 118 个元素">
+      <div class="hint">
+        <strong>份数相同，排布就会相同吗？</strong>
+        <p>选钾，再选带两个正电荷的钪。两者各有 19 份外部记录，内圈的绕数却是 19 和 21。切换规则，查看第 19 份落在哪里。</p>
+      </div>
+      <div class="gap"></div>
+      <div class="stub" style="grid-column:3;grid-row:6">57<br>–71</div>
+      <div class="stub" style="grid-column:3;grid-row:7">89<br>–103</div>
+      <div class="stub" style="grid-column:1/3;grid-row:9">镧系</div>
+      <div class="stub" style="grid-column:1/3;grid-row:10">锕系</div>
+    </div>
+    <div class="legend">
+      <span><i class="ok">✓</i>与指派相符</span><span><i class="bad">×</i>有差异</span>
+      <span><i class="na">–</i><span id="under"></span></span>
+    </div>
+    <div class="below">
+      <div class="examples" id="shortcuts">
+        <button data-z="8">氧的两个方向</button>
+        <button data-z="79">金的重排</button>
+        <button data-z="19">K</button>
+        <button data-z="21" data-q="2">Sc²⁺</button>
+        <button data-z="46">钯的反例</button>
+        <button data-z="118">第 118 位</button>
+      </div>
+      <section class="bond" aria-labelledby="bond-heading">
+        <div class="share">
+          <h3 id="bond-heading">中性单元相遇后，哪种连接代价低？</h3>
+          <span id="picked" aria-live="polite"></span>
+        </div>
+        <div id="costs" role="list" aria-label="三种连接的无量纲代价"></div>
+        <div class="slider">
+          <label for="beta">方向损耗 β　<output for="beta" id="value"></output></label>
+          <input type="range" id="beta" min="0" max="16" step="any" value="6.283185307179586">
+          <button id="default" type="button">回到 2π</button>
+        </div>
+        <p class="fine" id="gas"></p>
+        <p class="fine">此处固定中性重排解与单位接通成本。若把分离或成对都视为气体，前 86 项最多对 74 项。代价没有包括温度、压力和三维晶体，不能用于判定真实物态。</p>
+      </section>
+      <p class="fine">每格代表一个完整单元。颜色比较程序输出和 NIST ASD 的基态指派。部分指派来自理论与估计。选中一个元素，改变电荷，内圈的绕数保持不变。</p>
+      <details><summary>三种规则相差在哪里？</summary>
+        <p>固定次序只看剩余份数。每个独立方向有两种次序，最多各放一份。常量、一次、二次、三次角向通道 s、p、d、f 分别容纳 2、6、10、14 份。</p>
+        <p>阻塞使一份未抵消的标记提高一个 s 副本的代价，至多影响两个。允许重排时，某些 s、d 或 f、d 之间还会重新分配一次，使角分布更均匀。中性和低电荷资料参与了规则选择。</p>
+      </details>
+      <details><summary>为什么有些格子没有评分？</summary>
+        <p>中性参考只用 1 至 108 号。高电荷也固定这个上限。第 109 至 118 号只展示模型。尚无占用、缺少可比标记时不评分。选择较轻元素会在必要时把电荷降到它能容纳的上限。</p>
+        <p>“光谱项”需要资料同时给出 LS 耦合下的多重度、轨道角动量、奇偶性与总角动量。其他耦合记号有时仍可单独比较总角动量 J。</p>
+      </details>
+    </div>
+  </section>
+  <article class="card" aria-label="当前元素的排布与说明" aria-live="polite" aria-atomic="true">
+    <div class="head">
+      <div class="line">
+        <div class="title">
+          <div class="stamp" aria-hidden="true">
+            <svg viewBox="0 0 90 90"><circle cx="45" cy="45" r="39" stroke="currentColor" opacity=".15" stroke-width="9" fill="none"/>
+              <circle id="ticks" cx="45" cy="45" r="39" stroke="currentColor" stroke-width="9" fill="none" pathLength="1" transform="rotate(-90 45 45)"/></svg>
+            <b id="z"></b>
+          </div>
+          <div><h2 id="name"></h2><div id="idline"></div></div>
+        </div>
+        <div class="next">
+          <button id="prev" aria-label="上一个元素">‹</button><button id="next" aria-label="下一个元素">›</button>
+        </div>
+      </div>
+      <p id="formula"></p>
+      <div class="tags" id="tags"></div>
+    </div>
+    <section class="unit channels">
+      <h3>外部记录的分配</h3>
+      <p id="config" class="config"></p>
+      <p id="change" class="fine"></p>
+      <div id="bands" role="list" aria-label="各组占用"></div>
+      <p class="fine" id="directions"></p>
+      <p class="fine">一格是一个方向。两色短条表示两种次序，浅条是空位。外圈刻度只表示绕数。</p>
+      <details><summary>完整排布与分层</summary>
+        <p id="full" class="config"></p>
+        <p id="layers" class="fine"></p>
+        <p id="delta" class="fine"></p>
+      </details>
+    </section>
+    <section class="unit reading">
+      <div class="share">
+        <h3>该元素的中性排布 · 重排规则</h3>
+        <a id="rsc" target="_blank" rel="noreferrer">元素资料 ↗</a>
+      </div>
+      <p id="reading"></p>
+      <p id="limit"></p>
+      <p class="fine" id="ambient"></p>
+      <p id="ie" class="fine"></p>
+    </section>
+    <section class="unit extras">
+      <p class="fine">这是一项可证伪的构造。绕数与原子序数的对应、两种次序和占用限制都是额外假设。符合项数不代表假说为真的概率。</p>
+      <details><summary>净差与光谱项怎么读？</summary>
+        <p>优先让同一种次序占满方向，再用另一种。两边总数之差加一，给光谱项的首数。字母是角向投影合成的标记，° 表示奇宇称，末数给总角动量 J。该读法借用了洪特规则的选择，不能由绕数单独推出。</p>
+      </details>
+    </section>
+  </article>
+</div>
+<footer>
+  <span>flypop2-coder · 研究假说 · 可离线运行</span>
+  <span><a href="https://github.com/flypop2-coder/black-hole-atoms/tree/main/elements">全部推导</a>　<a href="https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html">NIST ASD</a>　<a href="https://periodic-table.rsc.org/">英国皇家化学学会</a></span>
+</footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script id="rules">
+@@SOLVER@@
+</script>
+<script id="viewer">
+"use strict";
+const $ = id => document.getElementById(id);
+const put = (id,s) => { $(id).textContent=s; };
+const el = (tag,c,text) => {
+  const a=document.createElement(tag);
+  if (c) a.className=c;
+  if (text!==undefined) a.textContent=text;
+  return a;
+};
+const data = JSON.parse($("data").textContent);
+const rows = data.rows;
+const {angular,format,order,state,difference,index,capacity,superscript} = Rules;
+let z=8, q=0, mode="relaxed", field="state";
+const tile = [], periods = [];
+const contacts=["分离","成对","长链"];
+function updateContact() {
+  const beta=+$("beta").value;
+  const e=rows[z-1];
+  const {costs,best}=Rules.contact(z,beta);
+  put("value",beta.toFixed(3));
+  put("picked","中性 "+e.symbol+" · "+contacts[best]+" 最低");
+  $("costs").replaceChildren(...costs.map((x,i)=>{
+    const item=el("div",i===best?"minimum":"");
+    item.setAttribute("role","listitem");
+    item.append(el("span","",contacts[i]),el("b","",(x<0?"−":"")+Math.abs(x).toFixed(4)));
+    return item;
+  }));
+  let hits=0;
+  for(const r of rows.slice(0,86)) {
+    const call=Rules.contact(r.z,beta).best!==2;
+    if(call===(r.standard_state==="气"))hits++;
+  }
+  const msg=e.standard_state ? e.symbol+" 的标准态为"+e.standard_state+"态。" : e.symbol+" 未计入物态比较。";
+  put("gas",msg+"当前气体判据符合 "+hits+" / 86。");
+}
+$("beta").oninput=updateContact;
+$("default").onclick=()=>{$("beta").value=2*Math.PI;updateContact();};
+
+const code = v => v==null ? "na" : v ? "ok" : "bad";
+const word = v => v==null ? "未计分" : v ? "相符" : "有差异";
+function grade(i,metric) {
+  if (i<=q || i>108 || data.missing[q].includes(i)) return null;
+  if (metric==="state") return !data.errors[mode][q].includes(i);
+  const d=data.angular[mode][q];
+  if (d.excluded[metric==="j"?"j":"ls"].includes(i)) return null;
+  return !d.failed_z[metric].includes(i);
+}
+function choose(i,charge=q) {
+  z=i;
+  q=Math.min(i,charge);
+  put("problem",charge>i?"该元素最多能交出 "+i+" 份，已相应调低电荷。":"");
+  draw();
+}
+for (let p=1;p<=7;p++) {
+  const b=el("button","",p);
+  b.setAttribute("aria-label","第 "+p+" 周期");
+  b.onclick=()=>{if(rows[z-1].period!==p) {
+    const range=rows.filter(e=>e.period===p);
+    choose((range.find(e=>e.z>q)||range[range.length-1]).z);
+  }};
+  periods[p]=b;
+  $("periods").append(b);
+}
+for (let count=0;count<=8;count++) $("charge").add(new Option(count?"+"+count:"中性",count));
+for (const e of rows) {
+  const b=el("button","tile");
+  b.dataset.z=e.z;
+  b.style.gridColumn=e.column;
+  b.style.gridRow=e.row+(e.row>=8 ? 1 : 0);
+  b.append(el("span","",e.z),el("strong","",e.symbol));
+  b.onclick=()=>choose(e.z);
+  tile[e.z]=b;
+  $("grid").append(b);
+}
+
+function draw() {
+  const current=rows[z-1];
+  $("mode").value=mode;
+  $("charge").value=q;
+  for (const opt of $("charge").options) opt.disabled=Number(opt.value)>z;
+  $("field").value=field;
+  let matches=0, n=0;
+  for (const e of rows) {
+    const b=tile[e.z], v=grade(e.z,field);
+    b.className="tile "+code(v)+(e.period===current.period ? " shown" : "");
+    b.setAttribute("aria-pressed",e.z===z);
+    b.title=[e.z,e.symbol,e.chinese,e.english,e.z<q?"将降低电荷":word(v)].join(" · ");
+    b.setAttribute("aria-label",b.title);
+    if (v!==null) { n++; if (v) matches++; }
+  }
+  for (let p=1;p<=7;p++) periods[p].setAttribute("aria-pressed",p===current.period);
+  put("status","全表相符 "+matches+" / "+n+"　有差异 "+(n-matches));
+  put("under","未计分 "+(118-n)+" 项");
+  $("prev").disabled=z===1;
+  $("next").disabled=z===118;
+  const m=state(z,q,mode), sig=angular(m);
+  $("ticks").setAttribute("stroke-dasharray",(.63/z)+" "+(.37/z));
+  put("z",z);
+  put("name",current.chinese+" "+current.symbol+(q ? (q>1?superscript(q):"")+"⁺" : ""));
+  put("idline",current.english+" · 第 "+current.period+" 周期");
+  put("formula","绕数 "+z+" − 电荷 "+q+" = "+(z-q)+" 份记录");
+  $("tags").replaceChildren(...[["state","占用"],["joint","光谱项"],["j","J"]].map(([k,s])=>{
+    const v=grade(z,k);return el("span",code(v),s+" "+word(v));
+  }));
+  const neutral=state(z,0,mode);
+  const screened=state(z,q,"screened");
+  let core=0;
+  for (const e of rows) {
+    if (e.z>=z-q) break;
+    if (e.period===rows[e.z].period) continue;
+    const possible=state(e.z);
+    if (!order(difference(possible,m)).length) core=e.z;
+  }
+  const rest=difference(m,state(core));
+  put("config",(core ? "["+rows[core-1].symbol+"] " : "")+(format(rest)||"已全部移去"));
+  put("full",format(m)||"无记录");
+  const a=mode==="relaxed" ? screened : state(z,q,"fixed");
+  const lost=format(difference(a,m)), gained=format(difference(m,a));
+  const comparison=mode==="relaxed" ? "重排" : "阻塞";
+  put("change", mode==="fixed"?"按剩余数依次填入，不受电荷阻塞。":
+      lost ? comparison+"使 "+lost+" → "+gained : comparison+"没有改变各组总数。");
+  const layers=[];
+  for (const b of order(m)) layers[index(b)-1]=(layers[index(b)-1]||0)+m[b];
+  put("layers","按层号合计　"+(Array.from(layers,v=>v||0).join(" · ")||"0"));
+  put("delta",q ? "相比中性排布，少了 "+format(difference(neutral,m))+
+      (format(difference(m,neutral))?"，增加 "+format(difference(m,neutral)):"")+"。" : "此时内外完全抵消。");
+  $("bands").replaceChildren();
+  for (const b of order(rest)) {
+    const row=el("div","band"), slots=el("div","slots"), g=capacity(b)/2;
+    row.setAttribute("role","listitem");
+    row.setAttribute("aria-label",b+" 占 "+rest[b]+" 份，容量 "+2*g);
+    row.append(el("span","",b+superscript(rest[b])),slots);
+    for (let i=0;i<g;i++) {
+      const box=el("div","slot");
+      box.append(el("i",i<rest[b]?"one":""),el("i",i+g<rest[b]?"two":""));
+      slots.append(box);
+    }
+    $("bands").append(row);
+  }
+  put("directions",z===q?"无外部占用，不比较光谱项。":"净差 "+sig.u+" 份　·　光谱项 "+sig.label);
+  $("rsc").href=current.rsc;
+  put("ambient",current.standard_state ? "PubChem 标准态为"+current.standard_state+"态。" : "未纳入标准态核对。");
+  updateContact();
+  put("reading",current.reading);
+  put("limit",current.limit);
+  put("ie",current.estimate_eV ? "留出第 "+current.period+" 周期，用其他周期估计第一电离能约 "+
+    current.estimate_eV+" eV。"+(current.ie_fold_scored?"这是经验估算。":"此项未纳入误差统计。"):
+    "超出中性组态对照范围。此处没有可用于评分的实测结论。");
+}
+
+$("lookup").onsubmit=event=>{
+  event.preventDefault();
+  const k=$("query").value.trim().toLowerCase().normalize("NFKC");
+  const alt={aluminum:"aluminium",sulphur:"sulfur",cesium:"caesium"};
+  const match=rows.find(e=>[String(e.z),e.symbol.toLowerCase(),e.chinese,e.english.toLowerCase()].includes(alt[k]||k));
+  if (match) {
+    choose(match.z);
+    $("query").value="";
+  } else put("problem","请填写 1 至 118、完整名称或符号，如 Au。");
+};
+$("shortcuts").onclick=event=>{
+  const b=event.target.closest("button");
+  if (!b) return;
+  mode="relaxed";field="state";
+  choose(+b.dataset.z,+(b.dataset.q||0));
+};
+$("prev").onclick=()=>{if(z>1)choose(z-1);};
+$("next").onclick=()=>{if(z<118)choose(z+1);};
+$("charge").onchange=()=>choose(z,+$("charge").value);
+$("mode").onchange=()=>{mode=$("mode").value;draw();};
+$("field").onchange=()=>{field=$("field").value;draw();};
+const params=new URLSearchParams(location.search);
+const initialZ=Number(params.get("z")), initialQ=Number(params.get("q"));
+if (Number.isInteger(initialZ) && initialZ>0 && initialZ<=118) z=initialZ;
+if (Number.isInteger(initialQ) && initialQ>=0 && initialQ<=8) q=Math.min(initialQ,z);
+draw();
+</script>
+</body>
+</html>

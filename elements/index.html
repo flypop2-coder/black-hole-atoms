@@ -1,0 +1,618 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 (code) / CC-BY-4.0 (original text) -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>一个黑洞，一个原子 · 118 个位置</title>
+<style>
+:root {
+  --bg:#f6f6ef; --ink:#182d35; --line:#cfd7d6; --muted:#4f6466; --card:#fffefa;
+  --ok:#d8ede6; --ok-t:#085747; --bad:#ffe1ca; --bad-t:#8b340d;
+  --na:#e8eaf0; --na-t:#495268; --focus:#0b6964; --tone:#136c61; --accent:#d06a34;
+}
+@media(prefers-color-scheme:dark) {
+  :root {
+    --bg:#121c21; --ink:#eff9f6; --line:#425359; --muted:#afc4c5; --card:#1b2a30;
+    --ok:#1e453f; --ok-t:#bcefdc; --bad:#61371e; --bad-t:#ffdcba;
+    --na:#2e3949; --na-t:#d1d6e9; --focus:#8be6da; --tone:#7cdbcf; --accent:#ffb177;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 11px;min-width:0}
+button,select{cursor:pointer}
+button:hover:not(:disabled){border-color:var(--focus);color:var(--focus)}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+a{color:var(--focus);text-underline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2{line-height:1.3;letter-spacing:-.025em}
+h1{font-size:clamp(23px,2.5vw,36px)}
+h2{font-size:25px}
+h3{font-size:15px;line-height:1.7}
+main{max-width:1536px;margin:0 auto;padding:24px clamp(14px,3vw,48px) 18px}
+header,.line,.controls,.legend,.examples,.title,.share,.choose{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.line,.controls,.share{justify-content:space-between}
+header{padding-bottom:18px}
+.fine,small,footer{color:var(--muted);font-size:13px}
+.kicker{font-size:12px;font-weight:650;color:var(--focus);letter-spacing:.1em;margin-bottom:5px}
+header p.fine{font-size:14px;margin-top:8px}
+form{display:flex;gap:6px}
+input{max-width:232px;flex:1}
+#problem{font-size:13px;color:var(--bad-t);max-width:270px}
+.controls{padding:14px 0;border-block:1px solid var(--line);gap:15px}
+.controls label{display:flex;gap:8px;align-items:center;font-size:14px}
+.controls label>span{color:var(--muted)}
+select{padding-right:7px}
+#charge{min-width:85px}
+#status{font-weight:600;color:var(--focus)}
+.layout{display:grid;grid-template-columns:minmax(0,2.55fr) minmax(340px,1fr);gap:clamp(18px,2vw,32px);align-items:start;margin-top:20px}
+.chart,.card{min-width:0}
+#grid{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px;grid-auto-rows:auto}
+.tile{display:flex;width:100%;min-width:0;flex-direction:column;align-items:center;justify-content:center;min-height:45px;aspect-ratio:1/1.03;border:1px solid transparent;border-radius:6px;padding:2px 4px;line-height:1.12;position:relative}
+.tile span{display:block;font-size:clamp(10px,.82vw,13px);width:100%;text-align:left}
+.tile strong{font-size:clamp(16px,1.42vw,23px);letter-spacing:-.035em;font-weight:640}
+.ok{color:var(--ok-t);background:var(--ok)}
+.bad{color:var(--bad-t);background:var(--bad)}
+.tile.bad:after{content:"×";font-size:14px;position:absolute;right:3px;top:2px;font-weight:700}
+.na{color:var(--na-t);background:var(--na)}
+.tile.na{border:1px dashed var(--muted)}
+.tile[aria-pressed=true]{outline:2.5px solid var(--ink);outline-offset:0;z-index:1}
+.tile:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.tile[aria-pressed=true] strong{text-decoration:underline;text-underline-offset:2px}
+.stub{color:var(--muted);font-size:12px;text-align:center;align-self:center;line-height:1.4}
+.gap{height:10px;grid-column:1/-1;grid-row:8}
+.hint{grid-column:4/13;grid-row:1/4;align-self:center;padding:4px 4% 4px 0}
+.hint strong{display:block;font-size:clamp(16px,1.4vw,21px);font-weight:600}
+.hint p{font-size:14px;margin-top:5px;color:var(--muted)}
+.legend{margin:18px 0 14px;color:var(--muted);font-size:13px;gap:10px 18px}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{display:inline-grid;place-items:center;min-width:18px;height:18px;font-size:15px;border-radius:4px;font-style:normal;font-weight:650}
+.legend i.na{border:1px dashed var(--muted)}
+.examples{gap:8px}
+.examples button{font-size:14px}
+.below{border-top:1px solid var(--line);padding-top:14px}
+.below>.fine{margin-top:8px}
+.bond{margin-top:15px;border-block:1px solid var(--line);padding:12px 0}
+#picked{color:var(--tone);font-size:14px;font-weight:600}
+#costs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:9px 0}
+#costs>div{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;padding:6px 12px;border-radius:6px;color:var(--muted);background:var(--card);font-size:14px}
+#costs>div.minimum{background:var(--ok);color:var(--ok-t)}
+.slider{display:flex;align-items:center;gap:8px;font-size:14px}
+.slider input{flex:1;max-width:none;padding:0;min-height:28px;accent-color:var(--tone);cursor:pointer}
+.slider button{padding:3px 7px}
+#gas{margin:6px 0 2px}
+@media(max-width:520px){
+  #costs>div{display:block;font-size:13px;line-height:1.4;padding:6px}
+  #costs b{display:block}
+  .slider{font-size:13px;flex-wrap:wrap}
+  .slider button{font-size:13px;min-height:36px}
+}
+.card{background:var(--card);padding:18px 20px;border:1px solid var(--line);border-radius:15px}
+.chart .mobile{display:none}
+.stamp{position:relative;display:grid;place-items:center;width:70px;height:70px}
+.stamp svg{display:block;position:absolute;inset:0;height:100%;width:100%;color:var(--tone)}
+.stamp b{font-size:23px}
+.title{gap:14px}
+.next{display:flex;gap:6px}
+.next button{width:35px;padding:3px 0;font-size:20px}
+#idline{color:var(--muted);margin-top:2px;font-size:13px}
+.head{padding-bottom:14px}
+#formula{font-size:16px;margin-top:12px;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tags span{font-size:13px;font-weight:550;border-radius:6px;padding:3px 7px}
+.unit{border-top:1px solid var(--line);padding:13px 0}
+.unit:last-child{padding-bottom:0}
+.config{font-size:17px;line-height:1.5;font-weight:550;margin:4px 0;overflow-wrap:anywhere}
+.unit p+p,.unit h3+p{margin-top:5px}
+#change{color:var(--focus)}
+#rsc{white-space:nowrap;font-size:13px}
+#bands{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.band{display:flex;align-items:center;gap:12px;font-size:13px;line-height:1}
+.band>span{min-width:42px}
+.slots{display:flex;gap:4px;flex-wrap:wrap}
+.slot{background:var(--bg);border-radius:4px;display:inline-flex;gap:2px;padding:3px 4px}
+.slot i{background:var(--line);height:14px;width:6px;border-radius:2px;display:block}
+.slot i.one{background:var(--tone)}
+.slot i.two{background:var(--accent)}
+em{color:var(--tone);font-style:normal;font-weight:550}
+details{margin-top:12px;font-size:14px}
+details p{margin-top:6px}
+summary{cursor:pointer;color:var(--focus);font-weight:550}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:15px 0;border-top:1px solid var(--line);margin-top:24px}
+footer a{white-space:nowrap}
+@media(max-width:1199px) {
+  .layout{grid-template-columns:1fr}
+  .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
+  .head,.channels{grid-column:1}
+  .reading,.extras{grid-column:2}
+  .reading{grid-row:1/3;border:none;padding-top:0}
+  .extras{grid-column:1/-1}
+  .chart{max-width:940px;width:100%;margin:0 auto}
+  .tile strong{font-size:20px}
+}
+@media(max-width:859px) {
+  main{padding-top:16px}
+  header{align-items:flex-start}
+  .chart{display:contents}
+  .layout{gap:12px}
+  .below{grid-row:5}
+  .legend{margin:0}
+  .chart .mobile{display:flex;margin:0;gap:7px;flex-wrap:wrap}
+  #grid{grid-template-columns:repeat(auto-fit,minmax(47px,1fr));gap:6px;grid-auto-rows:minmax(49px,auto)}
+  .tile:not(.shown),.hint,.stub,.gap{display:none}
+  .tile{grid-column:auto!important;grid-row:auto!important;aspect-ratio:auto;min-width:0}
+  .tile span{font-size:11px}
+  .tile strong{font-size:19px}
+  .mobile::before{content:"周期";display:flex;align-items:center;color:var(--muted);font-size:13px}
+  .mobile button{flex:1;padding:5px 0}
+  .mobile button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+  .chart .below>.fine{display:none}
+  input,select{font-size:16px}
+  .choose{gap:9px 18px}
+}
+@media(max-width:680px) {
+  form{width:100%}
+  input{max-width:none}
+  .controls{gap:9px}
+  .layout{margin-top:14px;gap:14px}
+  .controls label{font-size:13px;gap:4px}
+  .choose{gap:7px 10px}
+  .legend{margin:0;gap:7px 12px}
+  .below{padding-top:12px}
+  .card{display:block;padding:16px}
+  .reading{padding-top:13px;border-top:1px solid var(--line)}
+  .stamp{width:58px;height:58px}
+  .stamp b{font-size:19px}
+  .title{gap:10px}
+  h2{font-size:22px}
+  .next button{width:30px}
+  .unit p{font-size:15px}
+  .unit p.fine{font-size:13px}
+  #formula{font-size:15px}
+}
+@media(max-width:420px) {
+  .controls label>span{display:none}
+  header p.fine{font-size:13px}
+  .mobile::before{display:none}
+  .chart .mobile{gap:4px}
+  .mobile button{font-size:12px}
+  .mobile button[aria-pressed=true]{flex:1.85}
+  .mobile button[aria-pressed=true]::after{content:"周期"}
+  .title{gap:6px}
+  .choose{gap:4px}
+  .choose select{font-size:14px;padding-left:5px;padding-right:1px}
+  #charge{min-width:56px}
+  #field{max-width:92px}
+  #grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  .tile{padding:3px}
+  .tile strong{font-size:17px}
+  .next button{width:27px}
+  .legend{font-size:12px;gap:7px}
+  .legend span{gap:4px}
+  .card{padding:12px}
+  .head .line{gap:4px}
+  .stamp{width:50px;height:50px}
+  .next{gap:3px}
+  h2{font-size:19px}
+  #idline{font-size:12px}
+}
+@media(pointer:coarse){
+  button,input,select{min-height:44px}
+  .next button{min-width:44px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <p class="kicker">黑洞与终局物质　/　元素篇</p>
+    <h1>一个黑洞，一个原子</h1>
+    <p class="fine">假定上代黑洞的外场能保留整数绕数。沿同一套规则，排到第 118 个位置。</p>
+  </div>
+  <div>
+    <form id="lookup" role="search">
+      <input id="query" aria-label="查找元素" placeholder="序数、符号或中英文名" type="search" maxlength="36" autocomplete="off">
+      <button type="submit">查找</button>
+    </form>
+    <div id="problem" role="alert"></div>
+  </div>
+</header>
+<noscript>请允许本地脚本，或直接阅读 <a href="atlas.md">逐元素文字版</a>。</noscript>
+<div class="controls">
+  <div class="choose">
+    <label><span>占用规则</span>
+      <select id="mode" aria-label="占用规则">
+        <option value="fixed">固定次序</option>
+        <option value="screened">加入阻塞</option>
+        <option value="relaxed" selected>阻塞后重排</option>
+      </select>
+    </label>
+    <label><span>电荷 q</span><select id="charge" aria-label="正电荷数"></select></label>
+    <label><span>核对</span><select id="field" aria-label="核对指标">
+      <option value="state">完整占用</option>
+      <option value="joint">光谱项</option>
+      <option value="j">总角动量 J</option>
+    </select></label>
+  </div>
+  <p id="status" role="status"></p>
+</div>
+<div class="layout">
+  <section class="chart" aria-label="元素选择与核对">
+    <nav class="mobile" id="periods" aria-label="按周期查看"></nav>
+    <div id="grid" role="group" aria-label="按原子序数排列的 118 个元素">
+      <div class="hint">
+        <strong>份数相同，排布就会相同吗？</strong>
+        <p>选钾，再选带两个正电荷的钪。两者各有 19 份外部记录，内圈的绕数却是 19 和 21。切换规则，查看第 19 份落在哪里。</p>
+      </div>
+      <div class="gap"></div>
+      <div class="stub" style="grid-column:3;grid-row:6">57<br>–71</div>
+      <div class="stub" style="grid-column:3;grid-row:7">89<br>–103</div>
+      <div class="stub" style="grid-column:1/3;grid-row:9">镧系</div>
+      <div class="stub" style="grid-column:1/3;grid-row:10">锕系</div>
+    </div>
+    <div class="legend">
+      <span><i class="ok">✓</i>与指派相符</span><span><i class="bad">×</i>有差异</span>
+      <span><i class="na">–</i><span id="under"></span></span>
+    </div>
+    <div class="below">
+      <div class="examples" id="shortcuts">
+        <button data-z="8">氧的两个方向</button>
+        <button data-z="79">金的重排</button>
+        <button data-z="19">K</button>
+        <button data-z="21" data-q="2">Sc²⁺</button>
+        <button data-z="46">钯的反例</button>
+        <button data-z="118">第 118 位</button>
+      </div>
+      <section class="bond" aria-labelledby="bond-heading">
+        <div class="share">
+          <h3 id="bond-heading">中性单元相遇后，哪种连接代价低？</h3>
+          <span id="picked" aria-live="polite"></span>
+        </div>
+        <div id="costs" role="list" aria-label="三种连接的无量纲代价"></div>
+        <div class="slider">
+          <label for="beta">方向损耗 β　<output for="beta" id="value"></output></label>
+          <input type="range" id="beta" min="0" max="16" step="any" value="6.283185307179586">
+          <button id="default" type="button">回到 2π</button>
+        </div>
+        <p class="fine" id="gas"></p>
+        <p class="fine">此处固定中性重排解与单位接通成本。若把分离或成对都视为气体，前 86 项最多对 74 项。代价没有包括温度、压力和三维晶体，不能用于判定真实物态。</p>
+      </section>
+      <p class="fine">每格代表一个完整单元。颜色比较程序输出和 NIST ASD 的基态指派。部分指派来自理论与估计。选中一个元素，改变电荷，内圈的绕数保持不变。</p>
+      <details><summary>三种规则相差在哪里？</summary>
+        <p>固定次序只看剩余份数。每个独立方向有两种次序，最多各放一份。常量、一次、二次、三次角向通道 s、p、d、f 分别容纳 2、6、10、14 份。</p>
+        <p>阻塞使一份未抵消的标记提高一个 s 副本的代价，至多影响两个。允许重排时，某些 s、d 或 f、d 之间还会重新分配一次，使角分布更均匀。中性和低电荷资料参与了规则选择。</p>
+      </details>
+      <details><summary>为什么有些格子没有评分？</summary>
+        <p>中性参考只用 1 至 108 号。高电荷也固定这个上限。第 109 至 118 号只展示模型。尚无占用、缺少可比标记时不评分。选择较轻元素会在必要时把电荷降到它能容纳的上限。</p>
+        <p>“光谱项”需要资料同时给出 LS 耦合下的多重度、轨道角动量、奇偶性与总角动量。其他耦合记号有时仍可单独比较总角动量 J。</p>
+      </details>
+    </div>
+  </section>
+  <article class="card" aria-label="当前元素的排布与说明" aria-live="polite" aria-atomic="true">
+    <div class="head">
+      <div class="line">
+        <div class="title">
+          <div class="stamp" aria-hidden="true">
+            <svg viewBox="0 0 90 90"><circle cx="45" cy="45" r="39" stroke="currentColor" opacity=".15" stroke-width="9" fill="none"/>
+              <circle id="ticks" cx="45" cy="45" r="39" stroke="currentColor" stroke-width="9" fill="none" pathLength="1" transform="rotate(-90 45 45)"/></svg>
+            <b id="z"></b>
+          </div>
+          <div><h2 id="name"></h2><div id="idline"></div></div>
+        </div>
+        <div class="next">
+          <button id="prev" aria-label="上一个元素">‹</button><button id="next" aria-label="下一个元素">›</button>
+        </div>
+      </div>
+      <p id="formula"></p>
+      <div class="tags" id="tags"></div>
+    </div>
+    <section class="unit channels">
+      <h3>外部记录的分配</h3>
+      <p id="config" class="config"></p>
+      <p id="change" class="fine"></p>
+      <div id="bands" role="list" aria-label="各组占用"></div>
+      <p class="fine" id="directions"></p>
+      <p class="fine">一格是一个方向。两色短条表示两种次序，浅条是空位。外圈刻度只表示绕数。</p>
+      <details><summary>完整排布与分层</summary>
+        <p id="full" class="config"></p>
+        <p id="layers" class="fine"></p>
+        <p id="delta" class="fine"></p>
+      </details>
+    </section>
+    <section class="unit reading">
+      <div class="share">
+        <h3>该元素的中性排布 · 重排规则</h3>
+        <a id="rsc" target="_blank" rel="noreferrer">元素资料 ↗</a>
+      </div>
+      <p id="reading"></p>
+      <p id="limit"></p>
+      <p class="fine" id="ambient"></p>
+      <p id="ie" class="fine"></p>
+    </section>
+    <section class="unit extras">
+      <p class="fine">这是一项可证伪的构造。绕数与原子序数的对应、两种次序和占用限制都是额外假设。符合项数不代表假说为真的概率。</p>
+      <details><summary>净差与光谱项怎么读？</summary>
+        <p>优先让同一种次序占满方向，再用另一种。两边总数之差加一，给光谱项的首数。字母是角向投影合成的标记，° 表示奇宇称，末数给总角动量 J。该读法借用了洪特规则的选择，不能由绕数单独推出。</p>
+      </details>
+    </section>
+  </article>
+</div>
+<footer>
+  <span>flypop2-coder · 研究假说 · 可离线运行</span>
+  <span><a href="https://github.com/flypop2-coder/black-hole-atoms/tree/main/elements">全部推导</a>　<a href="https://physics.nist.gov/PhysRefData/ASD/ionEnergy.html">NIST ASD</a>　<a href="https://periodic-table.rsc.org/">英国皇家化学学会</a></span>
+</footer>
+</main>
+<script id="data" type="application/json">{"rows":[{"z":1,"symbol":"H","chinese":"氢","english":"Hydrogen","period":1,"row":1,"column":1,"base":0,"fixed":"1s¹","relaxed":"1s¹","abbreviated":"1s¹","transfer":"","layers":"1","excess":1,"term":"2S 1/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"14.99","ie_fold_scored":false,"contact":"成对","pair_cost":"-0.5000","chain_cost":"-0.2732","standard_state":"气","reading":"第一份抵消记录占了 1s 的一半。交出它或再共享一份，都能抵达没有半占通道的状态。","limit":"氢能呈 +1 或 −1。只看 s¹ 就把它划成碱金属，会漏掉第一层只能容纳两份的区别。","rsc":"https://periodic-table.rsc.org/element/1/hydrogen"},{"z":2,"symbol":"He","chinese":"氦","english":"Helium","period":1,"row":1,"column":18,"base":0,"fixed":"1s²","relaxed":"1s²","abbreviated":"1s²","transfer":"","layers":"2","excess":0,"term":"1S 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"21.68","ie_fold_scored":true,"contact":"分离","pair_cost":"0.2500","chain_cost":"0.5000","standard_state":"气","reading":"第二份用相反的副本填完 1s。这个层号下没有 p 通道，第三份要另开一层。","limit":"这给出氦与氖同列的理由。低温液化性质还取决于原子之间很弱的作用。","rsc":"https://periodic-table.rsc.org/element/2/helium"},{"z":3,"symbol":"Li","chinese":"锂","english":"Lithium","period":2,"row":2,"column":1,"base":2,"fixed":"1s² 2s¹","relaxed":"1s² 2s¹","abbreviated":"[He] 2s¹","transfer":"","layers":"2 1","excess":1,"term":"2S 1/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"8.70","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.8333","chain_cost":"-0.9399","standard_state":"固","reading":"第三份避开已满的 1s，单独占 2s。失去它后，外部排布与氦相同，绕数仍是 3。","limit":"常见 +1 与此相容。但跨周期估算把第一电离能高估约 3.31 eV，是这项估算最大的误差。","rsc":"https://periodic-table.rsc.org/element/3/lithium"},{"z":4,"symbol":"Be","chinese":"铍","english":"Beryllium","period":2,"row":2,"column":2,"base":2,"fixed":"1s² 2s²","relaxed":"1s² 2s²","abbreviated":"[He] 2s²","transfer":"","layers":"2 2","excess":0,"term":"1S 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"11.46","ie_fold_scored":true,"contact":"分离","pair_cost":"0.1250","chain_cost":"0.2500","standard_state":"固","reading":"2s 的两份已配对，2p 仍空。去掉两份可回到第一周期末，保留两份则须重排才能给出两个单占方向。","limit":"铍常见 +2。局部配对不等于整个周期已经闭合。","rsc":"https://periodic-table.rsc.org/element/4/beryllium"},{"z":5,"symbol":"B","chinese":"硼","english":"Boron","period":2,"row":2,"column":13,"base":2,"fixed":"1s² 2s² 2p¹","relaxed":"1s² 2s² 2p¹","abbreviated":"[He] 2s² 2p¹","transfer":"","layers":"2 3","excess":1,"term":"2P° 1/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.43","ie_fold_scored":true,"contact":"成对","pair_cost":"-0.9000","chain_cost":"-0.3436","standard_state":"固","reading":"2p 首次出现一份。若把一份 2s 调入 2p，三个单占方向可排成平面，仍有一个垂直方向空着。","limit":"三配位可以容纳缺少一对的结构。实际是否接收额外一对要看结合能。","rsc":"https://periodic-table.rsc.org/element/5/boron"},{"z":6,"symbol":"C","chinese":"碳","english":"Carbon","period":2,"row":2,"column":14,"base":2,"fixed":"1s² 2s² 2p²","relaxed":"1s² 2s² 2p²","abbreviated":"[He] 2s² 2p²","transfer":"","layers":"2 4","excess":2,"term":"3P 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"10.09","ie_fold_scored":true,"contact":"成对","pair_cost":"-1.9167","chain_cost":"-0.9942","standard_state":"固","reading":"2s 与 2p 一共四份。把一份 2s 调到空的 p 方向后，四份可以分别参与四个等价的接触。","limit":"这给 sp³ 提供了占用条件。石墨和金刚石都含碳，四份本身没有选定唯一的晶体。","rsc":"https://periodic-table.rsc.org/element/6/carbon"},{"z":7,"symbol":"N","chinese":"氮","english":"Nitrogen","period":2,"row":2,"column":15,"base":2,"fixed":"1s² 2s² 2p³","relaxed":"1s² 2s² 2p³","abbreviated":"[He] 2s² 2p³","transfer":"","layers":"2 5","excess":3,"term":"4S° 3/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"13.76","ie_fold_scored":true,"contact":"成对","pair_cost":"-2.9286","chain_cost":"-1.4139","standard_state":"气","reading":"2p 的三个方向各占一份，第一种次序刚好填满，2s 留一对。这为三个共享接触和一对保留记录提供空间。","limit":"氮可呈 −3，也可呈 +5。三个方向的计数不能概括全部氧化态。","rsc":"https://periodic-table.rsc.org/element/7/nitrogen"},{"z":8,"symbol":"O","chinese":"氧","english":"Oxygen","period":2,"row":2,"column":16,"base":2,"fixed":"1s² 2s² 2p⁴","relaxed":"1s² 2s² 2p⁴","abbreviated":"[He] 2s² 2p⁴","transfer":"","layers":"2 6","excess":2,"term":"3P 2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"14.05","ie_fold_scored":true,"contact":"成对","pair_cost":"-1.9375","chain_cost":"-1.3832","standard_state":"气","reading":"2p 的第四份开始用相反次序，剩两个未配对方向。每个氧单元可以把两次接触都给同一伙伴。","limit":"这允许 O₂，也允许接成长环。20 °C 的氧气为何不凝结还要比较分子之间的吸引和热运动。","rsc":"https://periodic-table.rsc.org/element/8/oxygen"},{"z":9,"symbol":"F","chinese":"氟","english":"Fluorine","period":2,"row":2,"column":17,"base":2,"fixed":"1s² 2s² 2p⁵","relaxed":"1s² 2s² 2p⁵","abbreviated":"[He] 2s² 2p⁵","transfer":"","layers":"2 7","excess":1,"term":"2P° 3/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"17.72","ie_fold_scored":true,"contact":"成对","pair_cost":"-0.9444","chain_cost":"-0.8391","standard_state":"气","reading":"2p 仅余一个空位，和氧比少了一个可配对方向，和氖比只差一份。","limit":"氟在化合物中常为 −1。一个空位给出接收数，不能决定它比氯更容易吸引共用记录。","rsc":"https://periodic-table.rsc.org/element/9/fluorine"},{"z":10,"symbol":"Ne","chinese":"氖","english":"Neon","period":2,"row":2,"column":18,"base":2,"fixed":"1s² 2s² 2p⁶","relaxed":"1s² 2s² 2p⁶","abbreviated":"[He] 2s² 2p⁶","transfer":"","layers":"2 8","excess":0,"term":"1S 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"21.38","ie_fold_scored":true,"contact":"分离","pair_cost":"0.0500","chain_cost":"0.1000","standard_state":"气","reading":"2s 和 2p 的八份都成对。再增加一份须用滞后阶次更高的 3s。","limit":"这解释了第二周期在此结束和氖少参与成键的线索，未给出具体反应速率。","rsc":"https://periodic-table.rsc.org/element/10/neon"},{"z":11,"symbol":"Na","chinese":"钠","english":"Sodium","period":3,"row":3,"column":1,"base":10,"fixed":"1s² 2s² 2p⁶ 3s¹","relaxed":"1s² 2s² 2p⁶ 3s¹","abbreviated":"[Ne] 3s¹","transfer":"","layers":"2 8 1","excess":1,"term":"2S 1/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"5.55","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9545","chain_cost":"-1.1823","standard_state":"固","reading":"把前十份看作闭合背景，新增的 3s¹ 恢复了锂那种单独一份的外层。","limit":"钠常见 +1。Na⁺ 与氖排布相同，内圈绕数不同，因此仍能受外场区别对待。","rsc":"https://periodic-table.rsc.org/element/11/sodium"},{"z":12,"symbol":"Mg","chinese":"镁","english":"Magnesium","period":3,"row":3,"column":2,"base":10,"fixed":"1s² 2s² 2p⁶ 3s²","relaxed":"1s² 2s² 2p⁶ 3s²","abbreviated":"[Ne] 3s²","transfer":"","layers":"2 8 2","excess":0,"term":"1S 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"7.74","ie_fold_scored":true,"contact":"分离","pair_cost":"0.0417","chain_cost":"0.0833","standard_state":"固","reading":"3s 填满。保留两份得到配对，交出两份则退回十份背景，两种闭合的范围不同。","limit":"镁常见 +2。是否形成金属或离子晶体还取决于周围单元。","rsc":"https://periodic-table.rsc.org/element/12/magnesium"},{"z":13,"symbol":"Al","chinese":"铝","english":"Aluminium","period":3,"row":3,"column":13,"base":10,"fixed":"1s² 2s² 2p⁶ 3s² 3p¹","relaxed":"1s² 2s² 2p⁶ 3s² 3p¹","abbreviated":"[Ne] 3s² 3p¹","transfer":"","layers":"2 8 3","excess":1,"term":"2P° 1/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"5.11","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9615","chain_cost":"-1.1009","standard_state":"固","reading":"3p 开始占用。把它和 3s 的一对一起交出，会留下与氖相同的十份。","limit":"+3 是自然的计数候选。表面保护层是否存在还需要氧化物的能量。","rsc":"https://periodic-table.rsc.org/element/13/aluminium"},{"z":14,"symbol":"Si","chinese":"硅","english":"Silicon","period":3,"row":3,"column":14,"base":10,"fixed":"1s² 2s² 2p⁶ 3s² 3p²","relaxed":"1s² 2s² 2p⁶ 3s² 3p²","abbreviated":"[Ne] 3s² 3p²","transfer":"","layers":"2 8 4","excess":2,"term":"3P 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"7.50","ie_fold_scored":true,"contact":"长链","pair_cost":"-1.9643","chain_cost":"-2.0404","standard_state":"固","reading":"外部也是 s²p²，四接触方案与碳相同，但 s 和 p 的滞后阶次都提高了一级。","limit":"硅有四配位网络。仅重复碳的方向数无法推出相同的键长、导电性或多重键强度。","rsc":"https://periodic-table.rsc.org/element/14/silicon"},{"z":15,"symbol":"P","chinese":"磷","english":"Phosphorus","period":3,"row":3,"column":15,"base":10,"fixed":"1s² 2s² 2p⁶ 3s² 3p³","relaxed":"1s² 2s² 2p⁶ 3s² 3p³","abbreviated":"[Ne] 3s² 3p³","transfer":"","layers":"2 8 5","excess":3,"term":"4S° 3/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"9.88","ie_fold_scored":true,"contact":"成对","pair_cost":"-2.9667","chain_cost":"-2.4459","standard_state":"固","reading":"3p 半满，和氮一样有三个未配对方向。若 s 的一对也参与分配，外层总计五份。","limit":"磷可呈 +3 或 +5。形式价升高不能直接解释成五条等价的键。","rsc":"https://periodic-table.rsc.org/element/15/phosphorus"},{"z":16,"symbol":"S","chinese":"硫","english":"Sulfur","period":3,"row":3,"column":16,"base":10,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁴","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁴","abbreviated":"[Ne] 3s² 3p⁴","transfer":"","layers":"2 8 6","excess":2,"term":"3P 2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"9.64","ie_fold_scored":true,"contact":"长链","pair_cost":"-1.9688","chain_cost":"-2.1711","standard_state":"固","reading":"3p 的四份给出两个未配对方向。把它们连向两个不同邻居就能闭成环。","limit":"硫能形成环状 S₈，与氧的方向数相同。恰好八元环需要转角和扭转代价。","rsc":"https://periodic-table.rsc.org/element/16/sulfur"},{"z":17,"symbol":"Cl","chinese":"氯","english":"Chlorine","period":3,"row":3,"column":17,"base":10,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁵","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁵","abbreviated":"[Ne] 3s² 3p⁵","transfer":"","layers":"2 8 7","excess":1,"term":"2P° 3/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"12.02","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9706","chain_cost":"-1.2609","standard_state":"气","reading":"3p 只差一份即闭合。两个各差一份的单元也可以彼此共享而不改变各自绕数。","limit":"这容许氯分子和 −1 的氯化物。正氧化态另需比较伙伴的吸引能力。","rsc":"https://periodic-table.rsc.org/element/17/chlorine"},{"z":18,"symbol":"Ar","chinese":"氩","english":"Argon","period":3,"row":3,"column":18,"base":10,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶","abbreviated":"[Ne] 3s² 3p⁶","transfer":"","layers":"2 8 8","excess":0,"term":"1S 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"14.40","ie_fold_scored":true,"contact":"分离","pair_cost":"0.0278","chain_cost":"0.0556","standard_state":"气","reading":"3p 全满，第三周期在 18 结束。这时虽有标成 3d 的空位，下一份却先进入 4s。","limit":"氩的闭合说明周期末和把同一层号的所有位置填满是两个条件。","rsc":"https://periodic-table.rsc.org/element/18/argon"},{"z":19,"symbol":"K","chinese":"钾","english":"Potassium","period":4,"row":4,"column":1,"base":18,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹","abbreviated":"[Ar] 4s¹","transfer":"","layers":"2 8 8 1","excess":1,"term":"2S 1/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"4.82","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9737","chain_cost":"-1.2206","standard_state":"固","reading":"4s 的线性代价为 3，低于 3d 的 3.5。第十九份落到常量通道，重现一份易单独交换的结构。","limit":"钾常见 +1。与同样剩十九份的 Sc²⁺ 比较，可以直接检验外部阻塞的作用。","rsc":"https://periodic-table.rsc.org/element/19/potassium"},{"z":20,"symbol":"Ca","chinese":"钙","english":"Calcium","period":4,"row":4,"column":2,"base":18,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 4s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 4s²","abbreviated":"[Ar] 4s²","transfer":"","layers":"2 8 8 2","excess":0,"term":"1S 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.72","ie_fold_scored":true,"contact":"分离","pair_cost":"0.0250","chain_cost":"0.0500","standard_state":"固","reading":"4s 刚好成对，3d 还没有开始。移去两份便到十八份闭合背景。","limit":"钙常见 +2。它和镁的外层相似，但再增加一份时钙之后先开 d，镁之后先开 p。","rsc":"https://periodic-table.rsc.org/element/20/calcium"},{"z":21,"symbol":"Sc","chinese":"钪","english":"Scandium","period":4,"row":4,"column":3,"base":18,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹ 4s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹ 4s²","abbreviated":"[Ar] 3d¹ 4s²","transfer":"","layers":"2 8 9 2","excess":1,"term":"2D 3/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.91","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9762","chain_cost":"-1.0338","standard_state":"固","reading":"3d 第一次出现。它与 4s 的两份合成三份可变记录，移走三份留下氩式背景。","limit":"钪常见 +3。只数最大层号的两份会漏掉 d 对交换的贡献。","rsc":"https://periodic-table.rsc.org/element/21/scandium"},{"z":22,"symbol":"Ti","chinese":"钛","english":"Titanium","period":4,"row":4,"column":4,"base":18,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d² 4s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d² 4s²","abbreviated":"[Ar] 3d² 4s²","transfer":"","layers":"2 8 10 2","excess":2,"term":"3F 2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"7.11","ie_fold_scored":true,"contact":"长链","pair_cost":"-1.9773","chain_cost":"-2.0682","standard_state":"固","reading":"3d 有两份，可在五个方向中分开。先让两份 s 参与，再改变 d 的数量，便有几种分配方案。","limit":"钛常见 +3、+4。两种氧化态的相对稳定性还需要周围环境的能量。","rsc":"https://periodic-table.rsc.org/element/22/titanium"},{"z":23,"symbol":"V","chinese":"钒","english":"Vanadium","period":4,"row":4,"column":5,"base":18,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d³ 4s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d³ 4s²","abbreviated":"[Ar] 3d³ 4s²","transfer":"","layers":"2 8 11 2","excess":3,"term":"4F 3/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"7.31","ie_fold_scored":true,"contact":"成对","pair_cost":"-2.9783","chain_cost":"-2.9388","standard_state":"固","reading":"3d 的三份与 4s 的两份共五份。再调一份到 d 仍到不了半满，因此这里保留 s 对。","limit":"钒有多种氧化态。铌也给局部规则五份输入，却不保留完整的 s 对。","rsc":"https://periodic-table.rsc.org/element/23/vanadium"},{"z":24,"symbol":"Cr","chinese":"铬","english":"Chromium","period":4,"row":4,"column":6,"base":18,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁴ 4s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵ 4s¹","abbreviated":"[Ar] 3d⁵ 4s¹","transfer":"4s¹ → 3d¹","layers":"2 8 13 1","excess":6,"term":"7S 3","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"5.81","ie_fold_scored":true,"contact":"成对","pair_cost":"-5.9792","chain_cost":"-5.0028","standard_state":"固","reading":"固定次序给 d⁴s²。调一份到 d 的代价是 0.5，消除不均匀的收益是 0.6，于是得到 d⁵s¹。","limit":"这次重排符合铬。d 的五个方向都占据时，方向分布均匀，两个副本的占用仍很不平衡。","rsc":"https://periodic-table.rsc.org/element/24/chromium"},{"z":25,"symbol":"Mn","chinese":"锰","english":"Manganese","period":4,"row":4,"column":7,"base":18,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵ 4s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵ 4s²","abbreviated":"[Ar] 3d⁵ 4s²","transfer":"","layers":"2 8 13 2","excess":5,"term":"6S 5/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"7.71","ie_fold_scored":true,"contact":"成对","pair_cost":"-4.9800","chain_cost":"-3.8111","standard_state":"固","reading":"d 半满而 s 成对。和铬相比，多出的一份进入 s，d 的五个单占方向保持不变。","limit":"锰有 +2 到 +7 之间的多种已知氧化态。五个单占方向不能直接读成一种固定化合价。","rsc":"https://periodic-table.rsc.org/element/25/manganese"},{"z":26,"symbol":"Fe","chinese":"铁","english":"Iron","period":4,"row":4,"column":8,"base":18,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶ 4s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶ 4s²","abbreviated":"[Ar] 3d⁶ 4s²","transfer":"","layers":"2 8 14 2","excess":4,"term":"5D 4","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"7.91","ie_fold_scored":true,"contact":"成对","pair_cost":"-3.9808","chain_cost":"-3.6956","standard_state":"固","reading":"d 的第六份与已有方向配对，留下四份净差。s 对可整体参与，d 再少一份则抵达半满。","limit":"这为 +2 和 +3 提供计数线索。单原子有净差并不能证明成块的铁会自发磁化。","rsc":"https://periodic-table.rsc.org/element/26/iron"},{"z":27,"symbol":"Co","chinese":"钴","english":"Cobalt","period":4,"row":4,"column":9,"base":18,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁷ 4s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁷ 4s²","abbreviated":"[Ar] 3d⁷ 4s²","transfer":"","layers":"2 8 15 2","excess":3,"term":"4F 9/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"8.10","ie_fold_scored":true,"contact":"长链","pair_cost":"-2.9815","chain_cost":"-3.1967","standard_state":"固","reading":"d⁷ 有三份净差。相对铁多一份占用，方向上的净差反而少一份。","limit":"钴常呈 +2 或 +3。周围配位能改变实际自旋，表中只讨论孤立单元。","rsc":"https://periodic-table.rsc.org/element/27/cobalt"},{"z":28,"symbol":"Ni","chinese":"镍","english":"Nickel","period":4,"row":4,"column":10,"base":18,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁸ 4s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁸ 4s²","abbreviated":"[Ar] 3d⁸ 4s²","transfer":"","layers":"2 8 16 2","excess":2,"term":"3F 4","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"8.30","ie_fold_scored":true,"contact":"长链","pair_cost":"-1.9821","chain_cost":"-2.3531","standard_state":"固","reading":"d⁸s² 总共十份。调两份去填满 d 要付 1，省下的不均匀代价只有 0.9，模型保留 s 对。","limit":"镍符合这个选择。钯、铂有同样的局部输入，却各自给出另一种分配。","rsc":"https://periodic-table.rsc.org/element/28/nickel"},{"z":29,"symbol":"Cu","chinese":"铜","english":"Copper","period":4,"row":4,"column":11,"base":18,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁹ 4s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s¹","abbreviated":"[Ar] 3d¹⁰ 4s¹","transfer":"4s¹ → 3d¹","layers":"2 8 18 1","excess":1,"term":"2S 1/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.80","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9828","chain_cost":"-1.2388","standard_state":"固","reading":"d⁹s² 只需移一份就可填满 d，收益超过代价，外侧于是只剩一份 s。","limit":"中性铜符合。当前阻塞规则算错 Cu⁺ 的排布，因此不能据此宣称已经解释 +1 的稳定性。","rsc":"https://periodic-table.rsc.org/element/29/copper"},{"z":30,"symbol":"Zn","chinese":"锌","english":"Zinc","period":4,"row":4,"column":12,"base":18,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s²","abbreviated":"[Ar] 3d¹⁰ 4s²","transfer":"","layers":"2 8 18 2","excess":0,"term":"1S 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"8.70","ie_fold_scored":true,"contact":"分离","pair_cost":"0.0167","chain_cost":"0.0333","standard_state":"固","reading":"在铜的基础上把 s 补成一对，d 仍满。移去两份 s 就能留下完整的 d 背景。","limit":"锌常见 +2。d 满并没有把锌变成稀有气体，因为同周期的 p 还空着。","rsc":"https://periodic-table.rsc.org/element/30/zinc"},{"z":31,"symbol":"Ga","chinese":"镓","english":"Gallium","period":4,"row":4,"column":13,"base":18,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p¹","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p¹","abbreviated":"[Ar] 3d¹⁰ 4s² 4p¹","transfer":"","layers":"2 8 18 3","excess":1,"term":"2P° 1/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.89","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9839","chain_cost":"-1.5272","standard_state":"固","reading":"3d 的十份已配对，4p 新添一份。可交换的 s、p 又合计三份。","limit":"镓常见 +3，与铝相似。独特的低熔点需要比较固液结构。","rsc":"https://periodic-table.rsc.org/element/31/gallium"},{"z":32,"symbol":"Ge","chinese":"锗","english":"Germanium","period":4,"row":4,"column":14,"base":18,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p²","abbreviated":"[Ar] 3d¹⁰ 4s² 4p²","transfer":"","layers":"2 8 18 4","excess":2,"term":"3P 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"8.66","ie_fold_scored":true,"contact":"长链","pair_cost":"-1.9844","chain_cost":"-2.6870","standard_state":"固","reading":"4p 有两份，配合 4s 可开四个接触方向。相比硅，下面多了一组已满的 d。","limit":"锗常见 +4。两者都可构成四配位网络，但能带间隙不是方向数。","rsc":"https://periodic-table.rsc.org/element/32/germanium"},{"z":33,"symbol":"As","chinese":"砷","english":"Arsenic","period":4,"row":4,"column":15,"base":18,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p³","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p³","abbreviated":"[Ar] 3d¹⁰ 4s² 4p³","transfer":"","layers":"2 8 18 5","excess":3,"term":"4S° 3/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"10.43","ie_fold_scored":true,"contact":"长链","pair_cost":"-2.9848","chain_cost":"-3.1272","standard_state":"固","reading":"4p 恰好半满。保留 s 对或连同这对一起参与，可分别动用三份或五份。","limit":"砷有 +3 和 +5，也有 −3。方向相同并不指定转移朝哪一边。","rsc":"https://periodic-table.rsc.org/element/33/arsenic"},{"z":34,"symbol":"Se","chinese":"硒","english":"Selenium","period":4,"row":4,"column":16,"base":18,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁴","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁴","abbreviated":"[Ar] 3d¹⁰ 4s² 4p⁴","transfer":"","layers":"2 8 18 6","excess":2,"term":"3P 2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"10.25","ie_fold_scored":true,"contact":"长链","pair_cost":"-1.9853","chain_cost":"-2.7204","standard_state":"固","reading":"4p⁴ 留下两份净差。与硫相比，较长的滞后模式保留了同样的链式连接能力。","limit":"硒可呈 −2、+4、+6。链的长度和排列仍需比较不同近邻结构。","rsc":"https://periodic-table.rsc.org/element/34/selenium"},{"z":35,"symbol":"Br","chinese":"溴","english":"Bromine","period":4,"row":4,"column":17,"base":18,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁵","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁵","abbreviated":"[Ar] 3d¹⁰ 4s² 4p⁵","transfer":"","layers":"2 8 18 7","excess":1,"term":"2P° 3/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"12.03","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9857","chain_cost":"-1.5674","standard_state":"液","reading":"4p 只剩一个空位，两个单元能以一个共享接触互补。这个计数与氯完全相同。","limit":"20 °C 下溴为液体、氯为气体。两者直接反驳仅凭空位数判断物态的做法。","rsc":"https://periodic-table.rsc.org/element/35/bromine"},{"z":36,"symbol":"Kr","chinese":"氪","english":"Krypton","period":4,"row":4,"column":18,"base":18,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶","abbreviated":"[Ar] 3d¹⁰ 4s² 4p⁶","transfer":"","layers":"2 8 18 8","excess":0,"term":"1S 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"13.80","ie_fold_scored":true,"contact":"分离","pair_cost":"0.0139","chain_cost":"0.0278","standard_state":"气","reading":"4p 补满，在前一周期末之后容纳了 2 份 s、10 份 d 和 6 份 p。","limit":"氪有 +2 的化合物。闭合只说明最简单的配对已用尽，仍允许代价更高的变化。","rsc":"https://periodic-table.rsc.org/element/36/krypton"},{"z":37,"symbol":"Rb","chinese":"铷","english":"Rubidium","period":5,"row":5,"column":1,"base":36,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 5s¹","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 5s¹","abbreviated":"[Kr] 5s¹","transfer":"","layers":"2 8 18 8 1","excess":1,"term":"2S 1/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"4.55","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9865","chain_cost":"-1.2462","standard_state":"固","reading":"氪式背景之后，5s 又只有一份。相对钾，重复的是常量角向形状，改变的是滞后阶次。","limit":"铷常见 +1。是否比钾更容易交出这份，需要能量标尺。","rsc":"https://periodic-table.rsc.org/element/37/rubidium"},{"z":38,"symbol":"Sr","chinese":"锶","english":"Strontium","period":5,"row":5,"column":2,"base":36,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 5s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 5s²","abbreviated":"[Kr] 5s²","transfer":"","layers":"2 8 18 8 2","excess":0,"term":"1S 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"5.96","ie_fold_scored":true,"contact":"分离","pair_cost":"0.0132","chain_cost":"0.0263","standard_state":"固","reading":"第二份与第一份组成 5s 对。失去这两份后，4d 中还没有要重新安排的占用。","limit":"锶与钙都常呈 +2，说明不同层号可以有同样的外层计数。","rsc":"https://periodic-table.rsc.org/element/38/strontium"},{"z":39,"symbol":"Y","chinese":"钇","english":"Yttrium","period":5,"row":5,"column":3,"base":36,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹ 5s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹ 5s²","abbreviated":"[Kr] 4d¹ 5s²","transfer":"","layers":"2 8 18 9 2","excess":1,"term":"2D 3/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.14","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9872","chain_cost":"-1.3997","standard_state":"固","reading":"新开的 4d 有一个方向被占，外加 5s 对。去掉三份得到三十六份闭合背景。","limit":"钇常见 +3。其相似对象既有钪，也有外部呈 d¹s² 的镧。","rsc":"https://periodic-table.rsc.org/element/39/yttrium"},{"z":40,"symbol":"Zr","chinese":"锆","english":"Zirconium","period":5,"row":5,"column":4,"base":36,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d² 5s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d² 5s²","abbreviated":"[Kr] 4d² 5s²","transfer":"","layers":"2 8 18 10 2","excess":2,"term":"3F 2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.33","ie_fold_scored":true,"contact":"长链","pair_cost":"-1.9875","chain_cost":"-2.7081","standard_state":"固","reading":"4d 的两份分居不同方向，5s 有两份。四份都参与后，d 和 s 同时清空。","limit":"锆常见 +4。下一周期的铪多了一整组 f，外面的 d、s 计数仍会重复。","rsc":"https://periodic-table.rsc.org/element/40/zirconium"},{"z":41,"symbol":"Nb","chinese":"铌","english":"Niobium","period":5,"row":5,"column":5,"base":36,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d³ 5s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d³ 5s²","abbreviated":"[Kr] 4d³ 5s²","transfer":"","layers":"2 8 18 11 2","excess":3,"term":"4F 3/2","configuration_match":false,"term_match":false,"j_match":false,"estimate_eV":"6.52","ie_fold_scored":true,"contact":"长链","pair_cost":"-2.9878","chain_cost":"-3.7664","standard_state":"固","reading":"模型对五份作 d³s² 分配。它的代价只看总数，无法区分铌和钒。","limit":"参考为 4d⁴5s¹。铌还未到 d 半满就移了一份，单靠半满奖励会漏掉它。","rsc":"https://periodic-table.rsc.org/element/41/niobium"},{"z":42,"symbol":"Mo","chinese":"钼","english":"Molybdenum","period":5,"row":5,"column":6,"base":36,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d⁴ 5s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d⁵ 5s¹","abbreviated":"[Kr] 4d⁵ 5s¹","transfer":"5s¹ → 4d¹","layers":"2 8 18 13 1","excess":6,"term":"7S 3","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"5.48","ie_fold_scored":true,"contact":"成对","pair_cost":"-5.9881","chain_cost":"-5.9694","standard_state":"固","reading":"六份分成 d⁵s¹，再现铬的重排。两个副本的占用差加起来达到六份。","limit":"钼的中性排布符合。这一规律延伸到钨就失效，不能把同列当成证明。","rsc":"https://periodic-table.rsc.org/element/42/molybdenum"},{"z":43,"symbol":"Tc","chinese":"锝","english":"Technetium","period":5,"row":5,"column":7,"base":36,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d⁵ 5s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d⁵ 5s²","abbreviated":"[Kr] 4d⁵ 5s²","transfer":"","layers":"2 8 18 13 2","excess":5,"term":"6S 5/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.89","ie_fold_scored":true,"contact":"成对","pair_cost":"-4.9884","chain_cost":"-4.7297","standard_state":"固","reading":"在钼之后补回第二份 s，d 维持半满。外部可变总数是七。","limit":"锝可呈 +7。与锰相似的外部结构没有告诉我们为什么锝没有稳定核素。","rsc":"https://periodic-table.rsc.org/element/43/technetium"},{"z":44,"symbol":"Ru","chinese":"钌","english":"Ruthenium","period":5,"row":5,"column":8,"base":36,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d⁶ 5s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d⁶ 5s²","abbreviated":"[Kr] 4d⁶ 5s²","transfer":"","layers":"2 8 18 14 2","excess":4,"term":"5D 4","configuration_match":false,"term_match":false,"j_match":false,"estimate_eV":"7.08","ie_fold_scored":true,"contact":"长链","pair_cost":"-3.9886","chain_cost":"-4.5277","standard_state":"固","reading":"八份在模型中排成 d⁶s²，比 d 半满多一份。规则沿用了铁的答案。","limit":"参考为 4d⁷5s¹。两种排布恰好都给四份净差，但方向投影不同，单看净差会漏检。","rsc":"https://periodic-table.rsc.org/element/44/ruthenium"},{"z":45,"symbol":"Rh","chinese":"铑","english":"Rhodium","period":5,"row":5,"column":9,"base":36,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d⁷ 5s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d⁷ 5s²","abbreviated":"[Kr] 4d⁷ 5s²","transfer":"","layers":"2 8 18 15 2","excess":3,"term":"4F 9/2","configuration_match":false,"term_match":true,"j_match":true,"estimate_eV":"7.26","ie_fold_scored":true,"contact":"长链","pair_cost":"-2.9889","chain_cost":"-3.8732","standard_state":"固","reading":"模型保留 5s 对，让 4d 占七份，和钴的局部排列一样。","limit":"参考为 4d⁸5s¹。两种排列还能给相同的总角动量标记，光谱项符合也不保证排布唯一。","rsc":"https://periodic-table.rsc.org/element/45/rhodium"},{"z":46,"symbol":"Pd","chinese":"钯","english":"Palladium","period":5,"row":5,"column":10,"base":36,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d⁸ 5s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d⁸ 5s²","abbreviated":"[Kr] 4d⁸ 5s²","transfer":"","layers":"2 8 18 16 2","excess":2,"term":"3F 4","configuration_match":false,"term_match":false,"j_match":false,"estimate_eV":"7.45","ie_fold_scored":true,"contact":"长链","pair_cost":"-1.9891","chain_cost":"-2.8257","standard_state":"固","reading":"十份若全部调入 4d 就能完全配对，模型却因两份转移代价过高停在 d⁸s²。","limit":"参考为 4d¹⁰，5s 为空。钯同时推翻这一分配和由它推得的三重态。","rsc":"https://periodic-table.rsc.org/element/46/palladium"},{"z":47,"symbol":"Ag","chinese":"银","english":"Silver","period":5,"row":5,"column":11,"base":36,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d⁹ 5s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 5s¹","abbreviated":"[Kr] 4d¹⁰ 5s¹","transfer":"5s¹ → 4d¹","layers":"2 8 18 18 1","excess":1,"term":"2S 1/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.42","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9894","chain_cost":"-1.2520","standard_state":"固","reading":"当总数从十变成十一，移一份就能闭合 4d。银重现铜的 d¹⁰s¹，5s 成为唯一单占组。","limit":"银常见 +1。模型对中性银符合，对失去一份后的 Ag⁺ 仍有偏差。","rsc":"https://periodic-table.rsc.org/element/47/silver"},{"z":48,"symbol":"Cd","chinese":"镉","english":"Cadmium","period":5,"row":5,"column":12,"base":36,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 5s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 5s²","abbreviated":"[Kr] 4d¹⁰ 5s²","transfer":"","layers":"2 8 18 18 2","excess":0,"term":"1S 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"7.82","ie_fold_scored":true,"contact":"分离","pair_cost":"0.0104","chain_cost":"0.0208","standard_state":"固","reading":"第十二份把 s 也填满。若只让外面的两份参与，就保留了不带净差的 4d。","limit":"镉常见 +2。s 和 d 都成对仍不保证对环境没有反应。","rsc":"https://periodic-table.rsc.org/element/48/cadmium"},{"z":49,"symbol":"In","chinese":"铟","english":"Indium","period":5,"row":5,"column":13,"base":36,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 5s² 5p¹","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 5s² 5p¹","abbreviated":"[Kr] 4d¹⁰ 5s² 5p¹","transfer":"","layers":"2 8 18 18 3","excess":1,"term":"2P° 1/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.47","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9898","chain_cost":"-1.6596","standard_state":"固","reading":"5p 刚开一个方向，下面的 4d 已经配满。若 5s 对也参与，总共可动用三份。","limit":"铟常见 +3。只动用最外一份与动用全部三份的能量差尚未计算。","rsc":"https://periodic-table.rsc.org/element/49/indium"},{"z":50,"symbol":"Sn","chinese":"锡","english":"Tin","period":5,"row":5,"column":14,"base":36,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 5s² 5p²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 5s² 5p²","abbreviated":"[Kr] 4d¹⁰ 5s² 5p²","transfer":"","layers":"2 8 18 18 4","excess":2,"term":"3P 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"7.91","ie_fold_scored":true,"contact":"长链","pair_cost":"-1.9900","chain_cost":"-2.8973","standard_state":"固","reading":"5p 两份和 5s 两份可分开处理。单动 p 给两份，连 s 一起动给四份。","limit":"锡常呈 +2 或 +4。这个计数没有预设哪种化合物更稳定。","rsc":"https://periodic-table.rsc.org/element/50/tin"},{"z":51,"symbol":"Sb","chinese":"锑","english":"Antimony","period":5,"row":5,"column":15,"base":36,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 5s² 5p³","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 5s² 5p³","abbreviated":"[Kr] 4d¹⁰ 5s² 5p³","transfer":"","layers":"2 8 18 18 5","excess":3,"term":"4S° 3/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"9.35","ie_fold_scored":true,"contact":"长链","pair_cost":"-2.9902","chain_cost":"-3.3574","standard_state":"固","reading":"5p 的三个方向都单占。再借用 s 对，所涉及的记录由三份增加到五份。","limit":"锑有 +3、+5 和 −3。与磷相同的外层可以处在很不同的凝聚环境。","rsc":"https://periodic-table.rsc.org/element/51/antimony"},{"z":52,"symbol":"Te","chinese":"碲","english":"Tellurium","period":5,"row":5,"column":16,"base":36,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 5s² 5p⁴","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 5s² 5p⁴","abbreviated":"[Kr] 4d¹⁰ 5s² 5p⁴","transfer":"","layers":"2 8 18 18 6","excess":2,"term":"3P 2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"9.18","ie_fold_scored":true,"contact":"长链","pair_cost":"-1.9904","chain_cost":"-2.9122","standard_state":"固","reading":"5p 已配成一对，另有两份净差。两个方向可以通向相邻单元，给出长链的候选。","limit":"碲可呈 −2、+4、+6。单元能否形成长链还受不同链之间的作用影响。","rsc":"https://periodic-table.rsc.org/element/52/tellurium"},{"z":53,"symbol":"I","chinese":"碘","english":"Iodine","period":5,"row":5,"column":17,"base":36,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 5s² 5p⁵","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 5s² 5p⁵","abbreviated":"[Kr] 4d¹⁰ 5s² 5p⁵","transfer":"","layers":"2 8 18 18 7","excess":1,"term":"2P° 3/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"10.62","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9906","chain_cost":"-1.6775","standard_state":"固","reading":"5p 差一份闭合。与溴相比，最简单的双单元共享方式相同，往返模式多一级滞后。","limit":"碘在 20 °C 为固体。氯、溴、碘恰好展示了同为 p⁵ 而物态各异。","rsc":"https://periodic-table.rsc.org/element/53/iodine"},{"z":54,"symbol":"Xe","chinese":"氙","english":"Xenon","period":5,"row":5,"column":18,"base":36,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 5s² 5p⁶","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 5s² 5p⁶","abbreviated":"[Kr] 4d¹⁰ 5s² 5p⁶","transfer":"","layers":"2 8 18 18 8","excess":0,"term":"1S 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"12.06","ie_fold_scored":true,"contact":"分离","pair_cost":"0.0093","chain_cost":"0.0185","standard_state":"气","reading":"5p 全部配对。再加一份要开 6s，之后 f 才第一次排到 d 的前面。","limit":"氙的 +2、+4、+6 化合物给闭合设下限制。闭合可以有代价，不能把交换直接禁止。","rsc":"https://periodic-table.rsc.org/element/54/xenon"},{"z":55,"symbol":"Cs","chinese":"铯","english":"Caesium","period":6,"row":6,"column":1,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 5s² 5p⁶ 6s¹","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 5s² 5p⁶ 6s¹","abbreviated":"[Xe] 6s¹","transfer":"","layers":"2 8 18 18 8 1","excess":1,"term":"2S 1/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"4.72","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9909","chain_cost":"-1.2551","standard_state":"固","reading":"第五十四份后先开 6s。它的代价为 5，仍略低于首次出现的 4f 的 5.25。","limit":"铯常见 +1。增加一个新角阶并没有打断碱金属的重复。","rsc":"https://periodic-table.rsc.org/element/55/caesium"},{"z":56,"symbol":"Ba","chinese":"钡","english":"Barium","period":6,"row":6,"column":2,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 5s² 5p⁶ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 5s² 5p⁶ 6s²","abbreviated":"[Xe] 6s²","transfer":"","layers":"2 8 18 18 8 2","excess":0,"term":"1S 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"5.89","ie_fold_scored":true,"contact":"分离","pair_cost":"0.0089","chain_cost":"0.0179","standard_state":"固","reading":"6s 两份都已占用，下一组 4f 有十四个位置。移去 s 对可还原到氙式背景。","limit":"钡常见 +2。钡之后出现的长系列来自 f 的容量。","rsc":"https://periodic-table.rsc.org/element/56/barium"},{"z":57,"symbol":"La","chinese":"镧","english":"Lanthanum","period":6,"row":8,"column":3,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹ 5s² 5p⁶ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 5s² 5p⁶ 5d¹ 6s²","abbreviated":"[Xe] 5d¹ 6s²","transfer":"4f¹ → 5d¹","layers":"2 8 18 18 9 2","excess":1,"term":"2D 3/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.07","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9912","chain_cost":"-1.5605","standard_state":"固","reading":"线性次序先给 4f 一份。把它移到 5d 只费 1/4，消除 f 不均匀的收益为 2/7，于是 f 暂空。","limit":"镧呈 5d¹6s²，常见 +3。这里展示了 f 排在前面却没有在第一个元素留下占用。","rsc":"https://periodic-table.rsc.org/element/57/lanthanum"},{"z":58,"symbol":"Ce","chinese":"铈","english":"Cerium","period":6,"row":8,"column":4,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f² 5s² 5p⁶ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f² 5s² 5p⁶ 6s²","abbreviated":"[Xe] 4f² 6s²","transfer":"","layers":"2 8 18 20 8 2","excess":2,"term":"3H 4","configuration_match":false,"term_match":false,"j_match":true,"estimate_eV":"5.95","ie_fold_scored":true,"contact":"长链","pair_cost":"-1.9914","chain_cost":"-2.7768","standard_state":"固","reading":"在线性分配给 4f 两份后，局部重排停在原位。只移一份或连移两份的代价都超过收益。","limit":"参考为 4f¹5d¹6s²。即使换成参考占用，统一同向排列也会算错铈的光谱项。","rsc":"https://periodic-table.rsc.org/element/58/cerium"},{"z":59,"symbol":"Pr","chinese":"镨","english":"Praseodymium","period":6,"row":8,"column":5,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f³ 5s² 5p⁶ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f³ 5s² 5p⁶ 6s²","abbreviated":"[Xe] 4f³ 6s²","transfer":"","layers":"2 8 18 21 8 2","excess":3,"term":"4I° 9/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"5.98","ie_fold_scored":false,"contact":"长链","pair_cost":"-2.9915","chain_cost":"-4.0203","standard_state":"固","reading":"4f 的三份分到三个方向。比起铈，模型没有再把其中一份送往 d。","limit":"镨常见 +3 和 +4。两种分配会留下不同的 f 数，不能由中性排布决定比例。","rsc":"https://periodic-table.rsc.org/element/59/praseodymium"},{"z":60,"symbol":"Nd","chinese":"钕","english":"Neodymium","period":6,"row":8,"column":6,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f⁴ 5s² 5p⁶ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f⁴ 5s² 5p⁶ 6s²","abbreviated":"[Xe] 4f⁴ 6s²","transfer":"","layers":"2 8 18 22 8 2","excess":4,"term":"5I 4","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.01","ie_fold_scored":true,"contact":"长链","pair_cost":"-3.9917","chain_cost":"-5.0729","standard_state":"固","reading":"4f 的第四份继续增加同向净差，6s 仍成对。若取走三份，留下 f³ 的计数候选。","limit":"钕常见 +3。单原子方向多并不直接给出含钕材料的磁性强弱。","rsc":"https://periodic-table.rsc.org/element/60/neodymium"},{"z":61,"symbol":"Pm","chinese":"钷","english":"Promethium","period":6,"row":8,"column":7,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f⁵ 5s² 5p⁶ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f⁵ 5s² 5p⁶ 6s²","abbreviated":"[Xe] 4f⁵ 6s²","transfer":"","layers":"2 8 18 23 8 2","excess":5,"term":"6H° 5/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.04","ie_fold_scored":true,"contact":"长链","pair_cost":"-4.9918","chain_cost":"-5.8791","standard_state":"固","reading":"4f 有五个方向单占，距第一副本填满还差两份。外层的 s 对与钕相同。","limit":"钷常见 +3。相邻元素间平滑增加的 f 占用不能预测稳定核素在哪一处缺失。","rsc":"https://periodic-table.rsc.org/element/61/promethium"},{"z":62,"symbol":"Sm","chinese":"钐","english":"Samarium","period":6,"row":8,"column":8,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f⁶ 5s² 5p⁶ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f⁶ 5s² 5p⁶ 6s²","abbreviated":"[Xe] 4f⁶ 6s²","transfer":"","layers":"2 8 18 24 8 2","excess":6,"term":"7F 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.07","ie_fold_scored":true,"contact":"长链","pair_cost":"-5.9919","chain_cost":"-6.3951","standard_state":"固","reading":"4f 离半满只差一份。外部 s 对交出后可保留六份 f，若再少一份则留下五份。","limit":"钐有 +2 和 +3。这两条计数路径都存在，环境会改变能量先后。","rsc":"https://periodic-table.rsc.org/element/62/samarium"},{"z":63,"symbol":"Eu","chinese":"铕","english":"Europium","period":6,"row":8,"column":9,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f⁷ 5s² 5p⁶ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f⁷ 5s² 5p⁶ 6s²","abbreviated":"[Xe] 4f⁷ 6s²","transfer":"","layers":"2 8 18 25 8 2","excess":7,"term":"8S° 7/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.10","ie_fold_scored":true,"contact":"成对","pair_cost":"-6.9921","chain_cost":"-6.5921","standard_state":"固","reading":"4f 的七个方向恰好各占一份。去掉 s 对时仍可保持这组角分布均匀。","limit":"铕有 +2 和 +3。半满给保留 f⁷ 一个理由，不能排除再失去一份。","rsc":"https://periodic-table.rsc.org/element/63/europium"},{"z":64,"symbol":"Gd","chinese":"钆","english":"Gadolinium","period":6,"row":8,"column":10,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f⁸ 5s² 5p⁶ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f⁷ 5s² 5p⁶ 5d¹ 6s²","abbreviated":"[Xe] 4f⁷ 5d¹ 6s²","transfer":"4f¹ → 5d¹","layers":"2 8 18 25 9 2","excess":8,"term":"9D° 2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.27","ie_fold_scored":true,"contact":"长链","pair_cost":"-7.9922","chain_cost":"-8.2399","standard_state":"固","reading":"第八份若进 f 就会开始配对。模型改让它进入 5d，留下半满的 4f 和一份 d。","limit":"中性钆确实保留 f⁷d¹。钆常见 +3，在计数上可以交出两份 s 和一份 d。","rsc":"https://periodic-table.rsc.org/element/64/gadolinium"},{"z":65,"symbol":"Tb","chinese":"铽","english":"Terbium","period":6,"row":8,"column":11,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f⁹ 5s² 5p⁶ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f⁹ 5s² 5p⁶ 6s²","abbreviated":"[Xe] 4f⁹ 6s²","transfer":"","layers":"2 8 18 27 8 2","excess":5,"term":"6H° 15/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.16","ie_fold_scored":true,"contact":"长链","pair_cost":"-4.9923","chain_cost":"-5.9932","standard_state":"固","reading":"若从 f⁹ 回到半满要移两份，代价超过收益。于是 d 又空，f 比钆多了两份。","limit":"铽常见 +3、+4。这也说明原子序数只增加 1，某个通道却能增加 2。","rsc":"https://periodic-table.rsc.org/element/65/terbium"},{"z":66,"symbol":"Dy","chinese":"镝","english":"Dysprosium","period":6,"row":8,"column":12,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁰ 5s² 5p⁶ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁰ 5s² 5p⁶ 6s²","abbreviated":"[Xe] 4f¹⁰ 6s²","transfer":"","layers":"2 8 18 28 8 2","excess":4,"term":"5I 8","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.19","ie_fold_scored":true,"contact":"长链","pair_cost":"-3.9924","chain_cost":"-5.2219","standard_state":"固","reading":"4f 有十份，净差回落到四份。它与 f⁴ 的钕净差相同，配对进程在半满的另一侧。","limit":"两者常见 +3。模型的角动量合成方向相反，能用光谱区分。","rsc":"https://periodic-table.rsc.org/element/66/dysprosium"},{"z":67,"symbol":"Ho","chinese":"钬","english":"Holmium","period":6,"row":8,"column":13,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹¹ 5s² 5p⁶ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹¹ 5s² 5p⁶ 6s²","abbreviated":"[Xe] 4f¹¹ 6s²","transfer":"","layers":"2 8 18 29 8 2","excess":3,"term":"4I° 15/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.21","ie_fold_scored":true,"contact":"长链","pair_cost":"-2.9925","chain_cost":"-4.1793","standard_state":"固","reading":"4f 余三个空位，与 f³ 镨的三份净差互补，s 仍保留一对。","limit":"钬常见 +3。半满两侧可以有相同净差，却有不同总角动量。","rsc":"https://periodic-table.rsc.org/element/67/holmium"},{"z":68,"symbol":"Er","chinese":"铒","english":"Erbium","period":6,"row":8,"column":14,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹² 5s² 5p⁶ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹² 5s² 5p⁶ 6s²","abbreviated":"[Xe] 4f¹² 6s²","transfer":"","layers":"2 8 18 30 8 2","excess":2,"term":"3H 6","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.24","ie_fold_scored":true,"contact":"长链","pair_cost":"-1.9926","chain_cost":"-2.9162","standard_state":"固","reading":"4f 有十二份，两个空位让它与 f² 的模型排布互补。","limit":"铒常见 +3。这个互补针对孤立的 f 组，不能据此用铒替铈决定 d 的占用。","rsc":"https://periodic-table.rsc.org/element/68/erbium"},{"z":69,"symbol":"Tm","chinese":"铥","english":"Thulium","period":6,"row":8,"column":15,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹³ 5s² 5p⁶ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹³ 5s² 5p⁶ 6s²","abbreviated":"[Xe] 4f¹³ 6s²","transfer":"","layers":"2 8 18 31 8 2","excess":1,"term":"2F° 7/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.27","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9928","chain_cost":"-1.4947","standard_state":"固","reading":"4f 只缺最后一份。保留这个单空位或再打开一个空位，对应两类不同的剩余计数。","limit":"铥有 +2、+3。空位数本身还不是离子在某种介质里的稳定性。","rsc":"https://periodic-table.rsc.org/element/69/thulium"},{"z":70,"symbol":"Yb","chinese":"镱","english":"Ytterbium","period":6,"row":8,"column":16,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 6s²","abbreviated":"[Xe] 4f¹⁴ 6s²","transfer":"","layers":"2 8 18 32 8 2","excess":0,"term":"1S 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.30","ie_fold_scored":true,"contact":"分离","pair_cost":"0.0071","chain_cost":"0.0143","standard_state":"固","reading":"4f 的十四份全部配成对。若只交出两份 6s，f 的净差仍为零。","limit":"镱有 +2 和 +3。与铕对照，前者保全满、后者保半满，均能给二价提供线索。","rsc":"https://periodic-table.rsc.org/element/70/ytterbium"},{"z":71,"symbol":"Lu","chinese":"镥","english":"Lutetium","period":6,"row":8,"column":17,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹ 6s²","abbreviated":"[Xe] 4f¹⁴ 5d¹ 6s²","transfer":"","layers":"2 8 18 32 9 2","excess":1,"term":"2D 3/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.48","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9930","chain_cost":"-1.6341","standard_state":"固","reading":"4f 填完后，新添的一份进入 5d。外部又是 d¹s²，与镧之间恰好隔着十四份。","limit":"镥常见 +3。镧和镥外部相似，内部相差一组已占满的 f。","rsc":"https://periodic-table.rsc.org/element/71/lutetium"},{"z":72,"symbol":"Hf","chinese":"铪","english":"Hafnium","period":6,"row":6,"column":4,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d² 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d² 6s²","abbreviated":"[Xe] 4f¹⁴ 5d² 6s²","transfer":"","layers":"2 8 18 32 10 2","excess":2,"term":"3F 2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.65","ie_fold_scored":true,"contact":"长链","pair_cost":"-1.9931","chain_cost":"-3.1288","standard_state":"固","reading":"5d 两份加上 6s 一对，恢复锆的四份结构，4f 作为填满的背景留在下面。","limit":"铪常见 +4。相同形式价不等于两个原子的实际尺寸必然相同。","rsc":"https://periodic-table.rsc.org/element/72/hafnium"},{"z":73,"symbol":"Ta","chinese":"钽","english":"Tantalum","period":6,"row":6,"column":5,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d³ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d³ 6s²","abbreviated":"[Xe] 4f¹⁴ 5d³ 6s²","transfer":"","layers":"2 8 18 32 11 2","excess":3,"term":"4F 3/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.82","ie_fold_scored":true,"contact":"长链","pair_cost":"-2.9932","chain_cost":"-4.3222","standard_state":"固","reading":"5d 三份、6s 两份。把一份调到 d 仍有一个方向空着，规则不支持这次调动。","limit":"钽常见 +5。相同的局部分配在钽符合、在铌失败。","rsc":"https://periodic-table.rsc.org/element/73/tantalum"},{"z":74,"symbol":"W","chinese":"钨","english":"Tungsten","period":6,"row":6,"column":6,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d⁴ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d⁵ 6s¹","abbreviated":"[Xe] 4f¹⁴ 5d⁵ 6s¹","transfer":"6s¹ → 5d¹","layers":"2 8 18 32 13 1","excess":6,"term":"7S 3","configuration_match":false,"term_match":false,"j_match":false,"estimate_eV":"5.99","ie_fold_scored":true,"contact":"长链","pair_cost":"-5.9932","chain_cost":"-6.6317","standard_state":"固","reading":"模型照搬铬和钼的半满重排，给出 5d⁵6s¹，净差达到六份。","limit":"参考为 5d⁴6s²。钨说明半满收益不会在所有层号都胜过转移代价。","rsc":"https://periodic-table.rsc.org/element/74/tungsten"},{"z":75,"symbol":"Re","chinese":"铼","english":"Rhenium","period":6,"row":6,"column":7,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d⁵ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d⁵ 6s²","abbreviated":"[Xe] 4f¹⁴ 5d⁵ 6s²","transfer":"","layers":"2 8 18 32 13 2","excess":5,"term":"6S 5/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"7.17","ie_fold_scored":true,"contact":"长链","pair_cost":"-4.9933","chain_cost":"-5.3708","standard_state":"固","reading":"七份足以同时保住 5d 半满和 6s 成对，不需要从 s 借用。","limit":"铼可呈 +7，也可处在较低氧化态。高形式价不表示孤立原子会自行失去七份。","rsc":"https://periodic-table.rsc.org/element/75/rhenium"},{"z":76,"symbol":"Os","chinese":"锇","english":"Osmium","period":6,"row":6,"column":8,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d⁶ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d⁶ 6s²","abbreviated":"[Xe] 4f¹⁴ 5d⁶ 6s²","transfer":"","layers":"2 8 18 32 14 2","excess":4,"term":"5D 4","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"7.34","ie_fold_scored":true,"contact":"长链","pair_cost":"-3.9934","chain_cost":"-5.1187","standard_state":"固","reading":"5d 的第二个副本开始占用，净差由五回落到四。与铁相似的计数在锇这里成立。","limit":"锇可呈 +8。参与分配的总数是八，未配对数却是四，两者作用不同。","rsc":"https://periodic-table.rsc.org/element/76/osmium"},{"z":77,"symbol":"Ir","chinese":"铱","english":"Iridium","period":6,"row":6,"column":9,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d⁷ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d⁷ 6s²","abbreviated":"[Xe] 4f¹⁴ 5d⁷ 6s²","transfer":"","layers":"2 8 18 32 15 2","excess":3,"term":"4F 9/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"7.51","ie_fold_scored":true,"contact":"长链","pair_cost":"-2.9935","chain_cost":"-4.3618","standard_state":"固","reading":"5d 七份，6s 一对。模型保留三份净差，和铑的模型解一样。","limit":"铱的中性排布符合，铑却要重排。两者仅凭净差仍很难区分。","rsc":"https://periodic-table.rsc.org/element/77/iridium"},{"z":78,"symbol":"Pt","chinese":"铂","english":"Platinum","period":6,"row":6,"column":10,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d⁸ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d⁸ 6s²","abbreviated":"[Xe] 4f¹⁴ 5d⁸ 6s²","transfer":"","layers":"2 8 18 32 16 2","excess":2,"term":"3F 4","configuration_match":false,"term_match":false,"j_match":false,"estimate_eV":"7.68","ie_fold_scored":true,"contact":"长链","pair_cost":"-1.9936","chain_cost":"-3.1723","standard_state":"固","reading":"十份的选择又落在 d⁸s²。模型把镍的分配重复到了铂，没有移动任何一份。","limit":"参考为 5d⁹6s¹。镍、钯、铂分别要求转移零、两份和一份，是局部规则最清楚的冲突。","rsc":"https://periodic-table.rsc.org/element/78/platinum"},{"z":79,"symbol":"Au","chinese":"金","english":"Gold","period":6,"row":6,"column":11,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d⁹ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 6s¹","abbreviated":"[Xe] 4f¹⁴ 5d¹⁰ 6s¹","transfer":"6s¹ → 5d¹","layers":"2 8 18 32 18 1","excess":1,"term":"2S 1/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.86","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9937","chain_cost":"-1.2606","standard_state":"固","reading":"5d⁹6s² 只要调一份就可填满 d。剩下的 6s¹ 让金与银具有相同的外部计数。","limit":"中性金符合，但第一电离能被低估约 2.37 eV。耐腐蚀与金核素的稳定性还需各自解释。","rsc":"https://periodic-table.rsc.org/element/79/gold"},{"z":80,"symbol":"Hg","chinese":"汞","english":"Mercury","period":6,"row":6,"column":12,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 6s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 6s²","abbreviated":"[Xe] 4f¹⁴ 5d¹⁰ 6s²","transfer":"","layers":"2 8 18 32 18 2","excess":0,"term":"1S 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"8.03","ie_fold_scored":true,"contact":"分离","pair_cost":"0.0063","chain_cost":"0.0125","standard_state":"液","reading":"在金的基础上补成 6s 对，5d 仍全满，两个副本的总净差归零。","limit":"20 °C 下汞为液体。锌、镉也有 d¹⁰s²，却是固体，这组计数不能决定熔点。","rsc":"https://periodic-table.rsc.org/element/80/mercury"},{"z":81,"symbol":"Tl","chinese":"铊","english":"Thallium","period":6,"row":6,"column":13,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 6s² 6p¹","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 6s² 6p¹","abbreviated":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p¹","transfer":"","layers":"2 8 18 32 18 3","excess":1,"term":"2P° 1/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.99","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9938","chain_cost":"-1.7550","standard_state":"固","reading":"6p 第一份可以单独参与，也可以连同 6s 对一起分配，对应一份和三份。","limit":"铊常见 +1、+3。模型尚未给出保留 s 对的实际代价。","rsc":"https://periodic-table.rsc.org/element/81/thallium"},{"z":82,"symbol":"Pb","chinese":"铅","english":"Lead","period":6,"row":6,"column":14,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 6s² 6p²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 6s² 6p²","abbreviated":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p²","transfer":"","layers":"2 8 18 32 18 4","excess":2,"term":"3P 0","configuration_match":true,"term_match":null,"j_match":true,"estimate_eV":"8.21","ie_fold_scored":true,"contact":"长链","pair_cost":"-1.9939","chain_cost":"-3.0518","standard_state":"固","reading":"6p 两份和 6s 两份给出两条不同的交换路径。方向相加的简化规则给总角动量零。","limit":"铅有 +2、+4。资料采用另一套角动量耦合记号，这里只核对总量。","rsc":"https://periodic-table.rsc.org/element/82/lead"},{"z":83,"symbol":"Bi","chinese":"铋","english":"Bismuth","period":6,"row":6,"column":15,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 6s² 6p³","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 6s² 6p³","abbreviated":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p³","transfer":"","layers":"2 8 18 32 18 5","excess":3,"term":"4S° 3/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"9.43","ie_fold_scored":true,"contact":"长链","pair_cost":"-2.9940","chain_cost":"-3.5292","standard_state":"固","reading":"6p 的三个方向恰好半满。若保留 s 对便有三份可动，若一并参与则有五份。","limit":"铋有 +3 和 +5。半满这个几何事实并不能确定氧化反应是否发生。","rsc":"https://periodic-table.rsc.org/element/83/bismuth"},{"z":84,"symbol":"Po","chinese":"钋","english":"Polonium","period":6,"row":6,"column":16,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 6s² 6p⁴","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 6s² 6p⁴","abbreviated":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁴","transfer":"","layers":"2 8 18 32 18 6","excess":2,"term":"3P 2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"9.27","ie_fold_scored":true,"contact":"长链","pair_cost":"-1.9940","chain_cost":"-3.0577","standard_state":"固","reading":"6p 四份留下两份净差，沿用氧族的两个接触方向。下面的 f、d 都已填满。","limit":"钋有 +2、+4、+6。把氧的双原子气体图景照搬过来会失效。","rsc":"https://periodic-table.rsc.org/element/84/polonium"},{"z":85,"symbol":"At","chinese":"砹","english":"Astatine","period":6,"row":6,"column":17,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 6s² 6p⁵","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 6s² 6p⁵","abbreviated":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁵","transfer":"","layers":"2 8 18 32 18 7","excess":1,"term":"2P° 3/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"10.49","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9941","chain_cost":"-1.7620","standard_state":"固","reading":"6p 仅余一个空位，与碘同列。补一份可以闭合，单独移走一份则留下两个空位。","limit":"砹可以有正、负氧化态。仅由最短补齐路径不能判断实际的反应方向。","rsc":"https://periodic-table.rsc.org/element/85/astatine"},{"z":86,"symbol":"Rn","chinese":"氡","english":"Radon","period":6,"row":6,"column":18,"base":54,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 6s² 6p⁶","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 6s² 6p⁶","abbreviated":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁶","transfer":"","layers":"2 8 18 32 18 8","excess":0,"term":"1S 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"11.71","ie_fold_scored":true,"contact":"分离","pair_cost":"0.0058","chain_cost":"0.0116","standard_state":"气","reading":"6p 合拢，第一段含完整 f 的长周期结束。总净差为零，外部下一份将进入 7s。","limit":"氡在 20 °C 为气体且有放射性。外层闭合和内部能否衰变是彼此独立的问题。","rsc":"https://periodic-table.rsc.org/element/86/radon"},{"z":87,"symbol":"Fr","chinese":"钫","english":"Francium","period":7,"row":7,"column":1,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 6s² 6p⁶ 7s¹","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 6s² 6p⁶ 7s¹","abbreviated":"[Rn] 7s¹","transfer":"","layers":"2 8 18 32 18 8 1","excess":1,"term":"2S 1/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"4.28","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9943","chain_cost":"-1.2617","standard_state":"","reading":"氡式背景上单独开启 7s。绕数增至 87，最外面的差额却又回到一份。","limit":"钫常见 +1。单独一份不能保证它在整列中最容易电离。","rsc":"https://periodic-table.rsc.org/element/87/francium"},{"z":88,"symbol":"Ra","chinese":"镭","english":"Radium","period":7,"row":7,"column":2,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 6s² 6p⁶ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 6s² 6p⁶ 7s²","abbreviated":"[Rn] 7s²","transfer":"","layers":"2 8 18 32 18 8 2","excess":0,"term":"1S 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"5.24","ie_fold_scored":true,"contact":"分离","pair_cost":"0.0057","chain_cost":"0.0114","standard_state":"","reading":"7s 补成一对，尚未占用 5f。外部去掉两份即回到第六周期末。","limit":"镭常见 +2。外层与钡类似，不足以推断两者的内部寿命。","rsc":"https://periodic-table.rsc.org/element/88/radium"},{"z":89,"symbol":"Ac","chinese":"锕","english":"Actinium","period":7,"row":9,"column":3,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹ 6s² 6p⁶ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 6s² 6p⁶ 6d¹ 7s²","abbreviated":"[Rn] 6d¹ 7s²","transfer":"5f¹ → 6d¹","layers":"2 8 18 32 18 9 2","excess":1,"term":"2D 3/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"5.45","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9944","chain_cost":"-1.6970","standard_state":"","reading":"5f 第一份的角向代价偏高，模型将它送到 6d，重现镧的 d¹s²。","limit":"锕常见 +3。中性排布符合，初次电离后的分配却不符合，三份并非等价。","rsc":"https://periodic-table.rsc.org/element/89/actinium"},{"z":90,"symbol":"Th","chinese":"钍","english":"Thorium","period":7,"row":9,"column":4,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f² 6s² 6p⁶ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f² 6s² 6p⁶ 7s²","abbreviated":"[Rn] 5f² 7s²","transfer":"","layers":"2 8 18 32 20 8 2","excess":2,"term":"3H 4","configuration_match":false,"term_match":false,"j_match":false,"estimate_eV":"5.36","ie_fold_scored":true,"contact":"长链","pair_cost":"-1.9944","chain_cost":"-3.1252","standard_state":"","reading":"模型把两份留在 5f，预测有两个未配对方向，沿用了给铈的局部答案。","limit":"参考为 6d²7s²。两份都要搬走，f 与 d 虽有相同净差，方向投影却不同。","rsc":"https://periodic-table.rsc.org/element/90/thorium"},{"z":91,"symbol":"Pa","chinese":"镤","english":"Protactinium","period":7,"row":9,"column":5,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f³ 6s² 6p⁶ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f³ 6s² 6p⁶ 7s²","abbreviated":"[Rn] 5f³ 7s²","transfer":"","layers":"2 8 18 32 21 8 2","excess":3,"term":"4I° 9/2","configuration_match":false,"term_match":false,"j_match":false,"estimate_eV":"5.42","ie_fold_scored":false,"contact":"长链","pair_cost":"-2.9945","chain_cost":"-4.5063","standard_state":"","reading":"5f 在模型里积到三份，6d 仍空。它无法感知上一周期相同位置与这里的差别。","limit":"参考为 5f²6d¹7s²。只交换一份就能改变角分布的奇偶性。","rsc":"https://periodic-table.rsc.org/element/91/protactinium"},{"z":92,"symbol":"U","chinese":"铀","english":"Uranium","period":7,"row":9,"column":6,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f⁴ 6s² 6p⁶ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f⁴ 6s² 6p⁶ 7s²","abbreviated":"[Rn] 5f⁴ 7s²","transfer":"","layers":"2 8 18 32 22 8 2","excess":4,"term":"5I 4","configuration_match":false,"term_match":false,"j_match":false,"estimate_eV":"5.48","ie_fold_scored":true,"contact":"长链","pair_cost":"-3.9946","chain_cost":"-5.6664","standard_state":"","reading":"四份全留在 5f 时，净差与把一份移到 6d 后一样，模型只保留了第一种分配。","limit":"参考为 5f³6d¹7s²。角动量和奇偶性可以区分这两个候选，单纯总数做不到。","rsc":"https://periodic-table.rsc.org/element/92/uranium"},{"z":93,"symbol":"Np","chinese":"镎","english":"Neptunium","period":7,"row":9,"column":7,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f⁵ 6s² 6p⁶ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f⁵ 6s² 6p⁶ 7s²","abbreviated":"[Rn] 5f⁵ 7s²","transfer":"","layers":"2 8 18 32 23 8 2","excess":5,"term":"6H° 5/2","configuration_match":false,"term_match":false,"j_match":false,"estimate_eV":"5.54","ie_fold_scored":true,"contact":"长链","pair_cost":"-4.9946","chain_cost":"-6.5461","standard_state":"","reading":"模型先填满五个 f 方向。若让其中一份转去 d，未配对数仍是五。","limit":"参考为 5f⁴6d¹7s²。镎是这段连续错配中最后一个，不能拿钚的符合掩盖它。","rsc":"https://periodic-table.rsc.org/element/93/neptunium"},{"z":94,"symbol":"Pu","chinese":"钚","english":"Plutonium","period":7,"row":9,"column":8,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f⁶ 6s² 6p⁶ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f⁶ 6s² 6p⁶ 7s²","abbreviated":"[Rn] 5f⁶ 7s²","transfer":"","layers":"2 8 18 32 24 8 2","excess":6,"term":"7F 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"5.60","ie_fold_scored":true,"contact":"长链","pair_cost":"-5.9947","chain_cost":"-7.0997","standard_state":"","reading":"5f 增至六份时，重排到 d 的收益仍不足。六个单占方向给出较大净差，合成总角动量却为零。","limit":"中性排布重新符合。总量为零与每个方向都配对是两件事。","rsc":"https://periodic-table.rsc.org/element/94/plutonium"},{"z":95,"symbol":"Am","chinese":"镅","english":"Americium","period":7,"row":9,"column":9,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f⁷ 6s² 6p⁶ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f⁷ 6s² 6p⁶ 7s²","abbreviated":"[Rn] 5f⁷ 7s²","transfer":"","layers":"2 8 18 32 25 8 2","excess":7,"term":"8S° 7/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"5.66","ie_fold_scored":true,"contact":"长链","pair_cost":"-6.9947","chain_cost":"-7.2981","standard_state":"","reading":"5f 七份同向，达到半满。总方向投影可以相互抵消，两个副本的差却最大。","limit":"镅的这组计数与铕相似。不同层号仍可能有不同的化合行为。","rsc":"https://periodic-table.rsc.org/element/95/americium"},{"z":96,"symbol":"Cm","chinese":"锔","english":"Curium","period":7,"row":9,"column":10,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f⁸ 6s² 6p⁶ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f⁷ 6s² 6p⁶ 6d¹ 7s²","abbreviated":"[Rn] 5f⁷ 6d¹ 7s²","transfer":"5f¹ → 6d¹","layers":"2 8 18 32 25 9 2","excess":8,"term":"9D° 2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"5.86","ie_fold_scored":true,"contact":"长链","pair_cost":"-7.9948","chain_cost":"-9.0392","standard_state":"","reading":"第八份从 5f 转往 6d，保留七个同向的 f 记录。再加 d 的一份，模型净差达到八。","limit":"锔与钆都保住了半满的 f。转到一价正离子时，钆的占用符合参考，锔的却不符合。","rsc":"https://periodic-table.rsc.org/element/96/curium"},{"z":97,"symbol":"Bk","chinese":"锫","english":"Berkelium","period":7,"row":9,"column":11,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f⁹ 6s² 6p⁶ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f⁹ 6s² 6p⁶ 7s²","abbreviated":"[Rn] 5f⁹ 7s²","transfer":"","layers":"2 8 18 32 27 8 2","excess":5,"term":"6H° 15/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"5.78","ie_fold_scored":true,"contact":"长链","pair_cost":"-4.9948","chain_cost":"-6.6015","standard_state":"","reading":"5f 九份，若想恢复半满须把两份移入 6d。代价过大，因而 d 再次空出。","limit":"锫可呈 +3 和 +4。与铽的相似性在这里来自 f 的配对进程。","rsc":"https://periodic-table.rsc.org/element/97/berkelium"},{"z":98,"symbol":"Cf","chinese":"锎","english":"Californium","period":7,"row":9,"column":12,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁰ 6s² 6p⁶ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁰ 6s² 6p⁶ 7s²","abbreviated":"[Rn] 5f¹⁰ 7s²","transfer":"","layers":"2 8 18 32 28 8 2","excess":4,"term":"5I 8","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"5.84","ie_fold_scored":true,"contact":"长链","pair_cost":"-3.9949","chain_cost":"-5.7387","standard_state":"","reading":"5f 的第二个副本已有三份，两个副本相差四。随着总数增加，净差继续缩小。","limit":"锎可呈 +3 和 +4。两种形式价之间的选择需要外界结合能。","rsc":"https://periodic-table.rsc.org/element/98/californium"},{"z":99,"symbol":"Es","chinese":"锿","english":"Einsteinium","period":7,"row":9,"column":13,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹¹ 6s² 6p⁶ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹¹ 6s² 6p⁶ 7s²","abbreviated":"[Rn] 5f¹¹ 7s²","transfer":"","layers":"2 8 18 32 29 8 2","excess":3,"term":"4I° 15/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"5.90","ie_fold_scored":true,"contact":"长链","pair_cost":"-2.9949","chain_cost":"-4.5834","standard_state":"","reading":"5f 还差三份全满，净差与 5f³ 的候选相同，角动量合成已经换向。","limit":"锿常见 +3。这个数字与三个空位相同只是巧合，不能将两者定义成同一量。","rsc":"https://periodic-table.rsc.org/element/99/einsteinium"},{"z":100,"symbol":"Fm","chinese":"镄","english":"Fermium","period":7,"row":9,"column":14,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹² 6s² 6p⁶ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹² 6s² 6p⁶ 7s²","abbreviated":"[Rn] 5f¹² 7s²","transfer":"","layers":"2 8 18 32 30 8 2","excess":2,"term":"3H 6","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"5.95","ie_fold_scored":false,"contact":"长链","pair_cost":"-1.9950","chain_cost":"-3.1927","standard_state":"","reading":"5f 已占十二份，留下两个空位。若 s 对和一份 f 参与，剩下的 f 就有三个空位。","limit":"镄可呈 +3。已有占用怎样改变与原有空位能接收多少是两个问题。","rsc":"https://periodic-table.rsc.org/element/100/fermium"},{"z":101,"symbol":"Md","chinese":"钔","english":"Mendelevium","period":7,"row":9,"column":15,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹³ 6s² 6p⁶ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹³ 6s² 6p⁶ 7s²","abbreviated":"[Rn] 5f¹³ 7s²","transfer":"","layers":"2 8 18 32 31 8 2","excess":1,"term":"2F° 7/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.01","ie_fold_scored":false,"contact":"长链","pair_cost":"-0.9950","chain_cost":"-1.6357","standard_state":"","reading":"5f 的最后一个空位令其净差只剩一份，7s 仍为一对。","limit":"钔可呈 +3。中性单占一份不等于形式价只能是一。","rsc":"https://periodic-table.rsc.org/element/101/mendelevium"},{"z":102,"symbol":"No","chinese":"锘","english":"Nobelium","period":7,"row":9,"column":16,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 7s²","abbreviated":"[Rn] 5f¹⁴ 7s²","transfer":"","layers":"2 8 18 32 32 8 2","excess":0,"term":"1S 0","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.07","ie_fold_scored":true,"contact":"分离","pair_cost":"0.0049","chain_cost":"0.0098","standard_state":"","reading":"5f 的两种次序各占七份，7s 也已配对。下一份在本模型中须开启 6d。","limit":"锘给出 f 填满的对照。随后的铹正好检验新开通道的顺序。","rsc":"https://periodic-table.rsc.org/element/102/nobelium"},{"z":103,"symbol":"Lr","chinese":"铹","english":"Lawrencium","period":7,"row":9,"column":17,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d¹ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d¹ 7s²","abbreviated":"[Rn] 5f¹⁴ 6d¹ 7s²","transfer":"","layers":"2 8 18 32 32 9 2","excess":1,"term":"2D 3/2","configuration_match":false,"term_match":false,"j_match":false,"estimate_eV":"6.28","ie_fold_scored":true,"contact":"长链","pair_cost":"-0.9951","chain_cost":"-1.7316","standard_state":"","reading":"模型仿照镥，把新增记录放到 6d。这里既不开放 d 与 p 的互换，也不允许 p 提前。","limit":"参考为 7p¹，6d 为空。调节 d 与 s 的重排强度无论多大都修不回这一项。","rsc":"https://periodic-table.rsc.org/element/103/lawrencium"},{"z":104,"symbol":"Rf","chinese":"𬬻","english":"Rutherfordium","period":7,"row":7,"column":4,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d² 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d² 7s²","abbreviated":"[Rn] 5f¹⁴ 6d² 7s²","transfer":"","layers":"2 8 18 32 32 10 2","excess":2,"term":"3F 2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.49","ie_fold_scored":false,"contact":"长链","pair_cost":"-1.9952","chain_cost":"-3.3064","standard_state":"","reading":"6d 两份与 7s 两份重新构成四份组合。与铪相比，两个活跃通道都多一级滞后。","limit":"参考组态相同。第一电离能条目带理论标记，不能把这次对照称为直接测得四份。","rsc":"https://periodic-table.rsc.org/element/104/rutherfordium"},{"z":105,"symbol":"Db","chinese":"𬭊","english":"Dubnium","period":7,"row":7,"column":5,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d³ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d³ 7s²","abbreviated":"[Rn] 5f¹⁴ 6d³ 7s²","transfer":"","layers":"2 8 18 32 32 11 2","excess":3,"term":"4F 3/2","configuration_match":true,"term_match":true,"j_match":true,"estimate_eV":"6.69","ie_fold_scored":false,"contact":"长链","pair_cost":"-2.9952","chain_cost":"-4.5599","standard_state":"","reading":"6d 保持三份，7s 保持两份。模型在相同总数处选择了钒、钽的排列。","limit":"与参考占用相符。铌在同列的例外说明五份总量还不是充分条件。","rsc":"https://periodic-table.rsc.org/element/105/dubnium"},{"z":106,"symbol":"Sg","chinese":"𬭳","english":"Seaborgium","period":7,"row":7,"column":6,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d⁴ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d⁵ 7s¹","abbreviated":"[Rn] 5f¹⁴ 6d⁵ 7s¹","transfer":"7s¹ → 6d¹","layers":"2 8 18 32 32 13 1","excess":6,"term":"7S 3","configuration_match":false,"term_match":null,"j_match":false,"estimate_eV":"6.14","ie_fold_scored":false,"contact":"长链","pair_cost":"-5.9953","chain_cost":"-6.9183","standard_state":"","reading":"模型尝试把 7s 的一份调入 6d，形成半满的 d 和单独的 s。","limit":"参考为 6d⁴7s²。它和钨一起反对把铬的重排当成全列通则。","rsc":"https://periodic-table.rsc.org/element/106/seaborgium"},{"z":107,"symbol":"Bh","chinese":"𬭛","english":"Bohrium","period":7,"row":7,"column":7,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d⁵ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d⁵ 7s²","abbreviated":"[Rn] 5f¹⁴ 6d⁵ 7s²","transfer":"","layers":"2 8 18 32 32 13 2","excess":5,"term":"6S 5/2","configuration_match":true,"term_match":null,"j_match":true,"estimate_eV":"7.10","ie_fold_scored":false,"contact":"长链","pair_cost":"-4.9953","chain_cost":"-5.6514","standard_state":"","reading":"6d 五份已经半满，7s 不必再借出一份。净差从前一个模型解的六降到五。","limit":"与参考占用相符。资料只列总角动量，不能把整套光谱项都计成符合。","rsc":"https://periodic-table.rsc.org/element/107/bohrium"},{"z":108,"symbol":"Hs","chinese":"𬭶","english":"Hassium","period":7,"row":7,"column":8,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d⁶ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d⁶ 7s²","abbreviated":"[Rn] 5f¹⁴ 6d⁶ 7s²","transfer":"","layers":"2 8 18 32 32 14 2","excess":4,"term":"5D 4","configuration_match":true,"term_match":null,"j_match":true,"estimate_eV":"7.31","ie_fold_scored":false,"contact":"长链","pair_cost":"-3.9954","chain_cost":"-5.3803","standard_state":"","reading":"6d 的第六份启动第二种次序，净差降为四。与铁、锇处于相同配对阶段。","limit":"这是本次中性组态核对的最后一项。参考相符仍不等于已经验证四个方向的实体环流。","rsc":"https://periodic-table.rsc.org/element/108/hassium"},{"z":109,"symbol":"Mt","chinese":"鿏","english":"Meitnerium","period":7,"row":7,"column":9,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d⁷ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d⁷ 7s²","abbreviated":"[Rn] 5f¹⁴ 6d⁷ 7s²","transfer":"","layers":"2 8 18 32 32 15 2","excess":3,"term":"4F 9/2","configuration_match":null,"term_match":null,"j_match":null,"estimate_eV":"","ie_fold_scored":null,"contact":"长链","pair_cost":"-2.9954","chain_cost":"-4.5804","standard_state":"","reading":"沿 6d 继续填至七份，两个副本相差三份，7s 保持成对。它在这套模型里对应铱。","limit":"此处起十项只列推演。若像铑那样提前移一份到 d，净差可能不变，须直接查占用。","rsc":"https://periodic-table.rsc.org/element/109/meitnerium"},{"z":110,"symbol":"Ds","chinese":"𫟼","english":"Darmstadtium","period":7,"row":7,"column":10,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d⁸ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d⁸ 7s²","abbreviated":"[Rn] 5f¹⁴ 6d⁸ 7s²","transfer":"","layers":"2 8 18 32 32 16 2","excess":2,"term":"3F 4","configuration_match":null,"term_match":null,"j_match":null,"estimate_eV":"","ie_fold_scored":null,"contact":"长链","pair_cost":"-1.9955","chain_cost":"-3.3289","standard_state":"","reading":"十份局部总数再次提出镍、钯、铂的冲突。模型保留 d⁸s²，预期有两份净差。","limit":"PubChem 的预测与此相同，英国皇家化学学会列 d⁹s¹。两种答案的方向投影不同，不能据此计分。","rsc":"https://periodic-table.rsc.org/element/110/darmstadtium"},{"z":111,"symbol":"Rg","chinese":"𬬭","english":"Roentgenium","period":7,"row":7,"column":11,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d⁹ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d¹⁰ 7s¹","abbreviated":"[Rn] 5f¹⁴ 6d¹⁰ 7s¹","transfer":"7s¹ → 6d¹","layers":"2 8 18 32 32 18 1","excess":1,"term":"2S 1/2","configuration_match":null,"term_match":null,"j_match":null,"estimate_eV":"","ie_fold_scored":null,"contact":"长链","pair_cost":"-0.9955","chain_cost":"-1.2642","standard_state":"","reading":"线性顺序给 d⁹s²，重排后给 d¹⁰s¹。二者都剩一份净差，但分别落在 d 与 s。","limit":"英国皇家化学学会列重排解，PubChem 预测未重排解。两者总角动量候选不同。","rsc":"https://periodic-table.rsc.org/element/111/roentgenium"},{"z":112,"symbol":"Cn","chinese":"鿔","english":"Copernicium","period":7,"row":7,"column":12,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d¹⁰ 7s²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d¹⁰ 7s²","abbreviated":"[Rn] 5f¹⁴ 6d¹⁰ 7s²","transfer":"","layers":"2 8 18 32 32 18 2","excess":0,"term":"1S 0","configuration_match":null,"term_match":null,"j_match":null,"estimate_eV":"","ie_fold_scored":null,"contact":"分离","pair_cost":"0.0045","chain_cost":"0.0089","standard_state":"","reading":"6d 和 7s 都填满，净差清零。与汞有同型的两组配对，7p 尚空。","limit":"即使计数相同，也不能据汞的物态断言它在室温下是液体。","rsc":"https://periodic-table.rsc.org/element/112/copernicium"},{"z":113,"symbol":"Nh","chinese":"鿭","english":"Nihonium","period":7,"row":7,"column":13,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d¹⁰ 7s² 7p¹","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d¹⁰ 7s² 7p¹","abbreviated":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹","transfer":"","layers":"2 8 18 32 32 18 3","excess":1,"term":"2P° 1/2","configuration_match":null,"term_match":null,"j_match":null,"estimate_eV":"","ie_fold_scored":null,"contact":"长链","pair_cost":"-0.9956","chain_cost":"-1.7977","standard_state":"","reading":"7p 开始占一份。只动这一份或连同 7s 对都动，给出一份和三份两种形式候选。","limit":"这是对铊的外层类推。模型没有看到伙伴的能量，无法选定更常见的一种。","rsc":"https://periodic-table.rsc.org/element/113/nihonium"},{"z":114,"symbol":"Fl","chinese":"𫓧","english":"Flerovium","period":7,"row":7,"column":14,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d¹⁰ 7s² 7p²","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d¹⁰ 7s² 7p²","abbreviated":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p²","transfer":"","layers":"2 8 18 32 32 18 4","excess":2,"term":"3P 0","configuration_match":null,"term_match":null,"j_match":null,"estimate_eV":"","ie_fold_scored":null,"contact":"长链","pair_cost":"-1.9956","chain_cost":"-3.1218","standard_state":"","reading":"7p 两份在等价方向假设下分别单占。若某些方向先分裂为较低的一对，这个分配就可能改变。","limit":"与铅的相似性依赖方向等价。仅见总角动量为零也不能判定内部已全部配对。","rsc":"https://periodic-table.rsc.org/element/114/flerovium"},{"z":115,"symbol":"Mc","chinese":"镆","english":"Moscovium","period":7,"row":7,"column":15,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d¹⁰ 7s² 7p³","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d¹⁰ 7s² 7p³","abbreviated":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p³","transfer":"","layers":"2 8 18 32 32 18 5","excess":3,"term":"4S° 3/2","configuration_match":null,"term_match":null,"j_match":null,"estimate_eV":"","ie_fold_scored":null,"contact":"长链","pair_cost":"-2.9957","chain_cost":"-3.6079","standard_state":"","reading":"7p 的三个方向各占一份，角分布补齐第一副本。若保留 7s 对，可有三个共享接触。","limit":"这是把铋的方向计数延续到下一层。实际能否保持同向次序仍待检验。","rsc":"https://periodic-table.rsc.org/element/115/moscovium"},{"z":116,"symbol":"Lv","chinese":"𫟷","english":"Livermorium","period":7,"row":7,"column":16,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d¹⁰ 7s² 7p⁴","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d¹⁰ 7s² 7p⁴","abbreviated":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁴","transfer":"","layers":"2 8 18 32 32 18 6","excess":2,"term":"3P 2","configuration_match":null,"term_match":null,"j_match":null,"estimate_eV":"","ie_fold_scored":null,"contact":"长链","pair_cost":"-1.9957","chain_cost":"-3.1249","standard_state":"","reading":"7p 的第四份开始反向配对，留下两份净差。与氧具有相同的空位数，背景已多出一百多份。","limit":"两个潜在方向无法单独预言它也组成像氧气那样的双原子气体。","rsc":"https://periodic-table.rsc.org/element/116/livermorium"},{"z":117,"symbol":"Ts","chinese":"鿬","english":"Tennessine","period":7,"row":7,"column":17,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d¹⁰ 7s² 7p⁵","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d¹⁰ 7s² 7p⁵","abbreviated":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁵","transfer":"","layers":"2 8 18 32 32 18 7","excess":1,"term":"2P° 3/2","configuration_match":null,"term_match":null,"j_match":null,"estimate_eV":"","ie_fold_scored":null,"contact":"长链","pair_cost":"-0.9957","chain_cost":"-1.8015","standard_state":"","reading":"7p 差一份闭合。若再引入一份且绕数不变，计数上达到 118 份，成为负离子的候选。","limit":"正离子程序没有计算负离子能否束缚。与卤素同列不能决定它的电子亲和能。","rsc":"https://periodic-table.rsc.org/element/117/tennessine"},{"z":118,"symbol":"Og","chinese":"鿫","english":"Oganesson","period":7,"row":7,"column":18,"base":86,"fixed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d¹⁰ 7s² 7p⁶","relaxed":"1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s² 4p⁶ 4d¹⁰ 4f¹⁴ 5s² 5p⁶ 5d¹⁰ 5f¹⁴ 6s² 6p⁶ 6d¹⁰ 7s² 7p⁶","abbreviated":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶","transfer":"","layers":"2 8 18 32 32 18 8","excess":0,"term":"1S 0","configuration_match":null,"term_match":null,"j_match":null,"estimate_eV":"","ie_fold_scored":null,"contact":"分离","pair_cost":"0.0042","chain_cost":"0.0085","standard_state":"","reading":"7p 最后一份完成两个副本的抵消。第七周期由 2、14、10、6 四段组成，到这里合计 118 份。","limit":"这既不保证它是气体，也不保证它化学惰性。线性次序再往后出现 8s 与 5g 并列，模型没有给出自然终点。","rsc":"https://periodic-table.rsc.org/element/118/oganesson"}],"errors":{"fixed":{"0":[24,29,41,42,44,45,46,47,57,58,64,78,79,89,90,91,92,93,96,103],"1":[21,22,23,24,25,26,27,28,29,30,40,41,42,43,44,45,46,47,48,57,58,59,60,61,62,63,64,65,66,67,68,69,70,73,74,75,76,77,78,79,80,90,93,94,95,97,98,99,100,101,102],"2":[21,22,23,24,25,26,27,28,29,30,31,39,40,41,42,43,44,45,46,47,48,49,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,90,91,92,93,94,95,96,97,98,99,100,101,102,103,105,106,107,108],"3":[22,23,24,25,26,27,28,29,30,31,32,40,41,42,43,44,45,46,47,48,49,50,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108],"4":[23,24,25,26,27,28,29,30,31,32,33,41,42,43,44,45,46,47,48,49,50,51,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108],"5":[24,25,26,27,28,29,30,31,32,33,34,42,43,44,45,46,47,48,49,50,51,52,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108],"6":[25,26,27,28,29,30,31,32,33,34,35,43,44,45,46,47,48,49,50,51,52,53,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108],"7":[26,27,28,29,30,31,32,33,34,35,36,44,45,46,47,48,49,50,51,52,53,54,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108],"8":[27,28,29,30,31,32,33,34,35,36,37,45,46,47,48,49,50,51,52,53,54,55,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108]},"relaxed":{"0":[41,44,45,46,58,74,78,90,91,92,93,103,106],"1":[21,22,23,24,26,27,28,29,40,41,42,44,45,46,47,57,58,76,77,78,79,89,90,91,92,93,96,105,106,107],"2":[71,89,90,91,96,103,104,105,106,107,108],"3":[58,65,90,97,104,108],"4":[59,66,91,98],"5":[60,61,63,64,65,66,67,68,69,70,92,99],"6":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,93,94,100],"7":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,93,94,95,96,101],"8":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,93,94,95,96,97,102]},"screened":{"0":[24,29,41,42,44,45,46,47,57,58,64,78,79,89,90,91,92,93,96,103],"1":[23,24,27,28,29,39,41,42,44,45,46,47,57,58,64,71,72,78,79,89,90,91,92,93,96,103,104,105,106,107,108],"2":[57,64,71,89,90,91,103,104,105,106,107,108],"3":[104,108],"4":[],"5":[60,61,63,64,65,66,67,68,69,70],"6":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,94],"7":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,93,94,95,96],"8":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,93,94,95,96,97]}},"missing":{"0":[],"1":[],"2":[],"3":[],"4":[],"5":[],"6":[],"7":[],"8":[]},"angular":{"fixed":{"0":{"excluded":{"j":[],"ls":[82,106,107,108]},"failed_z":{"j":[24,29,41,42,44,46,47,57,64,78,79,89,90,91,92,93,96,103],"joint":[24,29,41,42,44,46,47,57,58,64,78,79,89,90,91,92,93,96,103],"multiplicity":[24,41,42,46,58,64,96],"orbital":[24,29,41,42,44,46,47,57,58,64,78,79,89,90,91,92,93,96,103],"parity":[57,58,64,89,91,92,93,96,103]}},"1":{"excluded":{"j":[],"ls":[59,65,66,67,68,69,107,108]},"failed_z":{"j":[21,23,24,25,26,28,29,30,41,42,43,44,46,47,48,57,58,60,61,62,63,64,65,66,68,69,70,73,74,75,76,77,78,79,80,90,93,94,95,97,98,100,101,102],"joint":[21,22,23,24,25,26,27,28,29,30,40,41,42,43,44,45,46,47,48,57,58,60,61,62,63,64,70,73,74,75,76,77,78,79,80,90,93,94,95,97,98,99,100,101,102],"multiplicity":[21,22,23,24,25,27,28,29,40,41,42,43,44,45,46,47,57,58,60,61,62,63,64,73,74,75,78,79,93,94,95],"orbital":[21,22,23,24,25,26,27,28,29,30,40,41,42,43,44,45,46,47,48,57,58,61,62,63,64,70,74,75,76,77,78,79,80,90,93,94,95,97,98,100,101,102],"parity":[60,61,62,63,70,90,94,95,97,98,99,100,101,102]}},"2":{"excluded":{"j":[],"ls":[105,106,107,108]},"failed_z":{"j":[21,22,24,25,26,27,29,30,31,39,40,42,43,44,45,47,48,49,57,58,59,61,62,63,64,65,66,68,69,70,71,72,74,75,76,77,79,80,81,90,91,93,94,95,96,97,98,100,101,102,103,106,107,108],"joint":[21,22,23,24,25,26,27,28,29,30,31,39,40,41,42,43,44,45,46,47,48,49,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,90,91,92,93,94,95,96,97,98,99,100,101,102,103],"multiplicity":[22,23,24,25,27,28,29,30,40,41,42,43,45,46,47,48,58,59,60,61,62,63,64,65,66,67,68,69,70,72,73,74,75,77,78,79,80,90,91,92,93,94,95,97,98,99,100,101,102],"orbital":[21,22,23,24,25,27,28,29,30,31,39,40,41,42,43,45,46,47,48,49,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,77,78,79,80,81,90,91,92,93,94,95,97,98,99,100,101,102,103],"parity":[64,71,90,91,103]}},"3":{"excluded":{"j":[],"ls":[105,106,107,108]},"failed_z":{"j":[22,23,25,26,27,28,30,31,32,40,41,43,44,45,46,48,49,50,58,59,60,62,63,64,65,66,67,69,70,71,72,73,75,76,77,78,80,81,82,90,91,92,94,95,96,97,98,99,101,102,103,104,105,107,108],"joint":[22,23,24,25,26,27,28,29,30,31,32,40,41,42,43,44,45,46,47,48,49,50,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104],"multiplicity":[23,24,25,26,28,29,30,31,41,42,43,44,46,47,48,49,59,60,61,62,63,64,66,67,68,69,70,71,73,74,75,76,78,79,80,81,91,92,93,94,95,96,98,99,100,101,102,103],"orbital":[22,23,24,25,26,28,29,30,31,32,40,41,42,43,44,46,47,48,49,50,58,59,60,61,62,63,64,66,67,68,69,70,71,72,73,74,75,76,78,79,80,81,82,90,91,92,93,94,95,96,98,99,100,101,102,103,104],"parity":[58,72,90,104]}},"4":{"excluded":{"j":[],"ls":[106,107,108]},"failed_z":{"j":[23,24,26,27,28,29,31,32,33,41,42,44,45,46,47,49,50,51,59,60,61,63,64,65,66,67,68,70,71,72,73,74,76,77,78,79,81,82,83,91,92,93,95,96,97,98,99,100,102,103,104,105,106,108],"joint":[23,24,25,26,27,28,29,30,31,32,33,41,42,43,44,45,46,47,48,49,50,51,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105],"multiplicity":[24,25,26,27,29,30,31,32,42,43,44,45,47,48,49,50,60,61,62,63,64,65,67,68,69,70,71,72,74,75,76,77,79,80,81,82,92,93,94,95,96,97,99,100,101,102,103,104],"orbital":[23,24,25,26,27,29,30,31,32,33,41,42,43,44,45,47,48,49,50,51,59,60,61,62,63,64,65,67,68,69,70,71,72,73,74,75,76,77,79,80,81,82,83,91,92,93,94,95,96,97,99,100,101,102,103,104,105],"parity":[59,73,91,105]}},"5":{"excluded":{"j":[60,61,63,64,65,66,67,68,70],"ls":[60,61,63,64,65,66,67,68,70,107,108]},"failed_z":{"j":[24,25,27,28,29,30,32,33,34,42,43,45,46,47,48,50,51,52,62,69,71,72,73,74,75,77,78,79,80,82,83,84,92,93,94,96,97,98,99,100,101,103,104,105,106,107],"joint":[24,25,26,27,28,29,30,31,32,33,34,42,43,44,45,46,47,48,49,50,51,52,62,69,71,72,73,74,75,76,77,78,79,80,81,82,83,84,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106],"multiplicity":[25,26,27,28,30,31,32,33,43,44,45,46,48,49,50,51,62,69,71,72,73,75,76,77,78,80,81,82,83,93,94,95,96,97,98,100,101,102,103,104,105],"orbital":[24,25,26,27,28,30,31,32,33,34,42,43,44,45,46,48,49,50,51,52,62,69,71,72,73,74,75,76,77,78,80,81,82,83,84,92,93,94,95,96,97,98,100,101,102,103,104,105,106],"parity":[74,92,106]}},"6":{"excluded":{"j":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,94],"ls":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,94,108]},"failed_z":{"j":[25,26,28,29,30,31,33,34,35,43,44,46,47,48,49,51,52,53,73,74,75,76,78,79,80,81,83,84,85,93,95,97,98,99,100,101,102,104,105,106,107,108],"joint":[25,26,27,28,29,30,31,32,33,34,35,43,44,45,46,47,48,49,50,51,52,53,73,74,75,76,77,78,79,80,81,82,83,84,85,93,95,96,97,98,99,100,101,102,103,104,105,106,107],"multiplicity":[26,27,28,29,31,32,33,34,44,45,46,47,49,50,51,52,73,74,76,77,78,79,81,82,83,84,95,96,97,98,99,101,102,103,104,105,106],"orbital":[25,26,27,28,29,31,32,33,34,35,43,44,45,46,47,49,50,51,52,53,73,74,75,76,77,78,79,81,82,83,84,85,93,95,96,97,98,99,101,102,103,104,105,106,107],"parity":[75,93,107]}},"7":{"excluded":{"j":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,93,94,95,96],"ls":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,93,94,95,96]},"failed_z":{"j":[26,27,29,30,31,32,34,35,36,44,45,47,48,49,50,52,53,54,74,75,76,77,79,80,81,82,84,85,86,98,99,100,101,102,103,105,106,107,108],"joint":[26,27,28,29,30,31,32,33,34,35,36,44,45,46,47,48,49,50,51,52,53,54,74,75,76,77,78,79,80,81,82,83,84,85,86,97,98,99,100,101,102,103,104,105,106,107,108],"multiplicity":[27,28,29,30,32,33,34,35,45,46,47,48,50,51,52,53,74,75,77,78,79,80,82,83,84,85,97,98,99,100,102,103,104,105,106,107],"orbital":[26,27,28,29,30,32,33,34,35,36,44,45,46,47,48,50,51,52,53,54,74,75,76,77,78,79,80,82,83,84,85,86,97,98,99,100,102,103,104,105,106,107,108],"parity":[76,108]}},"8":{"excluded":{"j":[59,60,61,62,63,64,65,66,67,68,69,70,72,73,93,94,95,96,97],"ls":[59,60,61,62,63,64,65,66,67,68,69,70,72,73,93,94,95,96,97]},"failed_z":{"j":[27,28,30,31,32,33,35,36,37,45,46,48,49,50,51,53,54,55,74,75,76,77,78,80,81,82,83,85,86,87,99,100,101,102,103,104,106,107,108],"joint":[27,28,29,30,31,32,33,34,35,36,37,45,46,47,48,49,50,51,52,53,54,55,71,74,75,76,77,78,79,80,81,82,83,84,85,86,87,98,99,100,101,102,103,104,105,106,107,108],"multiplicity":[28,29,30,31,33,34,35,36,46,47,48,49,51,52,53,54,71,74,75,76,78,79,80,81,83,84,85,86,98,99,100,101,103,104,105,106,107,108],"orbital":[27,28,29,30,31,33,34,35,36,37,45,46,47,48,49,51,52,53,54,55,71,74,75,76,77,78,79,80,81,83,84,85,86,87,98,99,100,101,103,104,105,106,107,108],"parity":[77]}}},"screened":{"0":{"excluded":{"j":[],"ls":[82,106,107,108]},"failed_z":{"j":[24,29,41,42,44,46,47,57,64,78,79,89,90,91,92,93,96,103],"joint":[24,29,41,42,44,46,47,57,58,64,78,79,89,90,91,92,93,96,103],"multiplicity":[24,41,42,46,58,64,96],"orbital":[24,29,41,42,44,46,47,57,58,64,78,79,89,90,91,92,93,96,103],"parity":[57,58,64,89,91,92,93,96,103]}},"1":{"excluded":{"j":[],"ls":[59,65,66,67,68,69,107,108]},"failed_z":{"j":[23,24,27,28,29,39,41,42,45,46,47,64,71,78,79,89,90,92,93,96,103,105,106,107,108],"joint":[23,24,27,28,29,39,41,42,44,45,46,47,57,58,64,71,72,78,79,89,90,91,92,93,96,103,104,105,106],"multiplicity":[27,28,29,39,44,45,46,47,64,71,72,78,79,89,90,91,92,103,104,105,106],"orbital":[23,24,28,29,39,41,42,44,46,47,64,71,72,78,79,89,90,91,93,96,103,104,106],"parity":[57,58,64,89,91,92,93,96]}},"2":{"excluded":{"j":[],"ls":[105,106,107,108]},"failed_z":{"j":[57,64,71,89,91,103,104,106,107,108],"joint":[57,64,71,89,90,91,103,104],"multiplicity":[64,104],"orbital":[57,64,71,89,103,104],"parity":[57,64,89,90,91]}},"3":{"excluded":{"j":[],"ls":[105,106,107,108]},"failed_z":{"j":[104,108],"joint":[104],"multiplicity":[],"orbital":[104],"parity":[]}},"4":{"excluded":{"j":[],"ls":[106,107,108]},"failed_z":{"j":[],"joint":[],"multiplicity":[],"orbital":[],"parity":[]}},"5":{"excluded":{"j":[60,61,63,64,65,66,67,68,70],"ls":[60,61,63,64,65,66,67,68,70,107,108]},"failed_z":{"j":[],"joint":[],"multiplicity":[],"orbital":[],"parity":[]}},"6":{"excluded":{"j":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,94],"ls":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,94,108]},"failed_z":{"j":[],"joint":[],"multiplicity":[],"orbital":[],"parity":[]}},"7":{"excluded":{"j":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,93,94,95,96],"ls":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,93,94,95,96]},"failed_z":{"j":[],"joint":[],"multiplicity":[],"orbital":[],"parity":[]}},"8":{"excluded":{"j":[59,60,61,62,63,64,65,66,67,68,69,70,72,73,93,94,95,96,97],"ls":[59,60,61,62,63,64,65,66,67,68,69,70,72,73,93,94,95,96,97]},"failed_z":{"j":[71,74,75],"joint":[71,74,75],"multiplicity":[71],"orbital":[71,74,75],"parity":[]}}},"relaxed":{"0":{"excluded":{"j":[],"ls":[82,106,107,108]},"failed_z":{"j":[41,44,46,74,78,90,91,92,93,103,106],"joint":[41,44,46,58,74,78,90,91,92,93,103],"multiplicity":[41,46,58,74],"orbital":[41,44,46,58,74,78,90,91,92,93,103],"parity":[58,91,92,93,103]}},"1":{"excluded":{"j":[],"ls":[59,65,66,67,68,69,107,108]},"failed_z":{"j":[21,23,24,26,28,29,41,42,44,46,47,57,76,77,78,79,89,90,92,93,96,105,106,107],"joint":[21,22,23,24,26,27,28,29,40,41,42,44,45,46,47,57,58,76,77,78,79,89,90,91,92,93,96,105,106],"multiplicity":[21,22,27,28,29,40,44,45,46,47,78,79,89,90,91,92,96,105,106],"orbital":[21,22,23,24,26,27,28,29,40,41,42,44,45,46,47,57,76,77,78,79,89,90,91,93,96,106],"parity":[58,91,92,93]}},"2":{"excluded":{"j":[],"ls":[105,106,107,108]},"failed_z":{"j":[71,89,91,96,103,104,106,107,108],"joint":[71,89,90,91,96,103,104],"multiplicity":[96,104],"orbital":[71,89,96,103,104],"parity":[90,91,96]}},"3":{"excluded":{"j":[],"ls":[105,106,107,108]},"failed_z":{"j":[58,65,90,97,104,108],"joint":[58,65,90,97,104],"multiplicity":[65,97],"orbital":[58,65,90,97,104],"parity":[58,65,90,97]}},"4":{"excluded":{"j":[],"ls":[106,107,108]},"failed_z":{"j":[59,66,91,98],"joint":[59,66,91,98],"multiplicity":[66,98],"orbital":[59,66,91,98],"parity":[59,66,91,98]}},"5":{"excluded":{"j":[60,61,63,64,65,66,67,68,70],"ls":[60,61,63,64,65,66,67,68,70,107,108]},"failed_z":{"j":[92,99],"joint":[92,99],"multiplicity":[99],"orbital":[92,99],"parity":[92,99]}},"6":{"excluded":{"j":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,94],"ls":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,94,108]},"failed_z":{"j":[93,100],"joint":[93,100],"multiplicity":[100],"orbital":[93,100],"parity":[93,100]}},"7":{"excluded":{"j":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,93,94,95,96],"ls":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,93,94,95,96]},"failed_z":{"j":[101],"joint":[101],"multiplicity":[101],"orbital":[101],"parity":[101]}},"8":{"excluded":{"j":[59,60,61,62,63,64,65,66,67,68,69,70,72,73,93,94,95,96,97],"ls":[59,60,61,62,63,64,65,66,67,68,69,70,72,73,93,94,95,96,97]},"failed_z":{"j":[71,74,75,102],"joint":[71,74,75,102],"multiplicity":[71,102],"orbital":[71,74,75,102],"parity":[102]}}}}}</script>
+<script id="rules">
+// SPDX-License-Identifier: Apache-2.0
+// Independent integer evaluation of model.py and turning.py. No element table.
+const Rules = (() => {
+  "use strict";
+  const names = "spdfgh", terms = "SPDFGHIKLMNOQRTUVWXYZ";
+  const superscript = n => [...String(n)].map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]).join("");
+  const ell = b => names.indexOf(b.slice(-1));
+  const index = b => Number(b.slice(0,-1));
+  const capacity = b => 4*ell(b)+2;
+  const order = m => Object.keys(m).filter(k => m[k] > 0)
+    .sort((a,b) => index(a)-index(b) || ell(a)-ell(b));
+  const format = m => order(m).map(b => b + superscript(m[b])).join(" ");
+  const spectra = [0,1,2].map(blocks => {
+    const list = [];
+    for (let l=0; l<6; ++l) for (let r=0; r<=8; ++r) for (let sign=0; sign<2; ++sign) {
+      list.push({band: (r+l+1)+names[l], size: 2*l+1,
+        cost: 8*r+14*l+(l === 0 && sign < blocks ? 5 : 0)});
+    }
+    return list.sort((a,b) => a.cost-b.cost);
+  });
+
+  function state(z, q=0, mode="relaxed") {
+    if (![z,q].every(Number.isInteger) || !(0<=q && q<=z && z<=118) ||
+        !["fixed","screened","relaxed"].includes(mode)) throw Error("无效的模型参数");
+    const blocks = mode === "fixed" ? 0 : Math.min(2,q);
+    let left = z-q;
+    const m = {};
+    for (const {band,size} of spectra[blocks]) {
+      if (!left) break;
+      const take = Math.min(size,left);
+      m[band] = (m[band] || 0) + take;
+      left -= take;
+    }
+    if (left) throw Error("可用通道不足");
+    if (mode !== "relaxed") return m;
+    for (let n=3; n<=6; ++n) {
+      const f = (n-1)+"f", d = n+"d", s = (n+1)+"s";
+      const other = m[f]>0 && m[f]<14 ? f : s;
+      const total = (m[d] || 0)+(m[other] || 0);
+      let best = Infinity, chosen = 0;
+      for (let x=Math.max(0,total-capacity(other)); x<=Math.min(10,total); ++x) {
+        const k = total-x, v = x%5, u = k%7;
+        // Linear costs and angular penalties use the common denominator 840.
+        const loss = other === f
+          ? 210*x+40*u*(7-u)
+          : 420*x+525*Math.max(0,k+blocks-2)+63*(2-blocks)*v*(5-v);
+        if (loss === best) throw Error("重排代价相同");
+        if (loss < best) { chosen=x; best=loss; }
+      }
+      if (chosen) m[d]=chosen; else delete m[d];
+      if (total-chosen) m[other]=total-chosen; else delete m[other];
+    }
+    return m;
+  }
+
+  function angular(m) {
+    let u=0, l=0, bias=0, parity=0;
+    for (const b of order(m)) {
+      const g=capacity(b)/2, k=m[b], h=Math.min(k,2*g-k), a=h*(g-h)/2;
+      u+=h; l+=a; bias+=(g-k)*a; parity+=ell(b)*k;
+    }
+    if (bias===0 && l*u) throw Error("角动量未定");
+    const twice = bias < 0 ? 2*l+u : Math.abs(2*l-u);
+    const j = twice%2 ? twice+"/2" : String(twice/2);
+    return {u, j, label: String(u+1)+terms[l]+(parity%2 ? "°" : "")+" "+j};
+  }
+
+  function difference(a,b) {
+    return Object.fromEntries(order(a).filter(k => a[k]>(b[k]||0))
+      .map(k => [k,a[k]-(b[k]||0)]));
+  }
+
+  function contact(z,beta=2*Math.PI,rho=1) {
+    if (!(z>=1 && beta>=0 && rho>=0)) throw Error("无效的连接参数");
+    const m=state(z);
+    let pair=0, chain=0;
+    for (const b of order(m)) {
+      const g=capacity(b)/2, u=Math.min(m[b],2*g-m[b]);
+      pair+=u;
+      chain+=4*g/Math.PI*Math.sin(Math.PI*u/(2*g))*Math.exp(-beta*ell(b)/z);
+    }
+    const costs=[0,rho/(2*z)-pair,rho/z-chain];
+    const best=costs.indexOf(Math.min(...costs));
+    return {costs,best};
+  }
+  return {state, angular, contact, format, difference, capacity, order, index, ell, superscript};
+})();
+</script>
+<script id="viewer">
+"use strict";
+const $ = id => document.getElementById(id);
+const put = (id,s) => { $(id).textContent=s; };
+const el = (tag,c,text) => {
+  const a=document.createElement(tag);
+  if (c) a.className=c;
+  if (text!==undefined) a.textContent=text;
+  return a;
+};
+const data = JSON.parse($("data").textContent);
+const rows = data.rows;
+const {angular,format,order,state,difference,index,capacity,superscript} = Rules;
+let z=8, q=0, mode="relaxed", field="state";
+const tile = [], periods = [];
+const contacts=["分离","成对","长链"];
+function updateContact() {
+  const beta=+$("beta").value;
+  const e=rows[z-1];
+  const {costs,best}=Rules.contact(z,beta);
+  put("value",beta.toFixed(3));
+  put("picked","中性 "+e.symbol+" · "+contacts[best]+" 最低");
+  $("costs").replaceChildren(...costs.map((x,i)=>{
+    const item=el("div",i===best?"minimum":"");
+    item.setAttribute("role","listitem");
+    item.append(el("span","",contacts[i]),el("b","",(x<0?"−":"")+Math.abs(x).toFixed(4)));
+    return item;
+  }));
+  let hits=0;
+  for(const r of rows.slice(0,86)) {
+    const call=Rules.contact(r.z,beta).best!==2;
+    if(call===(r.standard_state==="气"))hits++;
+  }
+  const msg=e.standard_state ? e.symbol+" 的标准态为"+e.standard_state+"态。" : e.symbol+" 未计入物态比较。";
+  put("gas",msg+"当前气体判据符合 "+hits+" / 86。");
+}
+$("beta").oninput=updateContact;
+$("default").onclick=()=>{$("beta").value=2*Math.PI;updateContact();};
+
+const code = v => v==null ? "na" : v ? "ok" : "bad";
+const word = v => v==null ? "未计分" : v ? "相符" : "有差异";
+function grade(i,metric) {
+  if (i<=q || i>108 || data.missing[q].includes(i)) return null;
+  if (metric==="state") return !data.errors[mode][q].includes(i);
+  const d=data.angular[mode][q];
+  if (d.excluded[metric==="j"?"j":"ls"].includes(i)) return null;
+  return !d.failed_z[metric].includes(i);
+}
+function choose(i,charge=q) {
+  z=i;
+  q=Math.min(i,charge);
+  put("problem",charge>i?"该元素最多能交出 "+i+" 份，已相应调低电荷。":"");
+  draw();
+}
+for (let p=1;p<=7;p++) {
+  const b=el("button","",p);
+  b.setAttribute("aria-label","第 "+p+" 周期");
+  b.onclick=()=>{if(rows[z-1].period!==p) {
+    const range=rows.filter(e=>e.period===p);
+    choose((range.find(e=>e.z>q)||range[range.length-1]).z);
+  }};
+  periods[p]=b;
+  $("periods").append(b);
+}
+for (let count=0;count<=8;count++) $("charge").add(new Option(count?"+"+count:"中性",count));
+for (const e of rows) {
+  const b=el("button","tile");
+  b.dataset.z=e.z;
+  b.style.gridColumn=e.column;
+  b.style.gridRow=e.row+(e.row>=8 ? 1 : 0);
+  b.append(el("span","",e.z),el("strong","",e.symbol));
+  b.onclick=()=>choose(e.z);
+  tile[e.z]=b;
+  $("grid").append(b);
+}
+
+function draw() {
+  const current=rows[z-1];
+  $("mode").value=mode;
+  $("charge").value=q;
+  for (const opt of $("charge").options) opt.disabled=Number(opt.value)>z;
+  $("field").value=field;
+  let matches=0, n=0;
+  for (const e of rows) {
+    const b=tile[e.z], v=grade(e.z,field);
+    b.className="tile "+code(v)+(e.period===current.period ? " shown" : "");
+    b.setAttribute("aria-pressed",e.z===z);
+    b.title=[e.z,e.symbol,e.chinese,e.english,e.z<q?"将降低电荷":word(v)].join(" · ");
+    b.setAttribute("aria-label",b.title);
+    if (v!==null) { n++; if (v) matches++; }
+  }
+  for (let p=1;p<=7;p++) periods[p].setAttribute("aria-pressed",p===current.period);
+  put("status","全表相符 "+matches+" / "+n+"　有差异 "+(n-matches));
+  put("under","未计分 "+(118-n)+" 项");
+  $("prev").disabled=z===1;
+  $("next").disabled=z===118;
+  const m=state(z,q,mode), sig=angular(m);
+  $("ticks").setAttribute("stroke-dasharray",(.63/z)+" "+(.37/z));
+  put("z",z);
+  put("name",current.chinese+" "+current.symbol+(q ? (q>1?superscript(q):"")+"⁺" : ""));
+  put("idline",current.english+" · 第 "+current.period+" 周期");
+  put("formula","绕数 "+z+" − 电荷 "+q+" = "+(z-q)+" 份记录");
+  $("tags").replaceChildren(...[["state","占用"],["joint","光谱项"],["j","J"]].map(([k,s])=>{
+    const v=grade(z,k);return el("span",code(v),s+" "+word(v));
+  }));
+  const neutral=state(z,0,mode);
+  const screened=state(z,q,"screened");
+  let core=0;
+  for (const e of rows) {
+    if (e.z>=z-q) break;
+    if (e.period===rows[e.z].period) continue;
+    const possible=state(e.z);
+    if (!order(difference(possible,m)).length) core=e.z;
+  }
+  const rest=difference(m,state(core));
+  put("config",(core ? "["+rows[core-1].symbol+"] " : "")+(format(rest)||"已全部移去"));
+  put("full",format(m)||"无记录");
+  const a=mode==="relaxed" ? screened : state(z,q,"fixed");
+  const lost=format(difference(a,m)), gained=format(difference(m,a));
+  const comparison=mode==="relaxed" ? "重排" : "阻塞";
+  put("change", mode==="fixed"?"按剩余数依次填入，不受电荷阻塞。":
+      lost ? comparison+"使 "+lost+" → "+gained : comparison+"没有改变各组总数。");
+  const layers=[];
+  for (const b of order(m)) layers[index(b)-1]=(layers[index(b)-1]||0)+m[b];
+  put("layers","按层号合计　"+(Array.from(layers,v=>v||0).join(" · ")||"0"));
+  put("delta",q ? "相比中性排布，少了 "+format(difference(neutral,m))+
+      (format(difference(m,neutral))?"，增加 "+format(difference(m,neutral)):"")+"。" : "此时内外完全抵消。");
+  $("bands").replaceChildren();
+  for (const b of order(rest)) {
+    const row=el("div","band"), slots=el("div","slots"), g=capacity(b)/2;
+    row.setAttribute("role","listitem");
+    row.setAttribute("aria-label",b+" 占 "+rest[b]+" 份，容量 "+2*g);
+    row.append(el("span","",b+superscript(rest[b])),slots);
+    for (let i=0;i<g;i++) {
+      const box=el("div","slot");
+      box.append(el("i",i<rest[b]?"one":""),el("i",i+g<rest[b]?"two":""));
+      slots.append(box);
+    }
+    $("bands").append(row);
+  }
+  put("directions",z===q?"无外部占用，不比较光谱项。":"净差 "+sig.u+" 份　·　光谱项 "+sig.label);
+  $("rsc").href=current.rsc;
+  put("ambient",current.standard_state ? "PubChem 标准态为"+current.standard_state+"态。" : "未纳入标准态核对。");
+  updateContact();
+  put("reading",current.reading);
+  put("limit",current.limit);
+  put("ie",current.estimate_eV ? "留出第 "+current.period+" 周期，用其他周期估计第一电离能约 "+
+    current.estimate_eV+" eV。"+(current.ie_fold_scored?"这是经验估算。":"此项未纳入误差统计。"):
+    "超出中性组态对照范围。此处没有可用于评分的实测结论。");
+}
+
+$("lookup").onsubmit=event=>{
+  event.preventDefault();
+  const k=$("query").value.trim().toLowerCase().normalize("NFKC");
+  const alt={aluminum:"aluminium",sulphur:"sulfur",cesium:"caesium"};
+  const match=rows.find(e=>[String(e.z),e.symbol.toLowerCase(),e.chinese,e.english.toLowerCase()].includes(alt[k]||k));
+  if (match) {
+    choose(match.z);
+    $("query").value="";
+  } else put("problem","请填写 1 至 118、完整名称或符号，如 Au。");
+};
+$("shortcuts").onclick=event=>{
+  const b=event.target.closest("button");
+  if (!b) return;
+  mode="relaxed";field="state";
+  choose(+b.dataset.z,+(b.dataset.q||0));
+};
+$("prev").onclick=()=>{if(z>1)choose(z-1);};
+$("next").onclick=()=>{if(z<118)choose(z+1);};
+$("charge").onchange=()=>choose(z,+$("charge").value);
+$("mode").onchange=()=>{mode=$("mode").value;draw();};
+$("field").onchange=()=>{field=$("field").value;draw();};
+const params=new URLSearchParams(location.search);
+const initialZ=Number(params.get("z")), initialQ=Number(params.get("q"));
+if (Number.isInteger(initialZ) && initialZ>0 && initialZ<=118) z=initialZ;
+if (Number.isInteger(initialQ) && initialQ>=0 && initialQ<=8) q=Math.min(initialQ,z);
+draw();
+</script>
+</body>
+</html>

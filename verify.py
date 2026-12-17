@@ -18,6 +18,14 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parent
 
 CHECKS = [
+    ("elements/bounds.py",),
+    ("elements/signals.py",),
+    ("elements/compare.py",),
+    ("elements/contact.py", "--check"),
+    ("elements/contact_proof.py",),
+    ("elements/dimer.py",),
+    ("elements/test_model.py",),
+    ("elements/build.py", "--check"),
     ("cluster/exact.py",),
     ("cluster/hurwitz.py",),
     ("cluster/coexist.py",),
@@ -35,12 +43,14 @@ CHECKS = [
     ("cold/breakup_bound.py",),
     ("demo/build.py", "--check"),
 ]
-WEB = ["cluster/check.mjs", "relics/check.mjs", "aeons/check.mjs", "demo/check.mjs"]
+WEB = ["elements/check.mjs", "cluster/check.mjs", "relics/check.mjs", "aeons/check.mjs",
+       "demo/check.mjs"]
 
 
 def local_references():
     paths = [ROOT/"README.md", ROOT/"docs/targets.md"]
     paths.extend(sorted((ROOT/"cluster").glob("*.md")))
+    paths.extend(sorted((ROOT/"elements").glob("*.md")))
     count = 0
     for page in paths:
         content = page.read_text(encoding="utf8")
@@ -72,7 +82,7 @@ def run(command, *args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--web", action="store_true", help="also test the four offline pages")
+    parser.add_argument("--web", action="store_true", help="also test the five offline pages")
     args = parser.parse_args()
     if sys.version_info < (3, 10):
         parser.error("Python 3.10 or newer required")
@@ -84,7 +94,8 @@ def main():
         run(sys.executable, "-B", *cmd)
     if args.web:
         for page in WEB:
-            run(node, page)
+            args_for_page = [sys.executable] if page == "elements/check.mjs" else []
+            run(node, page, *args_for_page)
     print("\nAll requested checks passed.")
 
 

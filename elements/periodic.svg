@@ -1,0 +1,420 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 918" role="img" aria-labelledby="title desc">
+<title id="title">中性单元的 118 个位置</title>
+<desc id="desc">绿色 95 项占用相符。橙色斜线 13 项未符。灰色虚框 10 项未计分。另有逐项文字版。</desc>
+<rect width="1440" height="918" rx="20" fill="#faf9f5"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="43" y="54" text-anchor="start" font-weight="650" font-size="34" fill="#17313a">一个黑洞，多少种外部排布？</text>
+<text x="1394" y="52" text-anchor="end" font-weight="400" font-size="21" fill="#4b5c62">中性占用   /   与 NIST ASD 的逐项比较</text>
+<path d="M44 80H1396" stroke="#c7cfcc"/>
+<rect x="260" y="165" width="32" height="32" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="305" y="190" text-anchor="start" font-weight="600" font-size="24" fill="#124e48">95  占用相符</text>
+<rect x="508" y="165" width="32" height="32" rx="7" fill="#ffe0c5" stroke="#d87737" stroke-width="1.6"/>
+<path d="M525 171l9 9 M534 171l-9 9" stroke="#8b340d" stroke-width="2.6" stroke-linecap="round"/>
+<text x="553" y="190" text-anchor="start" font-weight="600" font-size="24" fill="#8b340d">13  占用有差异</text>
+<rect x="756" y="165" width="32" height="32" rx="7" fill="#ebedf1" stroke="#838b9a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="801" y="190" text-anchor="start" font-weight="600" font-size="24" fill="#4d5262">10  只作推演</text>
+<text x="262" y="243" text-anchor="start" font-weight="400" font-size="21" fill="#35555a">每格代表一个上代黑洞。左上角的整数是模型假设的绕数。</text>
+<text x="262" y="283" text-anchor="start" font-weight="400" font-size="21" fill="#35555a">能排对占用，仍不能证明黑洞就是原子。</text>
+<text x="93" y="114" text-anchor="middle" font-weight="400" font-size="18" fill="#4b5c62">1</text>
+<text x="167" y="114" text-anchor="middle" font-weight="400" font-size="18" fill="#4b5c62">2</text>
+<text x="241" y="114" text-anchor="middle" font-weight="400" font-size="18" fill="#4b5c62">3</text>
+<text x="315" y="114" text-anchor="middle" font-weight="400" font-size="18" fill="#4b5c62">4</text>
+<text x="389" y="114" text-anchor="middle" font-weight="400" font-size="18" fill="#4b5c62">5</text>
+<text x="463" y="114" text-anchor="middle" font-weight="400" font-size="18" fill="#4b5c62">6</text>
+<text x="537" y="114" text-anchor="middle" font-weight="400" font-size="18" fill="#4b5c62">7</text>
+<text x="611" y="114" text-anchor="middle" font-weight="400" font-size="18" fill="#4b5c62">8</text>
+<text x="685" y="114" text-anchor="middle" font-weight="400" font-size="18" fill="#4b5c62">9</text>
+<text x="759" y="114" text-anchor="middle" font-weight="400" font-size="18" fill="#4b5c62">10</text>
+<text x="833" y="114" text-anchor="middle" font-weight="400" font-size="18" fill="#4b5c62">11</text>
+<text x="907" y="114" text-anchor="middle" font-weight="400" font-size="18" fill="#4b5c62">12</text>
+<text x="981" y="114" text-anchor="middle" font-weight="400" font-size="18" fill="#4b5c62">13</text>
+<text x="1055" y="114" text-anchor="middle" font-weight="400" font-size="18" fill="#4b5c62">14</text>
+<text x="1129" y="114" text-anchor="middle" font-weight="400" font-size="18" fill="#4b5c62">15</text>
+<text x="1203" y="114" text-anchor="middle" font-weight="400" font-size="18" fill="#4b5c62">16</text>
+<text x="1277" y="114" text-anchor="middle" font-weight="400" font-size="18" fill="#4b5c62">17</text>
+<text x="1351" y="114" text-anchor="middle" font-weight="400" font-size="18" fill="#4b5c62">18</text>
+<text x="32" y="172" text-anchor="middle" font-weight="400" font-size="20" fill="#4b5c62">1</text>
+<text x="32" y="248" text-anchor="middle" font-weight="400" font-size="20" fill="#4b5c62">2</text>
+<text x="32" y="324" text-anchor="middle" font-weight="400" font-size="20" fill="#4b5c62">3</text>
+<text x="32" y="400" text-anchor="middle" font-weight="400" font-size="20" fill="#4b5c62">4</text>
+<text x="32" y="476" text-anchor="middle" font-weight="400" font-size="20" fill="#4b5c62">5</text>
+<text x="32" y="552" text-anchor="middle" font-weight="400" font-size="20" fill="#4b5c62">6</text>
+<text x="32" y="628" text-anchor="middle" font-weight="400" font-size="20" fill="#4b5c62">7</text>
+<rect x="206" y="508" width="70" height="72" rx="7" fill="#f0eee6" stroke="#d8d9cb"/>
+<text x="241" y="537" text-anchor="middle" font-weight="400" font-size="18" fill="#4b5c62">57–</text>
+<text x="241" y="562" text-anchor="middle" font-weight="400" font-size="18" fill="#4b5c62">71</text>
+<text x="189" y="732" text-anchor="end" font-weight="400" font-size="22" fill="#4b5c62">镧系</text>
+<rect x="206" y="584" width="70" height="72" rx="7" fill="#f0eee6" stroke="#d8d9cb"/>
+<text x="241" y="613" text-anchor="middle" font-weight="400" font-size="18" fill="#4b5c62">89–</text>
+<text x="241" y="638" text-anchor="middle" font-weight="400" font-size="18" fill="#4b5c62">103</text>
+<text x="189" y="808" text-anchor="end" font-weight="400" font-size="22" fill="#4b5c62">锕系</text>
+<rect x="58" y="128" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="65" y="149" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">1</text>
+<text x="93" y="184" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">H</text>
+<rect x="1316" y="128" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1323" y="149" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">2</text>
+<text x="1351" y="184" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">He</text>
+<rect x="58" y="204" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="65" y="225" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">3</text>
+<text x="93" y="260" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Li</text>
+<rect x="132" y="204" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="139" y="225" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">4</text>
+<text x="167" y="260" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Be</text>
+<rect x="946" y="204" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="953" y="225" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">5</text>
+<text x="981" y="260" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">B</text>
+<rect x="1020" y="204" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1027" y="225" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">6</text>
+<text x="1055" y="260" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">C</text>
+<rect x="1094" y="204" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1101" y="225" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">7</text>
+<text x="1129" y="260" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">N</text>
+<rect x="1168" y="204" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1175" y="225" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">8</text>
+<text x="1203" y="260" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">O</text>
+<rect x="1242" y="204" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1249" y="225" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">9</text>
+<text x="1277" y="260" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">F</text>
+<rect x="1316" y="204" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1323" y="225" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">10</text>
+<text x="1351" y="260" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Ne</text>
+<rect x="58" y="280" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="65" y="301" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">11</text>
+<text x="93" y="336" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Na</text>
+<rect x="132" y="280" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="139" y="301" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">12</text>
+<text x="167" y="336" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Mg</text>
+<rect x="946" y="280" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="953" y="301" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">13</text>
+<text x="981" y="336" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Al</text>
+<rect x="1020" y="280" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1027" y="301" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">14</text>
+<text x="1055" y="336" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Si</text>
+<rect x="1094" y="280" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1101" y="301" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">15</text>
+<text x="1129" y="336" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">P</text>
+<rect x="1168" y="280" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1175" y="301" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">16</text>
+<text x="1203" y="336" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">S</text>
+<rect x="1242" y="280" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1249" y="301" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">17</text>
+<text x="1277" y="336" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Cl</text>
+<rect x="1316" y="280" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1323" y="301" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">18</text>
+<text x="1351" y="336" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Ar</text>
+<rect x="58" y="356" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="65" y="377" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">19</text>
+<text x="93" y="412" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">K</text>
+<rect x="132" y="356" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="139" y="377" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">20</text>
+<text x="167" y="412" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Ca</text>
+<rect x="206" y="356" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="213" y="377" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">21</text>
+<text x="241" y="412" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Sc</text>
+<rect x="280" y="356" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="287" y="377" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">22</text>
+<text x="315" y="412" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Ti</text>
+<rect x="354" y="356" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="361" y="377" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">23</text>
+<text x="389" y="412" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">V</text>
+<rect x="428" y="356" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="435" y="377" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">24</text>
+<text x="463" y="412" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Cr</text>
+<rect x="502" y="356" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="509" y="377" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">25</text>
+<text x="537" y="412" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Mn</text>
+<rect x="576" y="356" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="583" y="377" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">26</text>
+<text x="611" y="412" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Fe</text>
+<rect x="650" y="356" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="657" y="377" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">27</text>
+<text x="685" y="412" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Co</text>
+<rect x="724" y="356" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="731" y="377" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">28</text>
+<text x="759" y="412" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Ni</text>
+<rect x="798" y="356" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="805" y="377" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">29</text>
+<text x="833" y="412" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Cu</text>
+<rect x="872" y="356" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="879" y="377" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">30</text>
+<text x="907" y="412" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Zn</text>
+<rect x="946" y="356" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="953" y="377" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">31</text>
+<text x="981" y="412" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Ga</text>
+<rect x="1020" y="356" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1027" y="377" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">32</text>
+<text x="1055" y="412" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Ge</text>
+<rect x="1094" y="356" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1101" y="377" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">33</text>
+<text x="1129" y="412" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">As</text>
+<rect x="1168" y="356" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1175" y="377" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">34</text>
+<text x="1203" y="412" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Se</text>
+<rect x="1242" y="356" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1249" y="377" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">35</text>
+<text x="1277" y="412" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Br</text>
+<rect x="1316" y="356" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1323" y="377" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">36</text>
+<text x="1351" y="412" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Kr</text>
+<rect x="58" y="432" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="65" y="453" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">37</text>
+<text x="93" y="488" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Rb</text>
+<rect x="132" y="432" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="139" y="453" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">38</text>
+<text x="167" y="488" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Sr</text>
+<rect x="206" y="432" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="213" y="453" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">39</text>
+<text x="241" y="488" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Y</text>
+<rect x="280" y="432" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="287" y="453" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">40</text>
+<text x="315" y="488" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Zr</text>
+<rect x="354" y="432" width="70" height="72" rx="7" fill="#ffe0c5" stroke="#d87737" stroke-width="1.6"/>
+<path d="M409 438l9 9 M418 438l-9 9" stroke="#8b340d" stroke-width="2.6" stroke-linecap="round"/>
+<text x="361" y="453" text-anchor="start" font-weight="400" font-size="17" fill="#8b340d">41</text>
+<text x="389" y="488" text-anchor="middle" font-weight="650" font-size="32" fill="#8b340d">Nb</text>
+<rect x="428" y="432" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="435" y="453" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">42</text>
+<text x="463" y="488" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Mo</text>
+<rect x="502" y="432" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="509" y="453" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">43</text>
+<text x="537" y="488" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Tc</text>
+<rect x="576" y="432" width="70" height="72" rx="7" fill="#ffe0c5" stroke="#d87737" stroke-width="1.6"/>
+<path d="M631 438l9 9 M640 438l-9 9" stroke="#8b340d" stroke-width="2.6" stroke-linecap="round"/>
+<text x="583" y="453" text-anchor="start" font-weight="400" font-size="17" fill="#8b340d">44</text>
+<text x="611" y="488" text-anchor="middle" font-weight="650" font-size="32" fill="#8b340d">Ru</text>
+<rect x="650" y="432" width="70" height="72" rx="7" fill="#ffe0c5" stroke="#d87737" stroke-width="1.6"/>
+<path d="M705 438l9 9 M714 438l-9 9" stroke="#8b340d" stroke-width="2.6" stroke-linecap="round"/>
+<text x="657" y="453" text-anchor="start" font-weight="400" font-size="17" fill="#8b340d">45</text>
+<text x="685" y="488" text-anchor="middle" font-weight="650" font-size="32" fill="#8b340d">Rh</text>
+<rect x="724" y="432" width="70" height="72" rx="7" fill="#ffe0c5" stroke="#d87737" stroke-width="1.6"/>
+<path d="M779 438l9 9 M788 438l-9 9" stroke="#8b340d" stroke-width="2.6" stroke-linecap="round"/>
+<text x="731" y="453" text-anchor="start" font-weight="400" font-size="17" fill="#8b340d">46</text>
+<text x="759" y="488" text-anchor="middle" font-weight="650" font-size="32" fill="#8b340d">Pd</text>
+<rect x="798" y="432" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="805" y="453" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">47</text>
+<text x="833" y="488" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Ag</text>
+<rect x="872" y="432" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="879" y="453" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">48</text>
+<text x="907" y="488" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Cd</text>
+<rect x="946" y="432" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="953" y="453" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">49</text>
+<text x="981" y="488" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">In</text>
+<rect x="1020" y="432" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1027" y="453" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">50</text>
+<text x="1055" y="488" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Sn</text>
+<rect x="1094" y="432" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1101" y="453" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">51</text>
+<text x="1129" y="488" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Sb</text>
+<rect x="1168" y="432" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1175" y="453" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">52</text>
+<text x="1203" y="488" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Te</text>
+<rect x="1242" y="432" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1249" y="453" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">53</text>
+<text x="1277" y="488" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">I</text>
+<rect x="1316" y="432" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1323" y="453" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">54</text>
+<text x="1351" y="488" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Xe</text>
+<rect x="58" y="508" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="65" y="529" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">55</text>
+<text x="93" y="564" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Cs</text>
+<rect x="132" y="508" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="139" y="529" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">56</text>
+<text x="167" y="564" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Ba</text>
+<rect x="206" y="690" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="213" y="711" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">57</text>
+<text x="241" y="746" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">La</text>
+<rect x="280" y="690" width="70" height="72" rx="7" fill="#ffe0c5" stroke="#d87737" stroke-width="1.6"/>
+<path d="M335 696l9 9 M344 696l-9 9" stroke="#8b340d" stroke-width="2.6" stroke-linecap="round"/>
+<text x="287" y="711" text-anchor="start" font-weight="400" font-size="17" fill="#8b340d">58</text>
+<text x="315" y="746" text-anchor="middle" font-weight="650" font-size="32" fill="#8b340d">Ce</text>
+<rect x="354" y="690" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="361" y="711" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">59</text>
+<text x="389" y="746" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Pr</text>
+<rect x="428" y="690" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="435" y="711" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">60</text>
+<text x="463" y="746" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Nd</text>
+<rect x="502" y="690" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="509" y="711" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">61</text>
+<text x="537" y="746" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Pm</text>
+<rect x="576" y="690" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="583" y="711" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">62</text>
+<text x="611" y="746" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Sm</text>
+<rect x="650" y="690" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="657" y="711" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">63</text>
+<text x="685" y="746" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Eu</text>
+<rect x="724" y="690" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="731" y="711" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">64</text>
+<text x="759" y="746" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Gd</text>
+<rect x="798" y="690" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="805" y="711" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">65</text>
+<text x="833" y="746" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Tb</text>
+<rect x="872" y="690" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="879" y="711" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">66</text>
+<text x="907" y="746" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Dy</text>
+<rect x="946" y="690" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="953" y="711" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">67</text>
+<text x="981" y="746" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Ho</text>
+<rect x="1020" y="690" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1027" y="711" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">68</text>
+<text x="1055" y="746" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Er</text>
+<rect x="1094" y="690" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1101" y="711" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">69</text>
+<text x="1129" y="746" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Tm</text>
+<rect x="1168" y="690" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1175" y="711" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">70</text>
+<text x="1203" y="746" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Yb</text>
+<rect x="1242" y="690" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1249" y="711" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">71</text>
+<text x="1277" y="746" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Lu</text>
+<rect x="280" y="508" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="287" y="529" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">72</text>
+<text x="315" y="564" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Hf</text>
+<rect x="354" y="508" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="361" y="529" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">73</text>
+<text x="389" y="564" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Ta</text>
+<rect x="428" y="508" width="70" height="72" rx="7" fill="#ffe0c5" stroke="#d87737" stroke-width="1.6"/>
+<path d="M483 514l9 9 M492 514l-9 9" stroke="#8b340d" stroke-width="2.6" stroke-linecap="round"/>
+<text x="435" y="529" text-anchor="start" font-weight="400" font-size="17" fill="#8b340d">74</text>
+<text x="463" y="564" text-anchor="middle" font-weight="650" font-size="32" fill="#8b340d">W</text>
+<rect x="502" y="508" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="509" y="529" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">75</text>
+<text x="537" y="564" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Re</text>
+<rect x="576" y="508" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="583" y="529" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">76</text>
+<text x="611" y="564" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Os</text>
+<rect x="650" y="508" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="657" y="529" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">77</text>
+<text x="685" y="564" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Ir</text>
+<rect x="724" y="508" width="70" height="72" rx="7" fill="#ffe0c5" stroke="#d87737" stroke-width="1.6"/>
+<path d="M779 514l9 9 M788 514l-9 9" stroke="#8b340d" stroke-width="2.6" stroke-linecap="round"/>
+<text x="731" y="529" text-anchor="start" font-weight="400" font-size="17" fill="#8b340d">78</text>
+<text x="759" y="564" text-anchor="middle" font-weight="650" font-size="32" fill="#8b340d">Pt</text>
+<rect x="798" y="508" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="805" y="529" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">79</text>
+<text x="833" y="564" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Au</text>
+<rect x="872" y="508" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="879" y="529" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">80</text>
+<text x="907" y="564" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Hg</text>
+<rect x="946" y="508" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="953" y="529" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">81</text>
+<text x="981" y="564" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Tl</text>
+<rect x="1020" y="508" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1027" y="529" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">82</text>
+<text x="1055" y="564" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Pb</text>
+<rect x="1094" y="508" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1101" y="529" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">83</text>
+<text x="1129" y="564" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Bi</text>
+<rect x="1168" y="508" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1175" y="529" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">84</text>
+<text x="1203" y="564" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Po</text>
+<rect x="1242" y="508" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1249" y="529" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">85</text>
+<text x="1277" y="564" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">At</text>
+<rect x="1316" y="508" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1323" y="529" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">86</text>
+<text x="1351" y="564" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Rn</text>
+<rect x="58" y="584" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="65" y="605" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">87</text>
+<text x="93" y="640" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Fr</text>
+<rect x="132" y="584" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="139" y="605" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">88</text>
+<text x="167" y="640" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Ra</text>
+<rect x="206" y="766" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="213" y="787" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">89</text>
+<text x="241" y="822" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Ac</text>
+<rect x="280" y="766" width="70" height="72" rx="7" fill="#ffe0c5" stroke="#d87737" stroke-width="1.6"/>
+<path d="M335 772l9 9 M344 772l-9 9" stroke="#8b340d" stroke-width="2.6" stroke-linecap="round"/>
+<text x="287" y="787" text-anchor="start" font-weight="400" font-size="17" fill="#8b340d">90</text>
+<text x="315" y="822" text-anchor="middle" font-weight="650" font-size="32" fill="#8b340d">Th</text>
+<rect x="354" y="766" width="70" height="72" rx="7" fill="#ffe0c5" stroke="#d87737" stroke-width="1.6"/>
+<path d="M409 772l9 9 M418 772l-9 9" stroke="#8b340d" stroke-width="2.6" stroke-linecap="round"/>
+<text x="361" y="787" text-anchor="start" font-weight="400" font-size="17" fill="#8b340d">91</text>
+<text x="389" y="822" text-anchor="middle" font-weight="650" font-size="32" fill="#8b340d">Pa</text>
+<rect x="428" y="766" width="70" height="72" rx="7" fill="#ffe0c5" stroke="#d87737" stroke-width="1.6"/>
+<path d="M483 772l9 9 M492 772l-9 9" stroke="#8b340d" stroke-width="2.6" stroke-linecap="round"/>
+<text x="435" y="787" text-anchor="start" font-weight="400" font-size="17" fill="#8b340d">92</text>
+<text x="463" y="822" text-anchor="middle" font-weight="650" font-size="32" fill="#8b340d">U</text>
+<rect x="502" y="766" width="70" height="72" rx="7" fill="#ffe0c5" stroke="#d87737" stroke-width="1.6"/>
+<path d="M557 772l9 9 M566 772l-9 9" stroke="#8b340d" stroke-width="2.6" stroke-linecap="round"/>
+<text x="509" y="787" text-anchor="start" font-weight="400" font-size="17" fill="#8b340d">93</text>
+<text x="537" y="822" text-anchor="middle" font-weight="650" font-size="32" fill="#8b340d">Np</text>
+<rect x="576" y="766" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="583" y="787" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">94</text>
+<text x="611" y="822" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Pu</text>
+<rect x="650" y="766" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="657" y="787" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">95</text>
+<text x="685" y="822" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Am</text>
+<rect x="724" y="766" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="731" y="787" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">96</text>
+<text x="759" y="822" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Cm</text>
+<rect x="798" y="766" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="805" y="787" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">97</text>
+<text x="833" y="822" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Bk</text>
+<rect x="872" y="766" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="879" y="787" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">98</text>
+<text x="907" y="822" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Cf</text>
+<rect x="946" y="766" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="953" y="787" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">99</text>
+<text x="981" y="822" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Es</text>
+<rect x="1020" y="766" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1027" y="787" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">100</text>
+<text x="1055" y="822" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Fm</text>
+<rect x="1094" y="766" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1101" y="787" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">101</text>
+<text x="1129" y="822" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Md</text>
+<rect x="1168" y="766" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="1175" y="787" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">102</text>
+<text x="1203" y="822" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">No</text>
+<rect x="1242" y="766" width="70" height="72" rx="7" fill="#ffe0c5" stroke="#d87737" stroke-width="1.6"/>
+<path d="M1297 772l9 9 M1306 772l-9 9" stroke="#8b340d" stroke-width="2.6" stroke-linecap="round"/>
+<text x="1249" y="787" text-anchor="start" font-weight="400" font-size="17" fill="#8b340d">103</text>
+<text x="1277" y="822" text-anchor="middle" font-weight="650" font-size="32" fill="#8b340d">Lr</text>
+<rect x="280" y="584" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="287" y="605" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">104</text>
+<text x="315" y="640" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Rf</text>
+<rect x="354" y="584" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="361" y="605" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">105</text>
+<text x="389" y="640" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Db</text>
+<rect x="428" y="584" width="70" height="72" rx="7" fill="#ffe0c5" stroke="#d87737" stroke-width="1.6"/>
+<path d="M483 590l9 9 M492 590l-9 9" stroke="#8b340d" stroke-width="2.6" stroke-linecap="round"/>
+<text x="435" y="605" text-anchor="start" font-weight="400" font-size="17" fill="#8b340d">106</text>
+<text x="463" y="640" text-anchor="middle" font-weight="650" font-size="32" fill="#8b340d">Sg</text>
+<rect x="502" y="584" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="509" y="605" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">107</text>
+<text x="537" y="640" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Bh</text>
+<rect x="576" y="584" width="70" height="72" rx="7" fill="#dbefe8" stroke="#bdded1" stroke-width="1.6"/>
+<text x="583" y="605" text-anchor="start" font-weight="400" font-size="17" fill="#124e48">108</text>
+<text x="611" y="640" text-anchor="middle" font-weight="650" font-size="32" fill="#124e48">Hs</text>
+<rect x="650" y="584" width="70" height="72" rx="7" fill="#ebedf1" stroke="#838b9a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="657" y="605" text-anchor="start" font-weight="400" font-size="17" fill="#4d5262">109</text>
+<text x="685" y="640" text-anchor="middle" font-weight="650" font-size="32" fill="#4d5262">Mt</text>
+<rect x="724" y="584" width="70" height="72" rx="7" fill="#ebedf1" stroke="#838b9a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="731" y="605" text-anchor="start" font-weight="400" font-size="17" fill="#4d5262">110</text>
+<text x="759" y="640" text-anchor="middle" font-weight="650" font-size="32" fill="#4d5262">Ds</text>
+<rect x="798" y="584" width="70" height="72" rx="7" fill="#ebedf1" stroke="#838b9a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="805" y="605" text-anchor="start" font-weight="400" font-size="17" fill="#4d5262">111</text>
+<text x="833" y="640" text-anchor="middle" font-weight="650" font-size="32" fill="#4d5262">Rg</text>
+<rect x="872" y="584" width="70" height="72" rx="7" fill="#ebedf1" stroke="#838b9a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="879" y="605" text-anchor="start" font-weight="400" font-size="17" fill="#4d5262">112</text>
+<text x="907" y="640" text-anchor="middle" font-weight="650" font-size="32" fill="#4d5262">Cn</text>
+<rect x="946" y="584" width="70" height="72" rx="7" fill="#ebedf1" stroke="#838b9a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="953" y="605" text-anchor="start" font-weight="400" font-size="17" fill="#4d5262">113</text>
+<text x="981" y="640" text-anchor="middle" font-weight="650" font-size="32" fill="#4d5262">Nh</text>
+<rect x="1020" y="584" width="70" height="72" rx="7" fill="#ebedf1" stroke="#838b9a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1027" y="605" text-anchor="start" font-weight="400" font-size="17" fill="#4d5262">114</text>
+<text x="1055" y="640" text-anchor="middle" font-weight="650" font-size="32" fill="#4d5262">Fl</text>
+<rect x="1094" y="584" width="70" height="72" rx="7" fill="#ebedf1" stroke="#838b9a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1101" y="605" text-anchor="start" font-weight="400" font-size="17" fill="#4d5262">115</text>
+<text x="1129" y="640" text-anchor="middle" font-weight="650" font-size="32" fill="#4d5262">Mc</text>
+<rect x="1168" y="584" width="70" height="72" rx="7" fill="#ebedf1" stroke="#838b9a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1175" y="605" text-anchor="start" font-weight="400" font-size="17" fill="#4d5262">116</text>
+<text x="1203" y="640" text-anchor="middle" font-weight="650" font-size="32" fill="#4d5262">Lv</text>
+<rect x="1242" y="584" width="70" height="72" rx="7" fill="#ebedf1" stroke="#838b9a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1249" y="605" text-anchor="start" font-weight="400" font-size="17" fill="#4d5262">117</text>
+<text x="1277" y="640" text-anchor="middle" font-weight="650" font-size="32" fill="#4d5262">Ts</text>
+<rect x="1316" y="584" width="70" height="72" rx="7" fill="#ebedf1" stroke="#838b9a" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="1323" y="605" text-anchor="start" font-weight="400" font-size="17" fill="#4d5262">118</text>
+<text x="1351" y="640" text-anchor="middle" font-weight="650" font-size="32" fill="#4d5262">Og</text>
+<text x="58" y="885" text-anchor="start" font-weight="400" font-size="20" fill="#4b5c62">118 个位置   /   周期长度  2 · 8 · 8 · 18 · 18 · 32 · 32</text>
+<text x="1384" y="885" text-anchor="end" font-weight="400" font-size="19" fill="#4b5c62">flypop2-coder     /     黑洞与终局物质</text>
+</g></svg>
