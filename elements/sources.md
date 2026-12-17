@@ -47,6 +47,7 @@ A. Kramida、Yu. Ralchenko、J. Reader 与 NIST ASD Team，2024 年，[NIST Atom
 ## 数学与物理对照
 
 - 黑洞单向边界、周围气体盘与极区环境的观测背景见 [NASA 的结构介绍](https://science.nasa.gov/universe/black-holes/anatomy/)。本模型把外部可读的场独立列为假设，没有从吸积盘照片推断原子轨道。
+- [自转与冷却模型](formation.md)的量级检查引自 [Tchekhovskoy 等对视界角速度的表达式](https://arxiv.org/abs/1108.0412)。随机相位的对照另见[超导环的绕数统计](https://arxiv.org/abs/1302.7296)和[太阳光球丰度表](https://www.aanda.org/articles/aa/pdf/2021/09/aa40445-21.pdf#page=5)。这些外部研究没有提出跨代身份。
 - 角向平滑使用 NIST DLMF [勒让德生成函数](https://dlmf.nist.gov/18.12#E11)和[球谐加法定理](https://dlmf.nist.gov/14.30#E9)。已知的电子填充近似及其例外可与[组态和 Madelung 规则的研究](https://www.sciencedirect.com/science/article/abs/pii/S0009261402009193)对读。
 - 对角动量的选择参照 [IUPAC 洪特规则](https://goldbook.iupac.org/terms/view/H02871)。[OpenStax 分子轨道章节](https://openstax.org/books/chemistry-2e/pages/8-4-molecular-orbital-theory)和[伊利诺伊大学的双原子分子比较](https://chemistry.illinois.edu/system/files/2023-07/Molecular%20Orbital%20Theory.pdf#page=39)用于比较 B₂ 到 F₂ 的形式键级与磁性。这里没有把这些教材规则当成黑洞的实测定律。
 - [Active Thermochemical Tables 1.228](https://atct.anl.gov/Thermochemical%20Data/version%201.228/index.php)给出气态 N、O、F 在 0 K 的标准生成焓，单位 kJ/mol。同表中 N₂、O₂、F₂ 单质基准态为零。取两倍原子值与分子值之差，得到[双中心检验](properties.md)使用的三项。使用 0 K 列，没有与 298.15 K 数据混用。关于这种热化学换算，见 [Ruscic 等关于同核双原子分子解离能的论文](https://atct.anl.gov/~ruscic/reprints/Ruscic%202014.pdf)。
@@ -57,6 +58,7 @@ A. Kramida、Yu. Ralchenko、J. Reader 与 NIST ASD Team，2024 年，[NIST Atom
 在仓库根目录运行，需 Python 3.10 或更新版本。先做离线检查。它会核对模型、已保存的汇总、图、逐项表与离线页是否一致。最后一条另需 Node.js。
 
 ```sh
+python3 elements/formation.py --check
 python3 elements/bounds.py
 python3 elements/signals.py
 python3 elements/compare.py
@@ -65,6 +67,7 @@ python3 elements/contact_proof.py
 python3 elements/dimer.py
 python3 elements/test_model.py
 python3 elements/build.py --check
+python3 elements/book.py --check
 node elements/check.mjs
 ```
 
@@ -84,13 +87,31 @@ python3 elements/contact.py --file /path/to/exports/pubchem.csv --check
 
 NIST 输入的 SHA-256 见 [evidence.json](evidence.json)，PubChem 输入摘要见 [contact.py](contact.py)。若源文件字节发生变化，程序会提示并继续比较派生结果。模型摘要对应[第一次提交](https://github.com/flypop2-coder/black-hole-atoms/commit/e1ca41a37e976ec6d3d84030fb7cf3d0e894423f)。
 
-只在主动更新资料时，才给 `compare.py` 的数据源命令加 `--write`，再用 `python3 elements/contact.py --write` 和 `python3 elements/build.py` 重建派生文件。当前的 `as_of` 是此次资料日期，更换版本时须相应更新日期、输入摘要、核对文本与测试。不要只更新表格而保留旧结论。
+只在主动更新资料时，才给 `compare.py` 的数据源命令加 `--write`，再用 `python3 elements/formation.py --write`、`python3 elements/contact.py --write` 和 `python3 elements/build.py` 重建派生文件。当前的 `as_of` 是此次资料日期，更换版本时须相应更新日期、输入摘要、核对文本与测试。不要只更新表格而保留旧结论。
+
+## 重建图册
+
+[36 页中文阅读版](../output/pdf/black-hole-atoms-118-zh.pdf)和逐元素表使用同一份记录。第 2 页的目录可跳转，逐项页的元素符号链接到独立资料。第 3 页列出图例。第 35 页对照分子，第 36 页汇总结果和来源。
+
+常规离线验证只用标准库检查 118 个条目的覆盖、源版面和 PDF 的 SHA-256。重新排版时，先执行 `python3 elements/book.py --write`，即可检查生成的 `tmp/pdfs/atlas.html`。使用有简体中文和扩展汉字字体的系统，页面规格为 A4，背景图形开启，缩放 100%，无页边距、页眉和页脚。
+
+若需在副本里重新导出 PDF，可使用已安装的 Chrome 或 Chromium，以及 `pypdf`。下面的完整生成步骤会覆盖图册和摘要文件。项目测试过 pypdf 6.21.4。
+
+```sh
+python3 -m venv .venv-book
+.venv-book/bin/python -m pip install pypdf==6.21.4
+.venv-book/bin/python elements/book.py --pdf
+python3 elements/book.py --check
+```
+
+若已单独用浏览器将本次生成的 HTML 打印到临时文件，可用 `--finish /path/to/print.pdf` 代替 `--pdf`。程序核对页数、正文与链接，并修正部分字形的 Unicode 部首映射，以便搜索复制。字体和打印引擎会影响分页，重建后请按 36 页逐页核对。没有安装 pypdf 也可以直接阅读现成图册。
 
 ## 文件和许可
 
 | 文件 | 内容 |
 |---|---|
 | [atlas.csv](atlas.csv) | 每种元素的中性排布、分层、重排、光谱项、对照状态、经验估值、连接候选、中文解释与出处。空的核对字段表示未评分 |
+| [formation.csv](formation.csv) | 交接前的自转圈数区间、最小采样数、区间半宽与两种采样数下的随机对照概率。随机概率包括两种绕向，未按前 118 项再归一化 |
 | [contacts.csv](contacts.csv) | 三种候选中分离代价为零。两列 gain 是扣接通成本前的降低量，两列 cost 是扣除分离基准后的代价。minimum 为默认参数下的最低者。另三列给去掉分担或损耗的对照 |
 | [peaks.csv](peaks.csv) | 每组的电荷、Z 窗口、两种候选、实际居首的剩余数与 Z、能量来源标记及不确定度敏感性 |
 | [evidence.json](evidence.json) | 各档的分数、失败项、输入摘要、角动量排除项与回归系数。given 一项使用参考占用，仅作诊断 |

@@ -18,6 +18,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parent
 
 CHECKS = [
+    ("elements/formation.py", "--check"),
     ("elements/bounds.py",),
     ("elements/signals.py",),
     ("elements/compare.py",),
@@ -26,6 +27,7 @@ CHECKS = [
     ("elements/dimer.py",),
     ("elements/test_model.py",),
     ("elements/build.py", "--check"),
+    ("elements/book.py", "--check"),
     ("cluster/exact.py",),
     ("cluster/hurwitz.py",),
     ("cluster/coexist.py",),

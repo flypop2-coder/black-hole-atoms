@@ -17,6 +17,7 @@ from build import atlas, csv_table, periodic, records
 from compare import MODES, peak, saved, unrestricted
 from contact import GAS, gains, energies, open_bands, scan, threshold, winner
 from contact_proof import certificate
+from formation import cold_choice, histogram, minimize, text_probability
 from dimer import levels, midpoint_check, mixing_window, solve
 from model import (MAX_Z, SHIFT, STIFF, TAU, anisotropy, capacity, closures, cost, distance,
                    indices, initial, key, label, occupancy, pair_cost, relax, sectors, winding)
@@ -24,6 +25,58 @@ from readout import estimate, fit, features, period
 from reference import Atom, ROOT, clean, expand, names, number, read, records as source_records
 from signals import linear_with_flips, readout_limits, threshold as flip_threshold
 from turning import excess, parse, predict
+
+
+class Formation(unittest.TestCase):
+    def test_every_interval_and_tie(self):
+        for z in range(1,119):
+            for dx in (F(-49,100), F(0), F(49,100)):
+                self.assertEqual(cold_choice(z+dx),(z,))
+                self.assertEqual(cold_choice(-z-dx),(-z,))
+            self.assertEqual(cold_choice(z-F(1,2)),(z-1,z))
+        self.assertEqual(cold_choice("118.5",239),(118,119))
+        self.assertEqual(cold_choice("0.3"),(0,))
+        self.assertRaises(ValueError,cold_choice,"118.5",237)
+        self.assertEqual(cold_choice("8.5"),(8,9))
+        self.assertEqual(cold_choice("78.8"),(79,))
+
+    def test_nonuniform(self):
+        a=[F(1,5),F(3,20),F(1,8),F(1,4),F(2,9)]
+        k=[1,2,3,4,5]
+        x,y=minimize(a,k,1)
+        self.assertEqual(sum(x),1)
+        self.assertEqual(len({(u-v)*h for u,v,h in zip(x,a,k)}),1)
+        def energy(v):
+            return sum(h*(d-r)**2 for d,r,h in zip(v,a,k))/2
+        self.assertEqual(energy(x),y)
+        for i,j in combinations(range(5),2):
+            e=list(x)
+            e[i]+=F(1,100)
+            e[j]-=F(1,100)
+            self.assertGreater(energy(e),y)
+        self.assertRaises(ValueError,minimize,[0]*4,[1]*4,2)
+        self.assertRaises(ValueError,minimize,[0]*3,[1,-1,1],0)
+
+    def test_oxygen_and_fluorine(self):
+        a=[F(41,5*237)]*237
+        x,e8=minimize(a,[1]*237,8)
+        y,e9=minimize(a,[1]*237,9)
+        self.assertEqual(e8/e9,F(1,16))
+        self.assertEqual(set(x),{F(8,237)})
+        self.assertEqual(set(y),{F(9,237)})
+
+    def test_random_domains(self):
+        self.assertEqual(histogram(3),(F(3,4),F(1,4)))
+        self.assertEqual(histogram(4),(F(2,3),F(1,3)))
+        for m in (*range(3,22),237,475):
+            p=histogram(m)
+            self.assertEqual(sum(p),1)
+            self.assertTrue(all(t>0 for t in p))
+            self.assertEqual(sum(z*z*t for z,t in enumerate(p)),F(m,12))
+            self.assertEqual(tuple(sorted(p[1:],reverse=True)),p[1:])
+        self.assertEqual(text_probability(histogram(237)[118]),"1.440512E-530")
+        self.assertEqual(text_probability(histogram(475)[79]),"4.895391E-37")
+        self.assertLess(histogram(237)[8],histogram(237)[3])
 
 
 class Identity(unittest.TestCase):

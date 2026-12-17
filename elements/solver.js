@@ -70,6 +70,11 @@ const Rules = (() => {
       .map(k => [k,a[k]-(b[k]||0)]));
   }
 
+  function chooseWinding(x) {
+    if (!Number.isFinite(x) || x<0 || x>118.5) return [];
+    const n=Math.floor(x);
+    return x-n===.5 ? [n,n+1] : [Math.round(x)];
+  }
   function contact(z,beta=2*Math.PI,rho=1) {
     if (!(z>=1 && beta>=0 && rho>=0)) throw Error("无效的连接参数");
     const m=state(z);
@@ -83,5 +88,5 @@ const Rules = (() => {
     const best=costs.indexOf(Math.min(...costs));
     return {costs,best};
   }
-  return {state, angular, contact, format, difference, capacity, order, index, ell, superscript};
+  return {state, angular, chooseWinding, contact, format, difference, capacity, order, index, ell, superscript};
 })();

@@ -79,6 +79,12 @@ for (const line of reference.stdout.trim().split(/\r?\n/)) {
 assert.equal(n,3*(118*9-28));
 assert.equal(seen,95);
 assert.equal(checks,118*5);
+for(let i=1;i<=118;i++) {
+  for(const dx of [-.49,0,.49])assert.deepEqual(Array.from(rules.chooseWinding(i+dx)),[i]);
+  assert.deepEqual(Array.from(rules.chooseWinding(i-.5)),[i-1,i]);
+}
+assert.deepEqual(Array.from(rules.chooseWinding(118.5)),[118,119]);
+for(const x of [-1,NaN,119])assert.equal(rules.chooseWinding(x).length,0);
 for (const args of [[-1],[119],[6,7],[8.5],[3,-1],[2,0,'custom']]) {
   assert.throws(()=>rules.state(...args));
 }

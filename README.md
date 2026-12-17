@@ -6,17 +6,19 @@
 
 > **研究状态**　这是一套公开的探索性数学模型，尚未经过同行评议。下文的证明是给定规则后的数学结论。跨代宇宙、黑洞成为原子、四种基本作用的共同起源，都没有由这些计算得到实验证实。
 
-[下载完整项目](https://github.com/flypop2-coder/black-hole-atoms/archive/refs/heads/main.zip) · [118 种元素](elements/atlas.md) · [黑洞原子周期表](elements/README.md) · [五体研究](cluster/README.md) · [证明与反例](cluster/feedback.md) · [本地复算](#本地复算) · [资料索引](#资料索引) · [历史问答](archive/README.md) · [勘误](docs/errata.md)
+[下载完整项目](https://github.com/flypop2-coder/black-hole-atoms/archive/refs/heads/main.zip) · [118 种元素](elements/atlas.md) · [36 页中文图册](output/pdf/black-hole-atoms-118-zh.pdf) · [黑洞原子周期表](elements/README.md) · [五体研究](cluster/README.md) · [证明与反例](cluster/feedback.md) · [本地复算](#本地复算) · [资料索引](#资料索引) · [历史问答](archive/README.md) · [勘误](docs/errata.md)
 
 ## 一个黑洞如何区分出不同元素
 
-**如果黑洞整体就是下一代的原子，氢、氧和金各有几个黑洞？答案都是一个。** 要区分它们，先看每个黑洞能留下什么记录，外界又能读出什么。
+**如果一个黑洞整体成为下一代的一个原子，那么一个氢原子、一个氧原子和一个金原子各对应一个黑洞。** 要区分它们，先看每个黑洞能留下什么记录，外界又能读出什么。
 
 设想在单向边界外，原始场可以绕自转轴保留相位。沿空间绕一圈，相位转过 Z 个整周。只要读出圈上的场没有失去相位，这个整数就不能连续改变。每份能交换的反向记录抵消一周，N 份记录留下的净绕数为 $`q=Z-N`$ 。改变 N 可以电离，Z 不必改变。**把 Z 对应到下一代原子序数是本文增加的假设。** 它和黑洞由多少旧原子形成、惯性有多大是三个不同的问题。
 
+**哪一个黑洞会成为氧？** 设外场信号沿闭路传一周时，自转驱动的图样已经重复 8.2 周。若各段能在交接前调整，按相位差的平方代价求最低点，就会留下 8 个整周。若重复 78.8 周，最低点在 79。冷却锁定之后，转速再变也不必改变种类。这里给出的是[选取规则和全部区间](elements/formation.md)，还没有观测到满足这些条件的真实闭路。
+
 ![黑洞原子假说对 118 个中性位置的占用比较。95 项相符，13 项有差异，最后 10 项不计分。](elements/periodic.svg)
 
-**[逐个阅读全部 118 种元素](elements/atlas.md)**　[第一周期](elements/atlas.md#第一周期) · [第二周期](elements/atlas.md#第二周期) · [第三周期](elements/atlas.md#第三周期) · [第四周期](elements/atlas.md#第四周期) · [第五周期](elements/atlas.md#第五周期) · [第六周期](elements/atlas.md#第六周期) · [第七周期](elements/atlas.md#第七周期)
+[可打印图册](output/pdf/black-hole-atoms-118-zh.pdf) · **[逐个阅读全部 118 种元素](elements/atlas.md)**　[第一周期](elements/atlas.md#第一周期) · [第二周期](elements/atlas.md#第二周期) · [第三周期](elements/atlas.md#第三周期) · [第四周期](elements/atlas.md#第四周期) · [第五周期](elements/atlas.md#第五周期) · [第六周期](elements/atlas.md#第六周期) · [第七周期](elements/atlas.md#第七周期)
 
 **为什么元素会一列列重复？** 把经过一次往返仍能保持形状的响应当作候选轨道。在三维方向球上，常量、一次、二次、三次角向图样分别有 1、3、5、7 个独立分量。若每个分量能容纳两种相反次序，各只登记一次，就得到 s、p、d、f 的容量 2、6、10、14。让方向损耗和滞后损耗竞争，按保留代价排队，便出现 **2、8、8、18、18、32、32** 七段。选择参数时参考了今天的周期表。[推导与条件](elements/mechanism.md) · [两种次序与独立占用从哪里来](elements/signals.md)
 
@@ -381,7 +383,7 @@ h_i=\frac1{\sqrt N}S+
 
 | 打开的文件 | 可以怎样试 |
 |---|---|
-| [elements/index.html](elements/index.html) | 搜索 118 种元素，切换电荷和填入规则，查占用、光谱项和连接代价，调整方向损耗 |
+| [elements/index.html](elements/index.html) | 搜索 118 种元素，输入交接前的自转圈数，切换电荷和填入规则，查占用、光谱项和连接代价，调整方向损耗 |
 | [cluster/index.html](cluster/index.html) | 用相同的五个单元改变初始高度，转动视角，比较两种稳定排列，查看惯性和位置的变化 |
 | [relics/index.html](relics/index.html) | 改变接收者、持久记录、反冲保留比例和传递损耗，比较极区输出 |
 | [aeons/index.html](aeons/index.html) | 改变结构能量阈值、旧真空能、交接温度与热量转化比例 |
@@ -423,7 +425,7 @@ python3 -m venv .venv
 
 | 专题 | 文档、计算与数据 |
 |---|---|
-| [黑洞成为下一代的原子](elements/README.md) | [118 种元素](elements/atlas.md) · [七个周期的推导](elements/mechanism.md) · [光谱项和分子](elements/properties.md) · [反例与上限](elements/checks.md) · [来源和复算](elements/sources.md) |
+| [黑洞成为下一代的原子](elements/README.md) | [118 种元素](elements/atlas.md) · [自转与冷却](elements/formation.md) · [七个周期的推导](elements/mechanism.md) · [光谱项和分子](elements/properties.md) · [反例与上限](elements/checks.md) · [来源和复算](elements/sources.md) |
 | [五个单元的两种稳定排列](cluster/README.md) | [反冲公式](cluster/derivation.md) · [四面体证明](cluster/proof.md) · [惯性反馈](cluster/feedback.md) · [损耗和噪声](cluster/noise.md) · [格点数据](cluster/lattice.csv) · [轨迹](cluster/joint.csv) |
 | [原始场和质量](relics/README.md) | [路径定理](relics/paths.md) · [平移与反馈](relics/inertia.md) · [稳定上限](relics/bound.md) · [有限记录](relics/capacity.md) · [自转和极性](relics/spin.md) |
 | [辐射与反冲](relics/recoil.md) | [两端的质量与反冲](relics/joint.md) · [损耗数据](relics/survival.csv) · [外流与合金对照](relics/observations.md) |
