@@ -8,7 +8,7 @@
 
 在方向 $`\mathbf n`$ 上放一个接收者。中心发出的消息有一部分首先到达它，记概率为 $`p`$ ，按最初方向加权的平均矢量为 $`d\mathbf n`$ 。若已知最终到了这个接收者，第一步的平均方向长度便是 $`d/p`$ 。概率是没有方向的标量，第一步读数有三个分量。这四个数是从同一批消息里取得的。
 
-在[规则格点排列](../cluster/derivation.md)中， $`N=2,3,4`$ 个邻居对应的 $`p,d`$ 各自相同，且 $`p\ge d>0`$ 。定义每一行的实际信号和它的正交化结果
+在[规则格点排列](../cluster/derivation.md)中， $`N=2,3,4`$ 个邻居对应的 $`p,d`$ 各自相同，且 $`p\ge d\gt 0`$ 。定义每一行的实际信号和它的正交化结果
 
 ```math
 V_i=(p,d\mathbf n_i^{\mathsf T}),\qquad
@@ -35,9 +35,9 @@ H_i=\left(\frac1{\sqrt N},\sqrt{\frac{N-1}{N}}\mathbf n_i^{\mathsf T}\right),
 ```math
 \frac12
 \begin{pmatrix}
-1&1&1&1\\
-1&1&-1&-1\\
-1&-1&1&-1\\
+1&1&1&1\\[2pt]
+1&1&-1&-1\\[2pt]
+1&-1&1&-1\\[2pt]
 1&-1&-1&1
 \end{pmatrix}
 \begin{pmatrix}S\\P_x\\P_y\\P_z\end{pmatrix}.
@@ -57,7 +57,7 @@ H_i=\left(\frac1{\sqrt N},\sqrt{\frac{N-1}{N}}\mathbf n_i^{\mathsf T}\right),
 
 先假定每条响应只依赖周围物质所在的方向。若物质严格位于赤道平面，所有方向的 $`z`$ 分量都为零，则 $`(1,n_x,n_y,n_z)`$ 的秩最多为 3。再多平面内的点也不能产生第四个独立的一次方向组合。
 
-让盘具有厚度，令 $`u=\cos\theta`$ ，考察球面带 $`\lvert u\rvert\le h`$ ， $`0<h\le1`$ 。用均匀立体角权重对 $`\sqrt3 n_z`$ 和 $`\sqrt3 n_x`$ 的平方做积分，以各自全球积分为 1。可直接得到
+让盘具有厚度，令 $`u=\cos\theta`$ ，考察球面带 $`\lvert u\rvert\le h`$ ， $`0\lt h\le1`$ 。用均匀立体角权重对 $`\sqrt3 n_z`$ 和 $`\sqrt3 n_x`$ 的平方做积分，以各自全球积分为 1。可直接得到
 
 ```math
 f_z=\frac32\int_{-h}^h u^2\,du=h^3,\qquad
