@@ -20,7 +20,7 @@
 
 ```math
 \begin{aligned}
-D_0(\mathrm O_2^+)&=D_0(\mathrm O_2)+I(\mathrm O)-I(\mathrm O_2),\\
+D_0(\mathrm O_2^+)&=D_0(\mathrm O_2)+I(\mathrm O)-I(\mathrm O_2),\\[2pt]
 D_0(\mathrm O_2^-)&=D_0(\mathrm O_2)+A_e(\mathrm O_2)-A_e(\mathrm O).
 \end{aligned}
 ```

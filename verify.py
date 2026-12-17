@@ -22,6 +22,8 @@ CHECKS = [
     ("bridge/resonator.py", "--check"),
     ("bridge/charge.py",),
     ("bridge/disk.py",),
+    ("bridge/tumble.py",),
+    ("bridge/attitude.py",),
     ("bridge/certificate.py",),
     ("bridge/neutral.py",),
     ("bridge/ions.py",),
@@ -59,8 +61,8 @@ CHECKS = [
     ("cold/breakup_bound.py",),
     ("demo/build.py", "--check"),
 ]
-WEB = ["bridge/check.mjs", "elements/check.mjs", "cluster/check.mjs", "relics/check.mjs", "aeons/check.mjs",
-       "demo/check.mjs"]
+WEB = ["bridge/check.mjs", "bridge/track.mjs", "elements/check.mjs", "cluster/check.mjs",
+       "relics/check.mjs", "aeons/check.mjs", "demo/check.mjs"]
 
 
 def local_references():
@@ -99,7 +101,7 @@ def run(command, *args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--web", action="store_true", help="also test the six offline pages")
+    parser.add_argument("--web", action="store_true", help="also test the seven offline pages")
     args = parser.parse_args()
     if sys.version_info < (3, 10):
         parser.error("Python 3.10 or newer required")
@@ -111,7 +113,7 @@ def main():
         run(sys.executable, "-B", *cmd)
     if args.web:
         for page in WEB:
-            args_for_page = [sys.executable] if page in ("elements/check.mjs","bridge/check.mjs") else []
+            args_for_page = [sys.executable] if page.startswith(("elements/","bridge/")) else []
             run(node, page, *args_for_page)
     print("\nAll requested checks passed.")
 

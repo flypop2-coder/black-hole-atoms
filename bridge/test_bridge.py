@@ -12,6 +12,7 @@ from pathlib import Path
 import unittest
 
 import build
+import attitude
 import certificate
 import charge
 import disk
@@ -25,6 +26,7 @@ import neutral
 import prediction
 import resonator as ring
 import response
+import tumble
 import model
 
 HERE = Path(__file__).resolve().parent
@@ -260,6 +262,70 @@ class Direction(unittest.TestCase):
             for j,a in enumerate(row):
                 self.assertAlmostEqual(a,float(i==j),places=14)
         self.assertGreater(abs(disk.tetra_projection(.1)[0][2]),.1)
+
+
+class FreeRotation(unittest.TestCase):
+    def test_small_tilt_obstruction(self):
+        t = F(1,20)
+        d = t*F(2,3)/(1-2*t)
+        self.assertEqual(d,F(1,27))
+        self.assertEqual(F(1,6)+(1+t)*d-F(9,2)*d*d,F(323,1620))
+        self.assertLess(F(323,1620),F(1,5))
+
+    def test_integral_bounds(self):
+        # A longer sum must still be inside the coarser positive-tail enclosure.
+        c = tumble.val(1)/2
+        a,b = [tumble.integrals(tumble.Jet(c,{0:tumble.val(1)}),5,n) for n in (25,90)]
+        for v,w in zip(a,b):
+            self.assertTrue(w.x.inside(v.x))
+            self.assertTrue(w.d[0].inside(v.d[0]))
+        with self.assertRaises(ValueError):
+            tumble.integrals(tumble.val(1),3)
+        for i,k in enumerate(tumble.coefficients(50)):
+            self.assertLessEqual(k.lo*4**i,math.comb(2*i,i)*tumble.SCALE)
+            self.assertGreaterEqual(k.hi*4**i,math.comb(2*i,i)*tumble.SCALE)
+
+    def test_three_certificates(self):
+        for n,near,q,s,sign in [(3,False,7.e-8,2.1e-15,-1),
+                                (4,False,3.4e-7,9.6e-15,1),
+                                (4,True,9.3e-6,4.1e-15,1)]:
+            proof = tumble.prove(n,tumble.center(n,near))
+            self.assertLess(proof.ratio/tumble.SCALE,q)
+            self.assertLess(proof.shift/tumble.SCALE,s)
+            self.assertGreater((sign*proof.next_error).lo,0)
+            self.assertLess(2*proof.duration.hi,proof.turns*tumble.SCALE)
+            case = attitude.setup(n,near)
+            self.assertAlmostEqual(float(proof.duration),case.period/(2*math.pi),places=8)
+
+    def test_modified_parameters_fail(self):
+        for n in (3,4):
+            x = tumble.center(n)
+            x[0] += tumble.val(1)/100
+            with self.assertRaises(ArithmeticError):
+                tumble.prove(n,x)
+            x[0] = tumble.val(1)
+            with self.assertRaises(ValueError):
+                tumble.prove(n,x)
+
+    def test_time_and_tilt(self):
+        for n,near in [(3,False),(4,False),(4,True)]:
+            case = attitude.setup(n,near)
+            self.assertAlmostEqual(math.hypot(*case.normal),1,places=13)
+            i,j,k = [1/r for r in case.inverse]
+            self.assertLess(i,j)
+            self.assertLess(j,k)
+            self.assertLess(k,i+j)
+            self.assertAlmostEqual(attitude.vertical(case),1/3,places=12)
+            self.assertGreater(abs(attitude.vertical(attitude.tilted(case,1))-1/3),.0003)
+
+    def test_independent_pose(self):
+        case = attitude.setup(3)
+        # Regression guard for the direction of the spatial phase advance.
+        result = attitude.compare(case,1024)
+        self.assertLess(result["pose"],2.e-5)
+        self.assertLess(result["moment"],1.e-7)
+        self.assertLess(result["energy"],2.e-8)
+        self.assertAlmostEqual(result["peak"],.75848366,places=6)
 
 
 class Mass(unittest.TestCase):

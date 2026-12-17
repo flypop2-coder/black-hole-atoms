@@ -1,0 +1,378 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 (code) / CC-BY-4.0 (text and graphics) -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>一圈薄环能留下多少方向 · 黑洞与终局物质</title>
+<style>
+:root{--bg:#f5f6ef;--paper:#fffefa;--ink:#152f39;--line:#cedad6;--sub:#496067;--accent:#01685f;
+--good:#deefe7;--hot:#97410e;--dim:#eef1ef;--sky:#10252e;--grid:#547482;--teal:#74e5c8;--amber:#ffc075;--white:#f0f7f4;
+--haze:#1c3d47;--trans:rgba(92,221,188,.1)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1b20;--paper:#182c32;--ink:#eff7f6;--line:#465f66;--sub:#b7c9cd;--accent:#85dfd6;
+--good:#18423c;--hot:#ffbb82;--dim:#253d43;--sky:#0b2028;--grid:#52717e;--teal:#75e7cb;--amber:#ffbd73;--white:#f0f7f4;--haze:#183740;--trans:rgba(92,221,188,.11)}}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);margin:0;font:15px/1.62 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1150px;margin:auto;padding:22px 24px 40px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(25px,3.2vw,38px);letter-spacing:-.03em;line-height:1.25;margin:17px 0 9px}
+h2{font-size:19px;line-height:1.4}h3{font-size:16px}a{color:var(--accent);text-underline-offset:3px}
+nav,.row,.preset,.stats,.legend{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+nav{font-size:13px;color:var(--sub);padding-bottom:13px;border-bottom:1px solid var(--line)}
+nav a:first-of-type{margin-left:auto}nav b{letter-spacing:.03em}
+.lead{max-width:52rem;color:var(--sub)}
+.layout{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(380px,1fr);gap:18px;align-items:start;margin-top:20px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.box{padding:18px 20px}
+.stage{color:var(--white);background:var(--sky);padding:14px 18px 15px}
+.stage strong{font-size:14px;letter-spacing:.035em}
+.legend{font-size:13px;gap:8px 17px}
+.key{display:inline-flex;gap:6px;align-items:center}.key:before{content:"";width:21px;border-top:2px solid currentColor}
+.amber{color:var(--amber)}.teal{color:var(--teal)}.dotted:before{border-top-style:dashed}
+canvas{width:100%;display:block}#scene{height:clamp(275px,30vw,356px);touch-action:none;cursor:grab;margin:2px 0}#scene:active{cursor:grabbing}
+#trace{height:94px;margin-top:6px}
+.stats{justify-content:space-between;font-size:13px;gap:2px 7px}
+.stats output{min-width:3em;font-weight:600}
+button,select,input{font:inherit;color:inherit}
+button,select{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:7px 13px;cursor:pointer;min-height:39px}
+button:hover,select:hover{border-color:var(--accent)}
+button[data-on=true]{box-shadow:inset 0 0 0 1px var(--accent);background:var(--good);color:var(--accent);border-color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+button.primary{color:var(--paper);background:var(--accent);border-color:var(--accent);min-width:87px;font-weight:600}
+select{width:100%;margin:6px 0 14px;text-overflow:ellipsis}
+input[type=range]{display:block;accent-color:var(--accent);width:100%;margin:2px 0;min-height:34px;cursor:pointer}
+.spread{justify-content:space-between}
+.control{font-size:14px;font-weight:600}.control output{font-size:16px;color:var(--accent)}
+.fine{font-size:13px;color:var(--sub)}
+.pad{margin-top:10px}
+.preset{gap:6px 8px}.preset button{padding:6px 10px;font-size:14px}
+.result{border-top:1px solid var(--line);margin-top:17px;padding-top:15px}
+table{width:100%;border-collapse:collapse;text-align:right;margin:12px 0 9px;white-space:nowrap;font-size:14px}
+th,td{padding:7px 4px;border-bottom:1px solid var(--line)}
+td:nth-child(2){font-weight:600}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--sub);font-weight:500;font-size:13px;background:var(--dim)}
+tbody td:first-child{font-family:Georgia,serif;font-size:17px}
+.ok{color:var(--accent)}.warn{color:var(--hot)}
+#note{padding:10px 12px;border-radius:8px;background:var(--good);font-size:14px}
+#note[data-ok=false]{background:var(--dim)}
+details{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}summary{cursor:pointer;font-size:14px;font-weight:600}
+details p{margin-top:9px}
+footer{margin-top:20px;font-size:13px;padding-top:14px;border-top:1px solid var(--line);color:var(--sub)}
+@media(max-width:902px){.layout{grid-template-columns:1fr;gap:13px}main{max-width:690px}#scene{height:340px}}
+@media(max-width:540px){main{padding:13px 11px 25px}.stage,.box{padding:13px}.layout{margin-top:15px}#scene{height:285px}
+nav b{flex-basis:100%}nav a:first-of-type{margin-left:0}.legend{gap:6px 12px}.stats{font-size:12px}.fine{font-size:13px}
+button,select,input[type=range]{min-height:44px}td,th{font-size:13px}table{letter-spacing:0}nav{gap:6px 14px}}
+@media(max-width:370px){.stage,.box{padding:11px}.preset{gap:5px}.preset button{font-size:13px;padding:5px 7px}
+.stats{gap:3px 6px}.legend{font-size:12px;gap:6px 10px}.key:before{width:15px}#scene{height:252px}
+td,th{font-size:12px;padding:7px 2px}.row{gap:6px}.row button{padding:6px 9px;font-size:14px}.lead{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<nav><b>黑洞与终局物质　/　方向实验</b><a href="index.html">核素实验</a><a href="https://github.com/flypop2-coder/black-hole-atoms/blob/main/bridge/tumble.md">完整推导</a></nav>
+<h1>一圈薄环能留下多少方向？</h1>
+<p class="lead">让同一个刚体自由转动，只改变薄环装在它上面的角度。先把环的法线对准中间轴，再恢复计算偏角，比较一个完整记录里还缺哪些方向。</p>
+<noscript>演示需要 JavaScript。文字推导与数值表可在同目录的 tumble.md 阅读。</noscript>
+<div class="layout">
+<figure class="panel">
+<div class="stage">
+<div class="legend"><span class="key teal">环与法线</span><span class="key amber">中间轴</span><span class="key dotted">角动量</span></div>
+<canvas id="scene" role="img" aria-label="空间中的自由刚体、斜装的环、随体中间轴与固定角动量。薄环上标有一个随体点。"></canvas>
+<div class="stats"><span class="amber">中间轴对竖直的投影 <output id="mid"></output></span><span class="teal">法线投影 <output id="normal"></output></span></div>
+<canvas id="trace" role="img" aria-label="一个随体周期内，中间轴和环法线沿角动量方向的有符号投影，白线标出当前时刻。"></canvas>
+</div>
+<figcaption class="box">
+<div class="row spread control"><label for="time">随体周期</label><output id="clock" for="time"></output></div>
+<input id="time" type="range" min="0" max="9000" value="225" step="1">
+<div class="row"><button class="primary" type="button" id="play">▶ 播放</button><button id="start" type="button">回到起点</button><button id="camera" type="button">初始视角</button></div>
+<p class="fine pad">拖动可转动视角，淡色虚线是法线的近期轨迹。曲线显示当前一周期。每周期末，姿态绕角动量多转 <span id="advance"></span>。</p>
+</figcaption>
+</figure>
+<section class="panel box">
+<label class="control" for="example">运动条件</label>
+<select id="example"><option value="0">七周期 · 到 f</option><option value="1">九周期 · 到 g</option><option value="2" selected>九周期 · 接近翻转，到 g</option></select>
+<label class="row spread control" for="angle">法线与中间轴的夹角 <output id="degrees" for="angle"></output></label>
+<input id="angle" type="range" min="0" max="90" value="67.6" step=".01">
+<div class="preset"><button type="button" id="align">对准中间轴</button><button type="button" id="match">计算偏角</button><button type="button" id="perturb">偏大 1°</button></div>
+<div class="result">
+<h2>整段运动留下的方向</h2>
+<p class="fine pad">把环上所有点沿角动量方向投影，记为 z。各行比较 z 的偶次幂平均值与均匀球面。整段统计不随播放进度变化。</p>
+<table aria-label="环上竖直偶次矩与球面目标的比较">
+<thead><tr><th>角阶</th><th>薄环平均</th><th>球面平均</th><th>差值</th></tr></thead>
+<tbody id="values"></tbody>
+</table>
+<p id="note" aria-live="polite"></p>
+<details><summary>这些数值怎样得到</summary>
+<p id="params" class="fine"></p>
+<p class="fine">按欧拉方程的解析轨迹，按实际停留时间积分。整周期的方位变化抵消目标阶以内的非零方位项。计算偏角按钮使用比显示值更精细的参数。差值绝对值小于 10⁻⁹ 时显示约零。</p>
+<p class="fine">角阶 p、d、f、g、h 分别对应二、四、六、八、十次矩。表中任意一项有偏差，便不能精确保留到相应阶次的全部方向内积。单项相符不能单独证明所有方向都正确。</p>
+</details>
+</div>
+</section>
+</div>
+<footer>本页检验三轴刚体上薄环的几何条件，假定各时刻的方向相关量可以保存。真实黑洞、盘面动力学和跨代身份仍待验证。　<a href="../demo/index.html">另一种盘环演示</a>　<a href="https://github.com/flypop2-coder/black-hole-atoms">项目首页</a></footer>
+</main>
+<script id="equations">
+"use strict";
+const rotor = (function() {
+    const pi=Math.PI, sin=Math.sin, cos=Math.cos, sqrt=Math.sqrt;
+    const seeds=[
+        [.693788584656373,.114303438692237,.885696561307763,.387850213995372,7,8],
+        [.807396144637226,.503785759959262,.103737550548665,.645837139010096,9,8],
+        [.914130907051009,.845854421682962,.145188397937439,.982825070597296,9,16]
+    ];
+    const cross=([a,b,c],[d,e,f])=>[b*f-c*e,c*d-a*f,a*e-b*d];
+    const pair=(v,w,a,b)=>[a*v[0]+b*w[0],a*v[1]+b*w[1],a*v[2]+b*w[2]];
+    function plan(id,steps=16384) {
+        const [C,d,e,lam,count,j]=seeds[id], f=id===0 ? 0 : 1-d-e;
+        const A=1-C*(1-lam),h=C*lam/A,k=sqrt(C*(1-C)/A);
+        const time=new Float64Array(steps+1), drift=new Float64Array(steps+1);
+        const step=2*pi/steps;
+        let dt=0, dp=0;
+        for(let n=0;n<=steps;n++){
+            let y=sin(n*step)**2;
+            const t=step/(k*sqrt(1-lam*y)), p=t*C*lam*y/(1-C+C*lam*y);
+            if(n){time[n]=time[n-1]+(dt+t)/2;drift[n]=drift[n-1]+(dp+p)/2}
+            dt=t; dp=p;
+        }
+        const T=time[steps], gamma=(2*pi*(j+1/count)-drift[steps])/T;
+        const angle=Math.acos(sqrt(e))*180/pi, radial=[sqrt(d/(1-e)),0,sqrt(f/(1-e))];
+        const rates=[1+gamma,h+gamma,gamma];
+        function settings(alpha) {
+            const r=alpha*pi/180;
+            const b=pair(radial,[0,1,0],sin(r),cos(r));
+            const first=pair(radial,[0,1,0],cos(r),-sin(r));
+            const second=cross(b,first);
+            return {b,first,second};
+        }
+        // Invert physical time, then recover the azimuth of body axis 1.
+        function pose(cycle,setting) {
+            const whole=Math.floor(cycle), t=(cycle-whole)*T;
+            let lo=0,hi=steps;
+            while(hi-lo>1){
+                const n=Math.floor((hi+lo)/2);
+                if(time[n]<t)lo=n;else hi=n;
+            }
+            const v=(t-time[lo])/(time[hi]-time[lo]), tau=step*(lo+v);
+            const phi=2*pi*whole/count+gamma*t+drift[lo]+v*(drift[hi]-drift[lo]);
+            const u=sqrt(C*(1-lam*sin(tau)**2)), w=sqrt(A)*sin(tau), z=sqrt(1-C)*cos(tau);
+            const r=sqrt(1-u*u), a=cos(phi), m=sin(phi);
+            const et=[u*a,u*m,-r],ep=[-m,a,0];
+            const x=[r*a,r*m,u], y=pair(et,ep,-w/r,z/r), t3=pair(et,ep,-z/r,-w/r);
+            const axis=q=>pair(pair(x,y,q[0],q[1]),t3,1,q[2]);
+            return {x,y,z:t3,normal:axis(setting.b),p:axis(setting.first),q:axis(setting.second)};
+        }
+        function moments(setting) {
+            const result=[0,0,0,0,0],N=1024;
+            let sum=0;
+            const [b1,b2,b3]=setting.b;
+            for(let i=0;i<N;i++){
+                const t=2*pi*(i+.5)/N, s=sin(t), v=sqrt(1-lam*s*s);
+                const vertical=b1*sqrt(C)*v+b2*sqrt(A)*s+b3*sqrt(1-C)*cos(t);
+                let val=1/v;
+                sum+=val;
+                for(let p=1;p<=5;p++){
+                    val*=((2*p-1)/(2*p))*(1-vertical*vertical);
+                    result[p-1]+=val;
+                }
+            }
+            return result.map(v=>v/sum);
+        }
+        return {C,d,e,lam,T,gamma,angle,rates,count,pose,moments,settings};
+    }
+    return {plan,pair,cross};
+})();
+</script>
+<script>
+(function(){
+    const el=id=>document.getElementById(id);
+    const pi=Math.PI, cos=Math.cos, sin=Math.sin, abs=Math.abs;
+    const pair=rotor.pair, scene=el("scene"), trace=el("trace");
+    const color=name=>getComputedStyle(document.documentElement).getPropertyValue("--"+name).trim();
+    const palette=()=>Object.fromEntries(["sky","grid","teal","amber","white","haze","trans"].map(k=>[k,color(k)]));
+    let colors=palette(),yaw=-.08, pitch=.44, id=2, model, angle, mount, pose, at=.225, curves;
+    let playing=false, tick=null, frame=0, pointer=null;
+    const fixed=(x,n=3)=>x.toFixed(n);
+    const signed=(x,n=3)=>(x<0?"−":"+")+fixed(abs(x),n);
+    function canvas(element) {
+        const w=element.clientWidth,h=element.clientHeight,d=Math.min(devicePixelRatio||1,2);
+        const width=Math.round(w*d),height=Math.round(h*d);
+        if(element.width!==width||element.height!==height){
+            element.width=width;element.height=height;
+        }
+        const g=element.getContext("2d");
+        g.setTransform(d,0,0,d,0,0);
+        g.clearRect(0,0,w,h);
+        return [g,w,h];
+    }
+    function path(g,pts,color,width=1,dash=[],alpha=1) {
+        if(pts.length<2)return;
+        g.globalAlpha=alpha;g.beginPath();g.moveTo(pts[0][0],pts[0][1]);
+        for(let j=1;j<pts.length;j++)g.lineTo(pts[j][0],pts[j][1]);
+        g.setLineDash(dash);g.strokeStyle=color;g.lineWidth=width;g.stroke();
+        g.globalAlpha=1;g.setLineDash([]);
+    }
+    function point(g,v,r,col,alpha=1){
+        g.beginPath();g.arc(v[0],v[1],r,0,2*pi);g.fillStyle=col;
+        g.globalAlpha=alpha;g.fill();g.globalAlpha=1;
+    }
+    function draw(){
+        const [g,w,h]=canvas(scene);
+        const cx=w*.5,cy=h*.51, scale=Math.min(w,h)*.369;
+        g.lineCap="round"; g.lineJoin="round";
+        function project([x,y,z],factor=1) {
+            const side=x*cos(yaw)-y*sin(yaw),u=x*sin(yaw)+y*cos(yaw);
+            return [cx+scale*factor*side,cy-scale*factor*(u*sin(pitch)+z*cos(pitch)),
+                    factor*(z*sin(pitch)-u*cos(pitch))];
+        }
+        const origin=[cx,cy],top=[0,0,1];
+        const globe=g.createRadialGradient(cx,cy,scale*.2,cx,cy,scale*1.31);
+        globe.addColorStop(0,colors.haze);globe.addColorStop(1,colors.sky);
+        point(g,origin,scale*1.31,globe);
+        function circle(r1,r2,size=1) {
+            const pts=[];
+            for(let i=0;i<=144;i++){
+                const t=i*pi/72;
+                pts.push(project(pair(r1,r2,cos(t),sin(t)),size));
+            }
+            return pts;
+        }
+        const outline=[];
+        for(let i=0;i<=144;i++)outline.push([cx+scale*cos(i*pi/72),cy+scale*sin(i*pi/72)]);
+        path(g,outline,colors.grid,1,[],.72);
+        path(g,circle([1,0,0],[0,1,0]),colors.grid,1,[3,5],.95);
+        for(const a of [0,pi/3,2*pi/3])path(g,circle([cos(a),sin(a),0],top),colors.grid,.7,[2,4],.62);
+        path(g,[project(top,-1.2),project(top,1.22)],colors.white,1.25,[3,5],.8);
+        function arrow(v,extent,col,width=2.2) {
+            const a=project(v,extent),b=project(v,-extent);
+            const tip=Math.atan2(cy-a[1],cx-a[0]);
+            path(g,[b,origin],col,1.45,[5,5],.7);
+            path(g,[origin,a],col,width);
+            const rays=[-.48,.48].map(t=>[a[0]+8*cos(tip+t),a[1]+8*sin(tip+t)]);
+            path(g,[rays[0],a,rays[1]],col,width);
+        }
+        const trail=[],amt=Math.min(at,id===2 ? .082 : .14);
+        for(let i=0;i<=105;i++)trail.push(project(model.pose(at-amt*(1-i/105),mount).normal,1.11));
+        for(let i=0;i<7;i++)path(g,trail.slice(i*15,i*15+16),colors.teal,1.35,[2,4],.04+.045*i);
+        const ring=circle(pose.p,pose.q);
+        g.beginPath();
+        for(const v of ring)g.lineTo(v[0],v[1]);
+        g.fillStyle=colors.trans;g.fill();
+        for(let i=0;i<8;i++)path(g,[origin,ring[i*18]],colors.teal,.7,[],.32);
+        for(let i=1;i<ring.length;i++){
+            const back=ring[i][2]<0;
+            path(g,[ring[i-1],ring[i]],colors.teal,back?1.5:2.65,[],back ? .52 : 1);
+        }
+        for(let j=0;j<144;j+=6)point(g,ring[j],j?1.9:4,j?colors.teal:colors.white,ring[j][2]<0 ? .68 : 1);
+        arrow(pose.y,1.22,colors.amber);
+        arrow(pose.normal,1.11,colors.teal);
+        point(g,origin,5,colors.white);point(g,origin,2.6,colors.sky);
+        const end=project(top,1.22);
+        point(g,end,2.6,colors.white);
+        g.font="12px system-ui";g.fillStyle=colors.white;
+        g.fillText("L",end[0]-16,end[1]+4);
+    }
+    function plot(){
+        const [g,w,h]=canvas(trace);
+        const r=h/2-12, x=t=>28+t*(w-37), y=v=>h/2-r*v;
+        g.font="11px system-ui";g.fillStyle=colors.white;
+        for(const v of [-1,0,1]){
+            path(g,[[x(0),y(v)],[x(1),y(v)]],colors.grid,1,v?[3,4]:[]);
+            g.fillText(["−1","0","+1"][v+1],2,y(v)+4);
+        }
+        const fraction=at===model.count?1:at%1;
+        for(const [k,c] of [["y","amber"],["normal","teal"]]){
+            path(g,curves.map((v,i)=>[x(i/(curves.length-1)),y(v[k][2])]),colors[c],1.9);
+            point(g,[x(fraction),y(pose[k][2])],3.5,colors[c]);
+        }
+        path(g,[[x(fraction),4],[x(fraction),h-4]],colors.white,1.25,[],.86);
+    }
+    function update(){
+        pose=model.pose(at,mount);draw();plot();
+        el("mid").textContent=signed(pose.y[2]);el("normal").textContent=signed(pose.normal[2]);
+        el("clock").textContent=fixed(at,3)+" / "+model.count;
+        el("time").value=Math.round(1000*at);
+        el("time").setAttribute("aria-valuetext",fixed(at,3)+" 周期，共 "+model.count+" 周期");
+    }
+    function setAngle(x,which=""){
+        angle=x;mount=model.settings(x);el("angle").value=x;el("degrees").textContent=fixed(x,4)+"°";
+        el("angle").setAttribute("aria-valuetext",fixed(x,4)+"度");
+        for(const name of ["align","match","perturb"]){
+            el(name).dataset.on=name===which;el(name).setAttribute("aria-pressed",String(name===which));
+        }
+        curves=Array.from({length:401},(_,i)=>model.pose(i/400,mount));
+        el("values").replaceChildren();
+        const report=model.moments(mount),letters=["p","d","f","g","h"],powers=["²","⁴","⁶","⁸","¹⁰"];
+        let first="";
+        report.forEach((v,i)=>{
+            const target=1/(3+2*i), diff=v-target, ok=abs(diff)<1e-9;
+            if(!ok&&!first)first=letters[i];
+            const tr=document.createElement("tr");
+            const row=[letters[i]+" · z"+powers[i],fixed(v,7),fixed(target,7),
+                ok?"≈ 0":(abs(diff)<1e-5?diff.toExponential(1):signed(diff,6))];
+            row.forEach((s,j)=>{
+                const cell=document.createElement("td");
+                cell.textContent=s;
+                if(j===3)cell.className=ok?"ok":"warn";
+                tr.appendChild(cell);
+            });
+            el("values").appendChild(tr);
+        });
+        const base=which==="match",label=id===0?"f 的 16":"g 的 25";
+        el("note").dataset.ok=base;
+        el("note").textContent=base?
+             "这组精确解保留到 "+label+" 个角向分量的内积。再到 "+first+"，竖直矩已经不同。":
+             first?"从 "+first+" 开始，竖直方向与均匀球面有差别。改动安装角没有改变刚体本身的运动。":
+             "竖直矩在显示精度内相符，仍需检查所有方位。";
+        update();
+    }
+    function choose(){
+        id=Number(el("example").value);model=rotor.plan(id);el("time").max=model.count*1000;
+        at=.225;
+        el("advance").textContent=fixed(360/model.count,2)+"°";
+        el("params").textContent="三个主惯量的倒数为 "+model.rates.map(x=>fixed(x,6)).join("、")+
+           "。按角动量大小为 1 的单位，随体周期为 "+fixed(model.T,6)+"，完整记录需要 "+model.count+" 个周期。";
+        setAngle(model.angle,"match");
+    }
+    function pause(){
+        playing=false;tick=null;cancelAnimationFrame(frame);el("play").textContent=at>=model.count?"↻ 重播":"▶ 播放";
+    }
+    function run(now){
+        if(!playing)return;
+        if(tick!==null)at=Math.min(model.count,at+Math.min(90,now-tick)/(id===2?15500:9700));
+        tick=now;update();
+        if(at>=model.count)pause();else frame=requestAnimationFrame(run);
+    }
+    el("play").onclick=()=>{
+        if(playing){pause();return}
+        if(at>=model.count)at=0;
+        playing=true;el("play").textContent="Ⅱ 暂停";frame=requestAnimationFrame(run);
+    };
+    el("start").onclick=()=>{at=0;pause();update()};
+    el("time").oninput=()=>{at=el("time").valueAsNumber/1000;pause();update()};
+    el("example").onchange=()=>{choose();pause()};
+    el("angle").oninput=()=>setAngle(el("angle").valueAsNumber,el("angle").valueAsNumber===0?"align":"");
+    el("match").onclick=()=>setAngle(model.angle,"match");
+    el("align").onclick=()=>setAngle(0,"align");
+    el("perturb").onclick=()=>setAngle(model.angle+1,"perturb");
+    scene.onpointerdown=e=>{
+        scene.setPointerCapture(e.pointerId);
+        pointer=[e.pointerId,e.clientX,e.clientY,yaw,pitch];
+    };
+    scene.onpointermove=e=>{
+        if(pointer&&pointer[0]===e.pointerId){
+            yaw=pointer[3]+.009*(e.clientX-pointer[1]);
+            pitch=Math.max(-1.38,Math.min(1.38,pointer[4]+.008*(e.clientY-pointer[2])));
+            draw();
+        }
+    };
+    scene.onlostpointercapture=()=>{pointer=null};
+    el("camera").onclick=()=>{yaw=-.08;pitch=.44;draw()};
+    document.addEventListener("visibilitychange",()=>{if(document.hidden)pause()});
+    matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>{colors=palette();update()});
+    choose();
+    new ResizeObserver(()=>{draw();plot()}).observe(scene);
+})();
+</script>
+</body>
+</html>

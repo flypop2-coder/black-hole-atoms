@@ -12,9 +12,9 @@
 
 ```math
 \begin{aligned}
-r_d&=2\left[1+\cos\left(\tfrac23\arccos(-d\chi)\right)\right],\\
+r_d&=2\left[1+\cos\left(\tfrac23\arccos(-d\chi)\right)\right],\\[2pt]
 \Omega_d&=\frac{d}{r_d^{3/2}+d\chi}
-=\frac{2d}{\sqrt{r_d}(r_d+3)},\\
+=\frac{2d}{\sqrt{r_d}(r_d+3)},\\[2pt]
 \Omega_H&=\frac{\chi}{2(1+\sqrt{1-\chi^2})}.
 \end{aligned}
 ```

@@ -19,7 +19,7 @@
 
 ```math
 \begin{aligned}
-ds^2/r_g^2&=-\alpha^2 dt^2+S(d\varphi-\omega_d dt)^2,\\
+ds^2/r_g^2&=-\alpha^2 dt^2+S(d\varphi-\omega_d dt)^2,\\[2pt]
 S&=x^2+\chi^2+2\chi^2/x,\quad
 \alpha=\sqrt{(x^2-2x+\chi^2)/S},\quad
 \omega_d=\frac{2\chi}{x S}.
@@ -85,7 +85,7 @@ U_m^2=(1-\beta^2)\left[\frac{(m+1/2)^2}{\beta^2}-\frac14\right].
 
 ```math
 \begin{aligned}
-u_{\rm opt}^2&=(1-\beta^2)(m^2/\beta^2-1),\\
+u_{\rm opt}^2&=(1-\beta^2)(m^2/\beta^2-1),\\[2pt]
 \delta_{\max}&=\frac{\beta(1-\beta^2)}
 {m+\sqrt{m^2-\beta^2(1-\beta^2)}} .
 \end{aligned}

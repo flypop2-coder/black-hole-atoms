@@ -83,7 +83,7 @@ E_f=2h(7-h)+[2+K-27t+3tK]D+(21+t)B .
 
 ```math
 \begin{aligned}
-v_s&=(h(5-h),D,KD,tKD,B,t^2B,KP),\\
+v_s&=(h(5-h),D,KD,tKD,B,t^2B,KP),\\[2pt]
 v_f&=(h(7-h),D,KD,tD,tKD,B,tB).
 \end{aligned}
 ```

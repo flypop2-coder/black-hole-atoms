@@ -13,11 +13,27 @@ python3 verify.py
 python3 verify.py --web
 ```
 
-- 本专题的 [45 个测试](test_bridge.py)还可以用 `python3 bridge/test_bridge.py` 单独运行。它们覆盖光轨道的极限、旋转环、两极、方向矩、占用、核素、离子、热化学和场的反例。
+- 本专题的 [51 个测试](test_bridge.py)还可以用 `python3 bridge/test_bridge.py` 单独运行。它们覆盖光轨道的极限、旋转环、两极、方向矩、占用、核素、离子、热化学和场的反例。
 - `python3 bridge/certificate.py` 用整数核对[给定的非负组合和反例向量](cone.json)。这证明选定的函数族中哪些排布被其它条件强制确定。**它不访问 NIST**，不能独立证明观测标签正确。
 - `python3 bridge/mass.py` 用[向外包住表列值和一份表列不确定度的区间](enclosures.csv)检验精确上下界。两端的整数要除以 100000 才得到以 u 为单位的数值。与质量数 A 区分。
 - `python3 bridge/build.py --check` 从各张表重新拼出 [文字表](catalogue.md)与[单文件实验](index.html)。`node bridge/check.mjs python3` 另用两种算法逐格核对 13,001 个滑块位置、每档 250 条，共 3,250,250 个分类结果。滑块只展示固定 b 的一段，覆盖全部连续参数的证明见[区间法](masses.md)。
 - 浏览器可直接在解压后打开 `bridge/index.html`。生成源为 [page.html](page.html) 和 [solver.js](solver.js)。`page.html` 内尚未填入数据。
+
+## 三轴刚体的独立验证
+
+[薄环自由翻转](tumble.md)的检验分四步。前三条已经随 `verify.py --web` 一起运行。最后一条是可选的第二种积分方法，使用下文的 NumPy 和 SciPy 环境。
+
+```sh
+python3 bridge/tumble.py
+python3 bridge/attitude.py
+node bridge/track.mjs python3
+.venv/bin/python bridge/harmonics.py
+```
+
+1. [tumble.py](tumble.py) 使用[整数外包算法](../cluster/enclose.py)检验三个小区间内的根和下一项失败的界，不使用浮点优化结果作证明。
+2. [attitude.py](attitude.py) 对三组刚体直接求解姿态四元数。每例步数加倍，检查方位闭合、能量和角矩的误差。
+3. [track.mjs](track.mjs) 从[离线页](tumble.html)中取出计算函数，与第二步的姿态在 803 个时刻逐一对比，还测试偏角与安装方向。浏览器可直接打开 `tumble.html`，无网络依赖。
+4. [harmonics.py](harmonics.py) 改用三阶旋转矩阵的九个分量，另用 DOP853 推进。每周期取 768 个时刻，对真实轨迹上的环点直接计算复球谐函数和内积矩阵。
 
 ## 从公开资料重新计算
 
