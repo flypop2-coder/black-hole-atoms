@@ -1,0 +1,341 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 (code) / CC-BY-4.0 (original text) -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>一条质量规律能认出哪些元素 · 黑洞与终局物质</title>
+<style>
+:root{--bg:#f6f6ef;--paper:#fffefa;--ink:#172f38;--line:#d2dcd9;--sub:#52676a;--accent:#096b65;
+--hit:#d6f0e4;--hit-t:#075747;--miss:#fee4cf;--miss-t:#8b370c;--faint:#edf0f3;--faint-t:#4c5b6a;
+--edge:#ebe4fc;--edge-t:#563d89;--quiet:#eaf4f0}
+@media(prefers-color-scheme:dark){:root{--bg:#101c20;--paper:#192a30;--ink:#e8f3f1;--line:#42575a;--sub:#b2c4c7;--accent:#85dfd6;
+--hit:#174b40;--hit-t:#b6f8dd;--miss:#61381e;--miss-t:#ffdcc2;--faint:#293744;--faint-t:#b5c6d6;--edge:#43325d;--edge-t:#eadfff;--quiet:#193b3c}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;margin:0}
+main{max-width:1190px;margin:auto;padding:22px 24px 36px}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.28;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(25px,3vw,39px);margin:17px 0 8px}h2{font-size:21px}h3{font-size:16px}
+nav,.row,.legend,.links,.presets{display:flex;align-items:center;gap:9px 14px;flex-wrap:wrap}
+nav,.spread{justify-content:space-between}
+.brand{font-weight:650;color:var(--accent);letter-spacing:.07em}
+a{color:var(--accent);text-underline-offset:3px}
+.topline{max-width:880px;color:var(--sub)}
+button,select,input{font:inherit;min-width:0;color:inherit}
+button,select{background:var(--paper);border:1px solid var(--line);cursor:pointer;padding:6px 11px;border-radius:9px}
+button:hover,select:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+select{max-width:100%}
+input[type="range"]{accent-color:var(--accent);width:100%;margin:0;min-height:32px;cursor:pointer}
+small,.fine,.links,.legend,.ends{font-size:13px;color:var(--sub)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:20px}
+.controls{margin:20px 0 14px;display:grid;grid-template-columns:1.5fr 1fr;gap:30px;align-items:center}
+.scale{color:var(--accent);font-size:22px;font-weight:680}
+.ends{display:flex;justify-content:space-between;margin-top:-7px}
+.presets{gap:7px;margin-top:10px}
+.presets button,.shortcuts button{font-size:13px;padding:6px 10px}
+.presets button[aria-pressed=true],.shortcuts button[aria-pressed=true]{background:var(--quiet);border-color:var(--accent);color:var(--accent);font-weight:650}
+.numbers{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+strong.value{font-size:clamp(27px,3.1vw,42px);font-weight:650;color:var(--accent);line-height:1.26}
+.stat{display:flex;flex-direction:column;gap:6px}
+.stem{background:var(--faint);height:8px;border-radius:4px;overflow:hidden}
+.stem span{display:block;background:var(--accent);height:100%}
+#boundnote{grid-column:1/-1}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(294px,32%);gap:14px;align-items:start}
+.layout>*{min-width:0}
+.map{padding:16px}
+.legend{gap:6px 16px;margin-top:15px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:20px;height:20px;border-radius:5px;text-align:center;font-weight:700;font-style:normal}
+#ptable{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px;margin-top:16px}
+.tile{grid-column:var(--c);grid-row:var(--r);line-height:1.13;padding:3px 1px;border:1px solid transparent;
+border-radius:6px;min-height:44px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px}
+.tile b{font-weight:650;font-size:15px}
+.tile .tag{font-size:10px;display:flex;justify-content:space-between;width:100%;padding:0;gap:1px}
+.tile[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--paper)}
+.tile:focus-visible{outline:3px dashed var(--ink);outline-offset:1px}
+.yes{background:var(--hit);color:var(--hit-t)}
+.no{background:var(--miss);color:var(--miss-t)}
+.edge{background:var(--edge);color:var(--edge-t)}
+.empty{background:var(--faint);color:var(--faint-t)}
+.tile[data-line="8"]{margin-top:10px}
+.gap{grid-column:3;grid-row:var(--r);font-size:10px;line-height:1.15;text-align:center;align-self:center;color:var(--sub)}
+.foot{border-top:1px solid var(--line);margin-top:16px;padding-top:13px}
+.pick{margin-bottom:13px}
+.shortcuts{gap:6px}
+.identity{display:flex;gap:12px;align-items:center}
+.idmark{min-width:65px;min-height:65px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:650;line-height:1.1;border-radius:13px}
+.idmark b{font-size:26px}.idmark span{font-size:13px}
+#ions{width:100%;border-collapse:collapse;font-size:14px;text-align:right;line-height:1.45}
+#ions td,#ions th{padding:6px 3px;border-bottom:1px solid var(--line)}
+#ions th{font-weight:550;color:var(--sub)}
+#ions td:first-child,#ions th:first-child{text-align:left}
+#ions .pill{padding:1px 5px;border-radius:4px;white-space:nowrap}
+#ions[hidden]{display:none}
+.state{font-size:18px;font-weight:600;margin:4px 0;overflow-wrap:anywhere}
+aside .fine{margin-top:6px}aside .links{margin-top:10px}
+section.tail{margin-top:14px}
+summary{cursor:pointer;font-weight:650;color:var(--accent)}
+details[open] summary{margin-bottom:12px}
+details p{margin-top:10px;max-width:960px}
+#spins{display:grid;grid-template-columns:1fr 1fr;gap:14px 36px;align-items:center}
+.rot{display:grid;grid-template-columns:1fr auto;gap:6px 8px}
+.rot output{font-weight:650}
+footer{margin-top:20px;display:grid;gap:8px}
+noscript{display:block;padding:1em}
+@media(max-width:1130px){.layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:24px}aside .foot{margin:0;padding:0;border:none}}
+@media(max-width:740px){main{padding:13px 12px 25px}.panel{padding:14px}.controls,#spins{grid-template-columns:1fr;gap:14px}.panel.map{padding:12px}
+aside{display:block}aside .foot{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.tile{grid-column:auto;grid-row:auto}
+#ptable{grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px}.gap{display:none}.tile[data-line="8"]{margin:0}.tile .tag{font-size:11px}
+aside{grid-row:1}.map{grid-row:2}.tile{min-height:48px}nav{gap:4px}.links{gap:6px 12px}.presets button,.shortcuts button,select{min-height:44px}
+input[type=range]{min-height:44px}h1{margin-top:12px}.controls{margin-top:14px}
+}
+@media(pointer:coarse) and (min-width:741px) and (max-width:1230px){#ptable{grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px}.tile{grid-column:auto;grid-row:auto}.tile[data-line="8"]{margin:0}.gap{display:none}}
+@media(pointer:coarse){.presets button,.shortcuts button,select{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<nav><span class="brand">黑洞与终局物质　/　同位素对照</span>
+<div class="links"><a href="../elements/index.html">成键实验</a><a href="catalogue.md">118 行文字表</a><a href="masses.md">上限证明</a></div></nav>
+<h1>同一条质量规律，能认出哪些元素？</h1>
+<p class="topline">假设一个上代黑洞对应一个完整单元。给所有单元同一把换算尺，用原子质量反推序号。换一个系数，观察氧、金和锡能否同时落在正确的位置。</p>
+<noscript>此实验需开启 JavaScript。<a href="catalogue.md">阅读静态对照表</a></noscript>
+<section class="controls panel" aria-label="共同质量换算">
+<div>
+<label class="row spread" for="k"><strong>共同系数 k</strong><output id="kv" class="scale" for="k">0.16000</output></label>
+<input type="range" id="k" min="14000" max="27000" step="1" value="16000" aria-label="共同换算系数 k">
+<div class="ends"><span>0.14000</span><span>固定 b = 0.125</span><span>0.27000</span></div>
+<div class="presets" id="presets">
+<button type="button" data-k="16000">金-197</button><button type="button" data-k="25000">氧-16</button>
+<button type="button" data-k="19591">核素最多</button><button type="button" data-k="19502">元素最多</button>
+</div>
+</div>
+<div class="numbers" aria-live="polite">
+<div class="stat"><span>相符的稳定核素</span><div><strong class="value" id="matched">—</strong> / 250</div><div class="stem"><span id="bar1"></span></div></div>
+<div class="stat"><span>至少相符一次的元素</span><div><strong class="value" id="labels">—</strong> / 80</div><div class="stem"><span id="bar2"></span></div></div>
+<p id="boundnote" class="fine"></p>
+</div>
+</section>
+<div class="row spread pick">
+<div class="row"><label for="picker">查看元素</label><select id="picker"></select></div>
+<div id="shortcuts" class="shortcuts row">
+<button data-z="6">碳</button><button data-z="8">氧</button><button data-z="50">锡</button>
+<button data-z="58">铈</button><button data-z="79">金</button><button data-z="110">Ds</button></div>
+</div>
+<div class="layout">
+<section class="map panel" aria-labelledby="maphead">
+<div class="row spread"><h2 id="maphead">118 个元素</h2>
+<select id="mode" aria-label="主表着色方式"><option value="mass">质量反推序号</option><option value="config">中性组态的依据</option></select></div>
+<div id="legend" class="legend"></div>
+<div id="ptable" role="group" aria-label="选择元素"></div>
+<p class="foot fine" id="mapnote"></p>
+</section>
+<aside id="focus" class="panel" aria-live="polite" aria-label="所选元素">
+<div>
+<div class="identity"><div id="marker" class="idmark"><span id="num"></span><b id="symbol"></b></div>
+<div><h2 id="name"></h2><div id="caption" class="fine"></div></div></div>
+<table id="ions"><thead><tr><th>质量数 A</th><th>反推序号</th><th>核对</th></tr></thead><tbody id="samples"></tbody></table>
+<p id="massnote" class="fine"></p><p id="paired" class="fine"></p>
+</div>
+<div class="foot">
+<h3>给定序号，再求中性占用</h3>
+<p class="state" id="config"></p>
+<p id="basis" class="fine"></p><p class="fine" id="original"></p><p class="fine" id="removed"></p>
+<div class="links"><a href="exceptions.md">26 项约束</a><a href="isobars.md">核模型对照</a></div>
+</div>
+</aside>
+</div>
+<section class="tail panel">
+<details id="ring"><summary>把环的转数当成序号，会发生什么？</summary>
+<div id="spins"><div><label class="row spread" for="chi">黑洞自旋 χ <output id="chival" for="chi"></output></label>
+<input id="chi" aria-label="黑洞无量纲自旋" type="range" min="0" max="0.9995" step="any" value="0.9">
+<div class="row"><button id="use-spin"></button><button id="base-spin">χ = 0.9</button></div></div>
+<div class="rot" aria-live="polite">
+<span>光顺行一圈时，图样转过</span><output id="fixed"></output>
+<span>光逆行一圈时，图样转过</span><output id="reverse"></output>
+<span>顺行光追上图样时，它已转过</span><output id="tracking"></output>
+<span>同步场在标记上的相位变化</span><output id="phase"></output>
+</div></div>
+<p class="fine" id="window"></p>
+<p class="fine">本小节使用自由圆形光轨道，独立于上方的质量测试。即使追及圈数恰为序号，同步标记仍未读到相位变化。<a href="rings.md">推导</a> · <a href="selection.md">改为由能量选择</a></p>
+</details></section>
+<section class="tail panel">
+<details><summary>数据、边界与假设</summary>
+<p>用中性原子质量的数值 x（单位 u），取 √(k x² + b) 的最近整数。这里调整 k，固定 b 为 1/8。输入是现实质量。选择“核素最多”和“元素最多”使用两个分别达到上限的例子。它们的上限对更宽的参数范围也成立。</p>
+<p>用 AME2026 与 NUBASE2026 配对，只统计半衰期栏标为 stbl 的基态。将质量加减一份所列不确定度，向外取整到 0.00001 u。只有整个区间都落在正确序号才计分。若碰到边界，列出可能的序号范围。</p>
+<p>中性电子占用的系数看过前 108 个 NIST 主组态，属于拟合。最后 10 项单列。把质量和占用同时放在这里，是为了分别检验两种方向的推理。没有观测把任一核素追溯到一个具体黑洞。</p>
+<div class="links foot"><a href="reproduce.md">数据与复算</a><a href="mass-atlas.csv">宽口径质量表</a><a href="neutral.csv">组态和反例</a><a href="README.md">研究结论</a></div>
+</details></section>
+<footer class="fine">flypop2-coder · 黑洞与终局物质　/　原子质量取自 AME2026，稳定标记取自 NUBASE2026，组态对照为 NIST ASD。页面自带所需数据，可离线计算。</footer>
+</main>
+<script id="data" type="application/json">[{"z":1,"s":"H","zh":"氢","period":1,"x":1,"y":1,"c":"1s¹","old":"1s¹","gap":"","alt":"","kind":"fixed","term":"2S 1/2","m":[[1,100782,100783],[2,201410,201411]],"at16":["1","2","3"],"estimate":[],"paired":["1","2"],"rotor":["1","2"],"u":["0.353553391","1.457737974"],"spin":"0.44854570111226"},{"z":2,"s":"He","zh":"氦","period":1,"x":18,"y":1,"c":"1s²","old":"1s²","gap":"","alt":"","kind":"fixed","term":"1S 0","m":[[3,301602,301603],[4,400260,400261]],"at16":["4","5","6"],"estimate":[],"paired":["4"],"rotor":["4"],"u":["1.457737974","2.474873734"],"spin":"0.63062198253075"},{"z":3,"s":"Li","zh":"锂","period":2,"x":1,"y":2,"c":"[He] 2s¹","old":"[He] 2s¹","gap":"","alt":"","kind":"fixed","term":"2S 1/2","m":[[6,601512,601513],[7,701600,701601]],"at16":["7","8"],"estimate":[],"paired":["6","7"],"rotor":["6","7"],"u":["2.474873734","3.482097069"],"spin":"0.72826589197365"},{"z":4,"s":"Be","zh":"铍","period":2,"x":2,"y":2,"c":"[He] 2s²","old":"[He] 2s²","gap":"","alt":"","kind":"fixed","term":"1S 0","m":[[9,901218,901219]],"at16":["9","10","11"],"estimate":[],"paired":["9"],"rotor":["9"],"u":["3.482097069","4.486089611"],"spin":"0.78863561727697"},{"z":5,"s":"B","zh":"硼","period":2,"x":13,"y":2,"c":"[He] 2s² 2p¹","old":"[He] 2s² 2p¹","gap":"","alt":"","kind":"fixed","term":"2P° 1/2","m":[[10,1001293,1001294],[11,1100930,1100931]],"at16":["12","13"],"estimate":[],"paired":["11"],"rotor":["11"],"u":["4.486089611","5.488624600"],"spin":"0.82934661759517"},{"z":6,"s":"C","zh":"碳","period":2,"x":14,"y":2,"c":"[He] 2s² 2p²","old":"[He] 2s² 2p²","gap":"","alt":"","kind":"fixed","term":"3P 0","m":[[12,1200000,1200000],[13,1300335,1300336]],"at16":["14","15","16"],"estimate":[],"paired":["12","13"],"rotor":["12","13"],"u":["5.488624600","6.490377493"],"spin":"0.85846495908364"},{"z":7,"s":"N","zh":"氮","period":2,"x":15,"y":2,"c":"[He] 2s² 2p³","old":"[He] 2s² 2p³","gap":"","alt":"","kind":"fixed","term":"4S° 3/2","m":[[14,1400307,1400308],[15,1500010,1500011]],"at16":["17","18"],"estimate":[],"paired":["15"],"rotor":["15"],"u":["6.490377493","7.491662032"],"spin":"0.88019993053796"},{"z":8,"s":"O","zh":"氧","period":2,"x":16,"y":2,"c":"[He] 2s² 2p⁴","old":"[He] 2s² 2p⁴","gap":"","alt":"","kind":"fixed","term":"3P 2","m":[[16,1599491,1599492],[17,1699913,1699914],[18,1799915,1799916]],"at16":["19","20","21"],"estimate":[],"paired":["16","17","18"],"rotor":["16","17","18"],"u":["7.491662032","8.492643876"],"spin":"0.89695898254757"},{"z":9,"s":"F","zh":"氟","period":2,"x":17,"y":2,"c":"[He] 2s² 2p⁵","old":"[He] 2s² 2p⁵","gap":"","alt":"","kind":"fixed","term":"2P° 3/2","m":[[19,1899840,1899841]],"at16":["22","23"],"estimate":[],"paired":["19"],"rotor":["19"],"u":["8.492643876","9.493418773"],"spin":"0.91021601529637"},{"z":10,"s":"Ne","zh":"氖","period":2,"x":18,"y":2,"c":"[He] 2s² 2p⁶","old":"[He] 2s² 2p⁶","gap":"","alt":"","kind":"fixed","term":"1S 0","m":[[20,1999244,1999245],[21,2099384,2099385],[22,2199138,2199139]],"at16":["24","25","26"],"estimate":[],"paired":["20","21","22"],"rotor":["20","21","22"],"u":["9.493418773","10.494045931"],"spin":"0.92092219687895"},{"z":11,"s":"Na","zh":"钠","period":3,"x":1,"y":3,"c":"[Ne] 3s¹","old":"[Ne] 3s¹","gap":"","alt":"","kind":"fixed","term":"2S 1/2","m":[[23,2298976,2298977]],"at16":["27","28"],"estimate":[],"paired":["23"],"rotor":["23"],"u":["10.494045931","11.494563933"],"spin":"0.92971771522491"},{"z":12,"s":"Mg","zh":"镁","period":3,"x":2,"y":3,"c":"[Ne] 3s²","old":"[Ne] 3s²","gap":"","alt":"","kind":"fixed","term":"1S 0","m":[[24,2398504,2398505],[25,2498583,2498584],[26,2598259,2598260]],"at16":["29","30","31"],"estimate":[],"paired":["24","25","26"],"rotor":["24","25","26"],"u":["11.494563933","12.494999000"],"spin":"0.93704852264081"},{"z":13,"s":"Al","zh":"铝","period":3,"x":13,"y":3,"c":"[Ne] 3s² 3p¹","old":"[Ne] 3s² 3p¹","gap":"","alt":"","kind":"fixed","term":"2P° 1/2","m":[[27,2698153,2698154]],"at16":["32","33"],"estimate":[],"paired":["27"],"rotor":["27"],"u":["12.494999000","13.495369576"],"spin":"0.94323429931782"},{"z":14,"s":"Si","zh":"硅","period":3,"x":14,"y":3,"c":"[Ne] 3s² 3p²","old":"[Ne] 3s² 3p²","gap":"","alt":"","kind":"fixed","term":"3P 0","m":[[28,2797692,2797693],[29,2897649,2897650],[30,2997377,2997378]],"at16":["34","35","36"],"estimate":[],"paired":["28","29","30"],"rotor":["28","29","30"],"u":["13.495369576","14.495689014"],"spin":"0.94850983813184"},{"z":15,"s":"P","zh":"磷","period":3,"x":15,"y":3,"c":"[Ne] 3s² 3p³","old":"[Ne] 3s² 3p³","gap":"","alt":"","kind":"fixed","term":"4S° 3/2","m":[[31,3097376,3097377]],"at16":["37","38"],"estimate":[],"paired":["31"],"rotor":["31"],"u":["14.495689014","15.495967217"],"spin":"0.95305121613378"},{"z":16,"s":"S","zh":"硫","period":3,"x":16,"y":3,"c":"[Ne] 3s² 3p⁴","old":"[Ne] 3s² 3p⁴","gap":"","alt":"","kind":"fixed","term":"3P 2","m":[[32,3197207,3197208],[33,3297145,3297146],[34,3396786,3396787],[36,3596708,3596709]],"at16":["39","40","41"],"estimate":[],"paired":["34","36"],"rotor":["34","36"],"u":["15.495967217","16.496211686"],"spin":"0.95699288806340"},{"z":17,"s":"Cl","zh":"氯","period":3,"x":17,"y":3,"c":"[Ne] 3s² 3p⁵","old":"[Ne] 3s² 3p⁵","gap":"","alt":"","kind":"fixed","term":"2P° 3/2","m":[[35,3496885,3496886],[37,3696590,3696591]],"at16":["42","43"],"estimate":[],"paired":["37"],"rotor":["37"],"u":["16.496211686","17.496428207"],"spin":"0.96043916636743"},{"z":18,"s":"Ar","zh":"氩","period":3,"x":18,"y":3,"c":"[Ne] 3s² 3p⁶","old":"[Ne] 3s² 3p⁶","gap":"","alt":"","kind":"fixed","term":"1S 0","m":[[36,3596754,3596755],[38,3796273,3796274],[40,3996238,3996239]],"at16":["44","45","46"],"estimate":[],"paired":["38","40"],"rotor":["38","40"],"u":["17.496428207","18.496621313"],"spin":"0.96347212115275"},{"z":19,"s":"K","zh":"钾","period":4,"x":1,"y":4,"c":"[Ar] 4s¹","old":"[Ar] 4s¹","gap":"6","alt":"","kind":"implied","term":"2S 1/2","m":[[39,3896370,3896371],[41,4096182,4096183]],"at16":["47","48"],"estimate":[],"paired":["41"],"rotor":["41"],"u":["18.496621313","19.496794608"],"spin":"0.96615713434702"},{"z":20,"s":"Ca","zh":"钙","period":4,"x":2,"y":4,"c":"[Ar] 4s²","old":"[Ar] 4s²","gap":"12","alt":"","kind":"implied","term":"1S 0","m":[[40,3996259,3996260],[42,4195861,4195862],[43,4295876,4295877],[44,4395548,4395549],[46,4595368,4595369]],"at16":["49","50","51"],"estimate":[],"paired":["42","43","44"],"rotor":["42","43","44"],"u":["19.496794608","20.496950993"],"spin":"0.96854687967413"},{"z":21,"s":"Sc","zh":"钪","period":4,"x":3,"y":4,"c":"[Ar] 3d¹ 4s²","old":"[Ar] 3d¹ 4s²","gap":"10","alt":"","kind":"implied","term":"2D 3/2","m":[[45,4495590,4495591]],"at16":["52","53"],"estimate":[],"paired":["45"],"rotor":["45"],"u":["20.496950993","21.497092827"],"spin":"0.97068422356651"},{"z":22,"s":"Ti","zh":"钛","period":4,"x":4,"y":4,"c":"[Ar] 3d² 4s²","old":"[Ar] 3d² 4s²","gap":"6","alt":"","kind":"implied","term":"3F 2","m":[[46,4595262,4595263],[47,4695175,4695176],[48,4794794,4794795],[49,4894786,4894787],[50,4994478,4994479]],"at16":["54","55","56"],"estimate":[],"paired":["46","47","48","49","50"],"rotor":["46","47","48","49","50"],"u":["21.497092827","22.497222051"],"spin":"0.97260437219927"},{"z":23,"s":"V","zh":"钒","period":4,"x":5,"y":4,"c":"[Ar] 3d³ 4s²","old":"[Ar] 3d³ 4s²","gap":"2","alt":"[Ar] 3d⁴ 4s¹","kind":"necessary","term":"4F 3/2","m":[[51,5094395,5094396]],"at16":["57","58"],"estimate":[],"paired":["51"],"rotor":["51"],"u":["22.497222051","23.497340275"],"spin":"0.97433648272524"},{"z":24,"s":"Cr","zh":"铬","period":4,"x":6,"y":4,"c":"[Ar] 3d⁵ 4s¹","old":"[Ar] 3d⁵ 4s¹","gap":"2","alt":"[Ar] 3d⁴ 4s²","kind":"necessary","term":"7S 3","m":[[50,4994604,4994605],[52,5194050,5194051],[53,5294064,5294065],[54,5393887,5393888]],"at16":["59","60","61"],"estimate":[],"paired":["52","53","54"],"rotor":["52","53","54"],"u":["23.497340275","24.497448847"],"spin":"0.97590488774333"},{"z":25,"s":"Mn","zh":"锰","period":4,"x":7,"y":4,"c":"[Ar] 3d⁵ 4s²","old":"[Ar] 3d⁵ 4s²","gap":"14","alt":"","kind":"implied","term":"6S 5/2","m":[[55,5493804,5493805]],"at16":["62","63"],"estimate":[],"paired":["55"],"rotor":["55"],"u":["24.497448847","25.497548902"],"spin":"0.97733003660306"},{"z":26,"s":"Fe","zh":"铁","period":4,"x":8,"y":4,"c":"[Ar] 3d⁶ 4s²","old":"[Ar] 3d⁶ 4s²","gap":"10","alt":"","kind":"implied","term":"5D 4","m":[[54,5393960,5393961],[56,5593493,5593494],[57,5693539,5693540],[58,5793327,5793328]],"at16":["64","65","66"],"estimate":[],"paired":["56","57","58"],"rotor":["56","57","58"],"u":["25.497548902","26.497641404"],"spin":"0.97862922669822"},{"z":27,"s":"Co","zh":"钴","period":4,"x":9,"y":4,"c":"[Ar] 3d⁷ 4s²","old":"[Ar] 3d⁷ 4s²","gap":"6","alt":"","kind":"implied","term":"4F 9/2","m":[[59,5893319,5893320]],"at16":["67","68"],"estimate":[],"paired":["59"],"rotor":["59"],"u":["26.497641404","27.497727179"],"spin":"0.97981717714435"},{"z":28,"s":"Ni","zh":"镍","period":4,"x":10,"y":4,"c":"[Ar] 3d⁸ 4s²","old":"[Ar] 3d⁸ 4s²","gap":"2","alt":"[Ar] 3d⁹ 4s¹","kind":"necessary","term":"3F 4","m":[[58,5793534,5793535],[60,5993078,5993079],[61,6093105,6093106],[62,6192834,6192835],[64,6392796,6392797]],"at16":["69","70","71"],"estimate":[],"paired":["60","62","64"],"rotor":["60","62","64"],"u":["27.497727179","28.497806933"],"spin":"0.98090648286228"},{"z":29,"s":"Cu","zh":"铜","period":4,"x":11,"y":4,"c":"[Ar] 3d¹⁰ 4s¹","old":"[Ar] 3d¹⁰ 4s¹","gap":"2","alt":"[Ar] 3d⁹ 4s²","kind":"necessary","term":"2S 1/2","m":[[63,6292959,6292960],[65,6492778,6492780]],"at16":["72","73"],"estimate":[],"paired":["65"],"rotor":["65"],"u":["28.497806933","29.497881280"],"spin":"0.98190797699588"},{"z":30,"s":"Zn","zh":"锌","period":4,"x":12,"y":4,"c":"[Ar] 3d¹⁰ 4s²","old":"[Ar] 3d¹⁰ 4s²","gap":"72","alt":"","kind":"implied","term":"1S 0","m":[[64,6392914,6392915],[66,6592603,6592604],[67,6692712,6692713],[68,6792484,6792485],[70,6992531,6992533]],"at16":["74","75","76"],"estimate":[],"paired":["66","67","68"],"rotor":["66","67","68"],"u":["29.497881280","30.497950751"],"spin":"0.98283102240847"},{"z":31,"s":"Ga","zh":"镓","period":4,"x":13,"y":4,"c":"[Ar] 3d¹⁰ 4s² 4p¹","old":"[Ar] 3d¹⁰ 4s² 4p¹","gap":"78","alt":"","kind":"implied","term":"2P° 1/2","m":[[69,6892557,6892558],[71,7092470,7092471]],"at16":["77","78"],"estimate":[],"paired":["69"],"rotor":["69"],"u":["30.497950751","31.498015811"],"spin":"0.98368374782751"},{"z":32,"s":"Ge","zh":"锗","period":4,"x":14,"y":4,"c":"[Ar] 3d¹⁰ 4s² 4p²","old":"[Ar] 3d¹⁰ 4s² 4p²","gap":"84","alt":"","kind":"implied","term":"3P 0","m":[[70,6992424,6992425],[72,7192207,7192208],[73,7292345,7292346],[74,7392117,7392118]],"at16":["79","80","81"],"estimate":[],"paired":["70","72","73","74"],"rotor":["70","72","73","74"],"u":["31.498015811","32.498076866"],"spin":"0.98447324043663"},{"z":33,"s":"As","zh":"砷","period":4,"x":15,"y":4,"c":"[Ar] 3d¹⁰ 4s² 4p³","old":"[Ar] 3d¹⁰ 4s² 4p³","gap":"90","alt":"","kind":"implied","term":"4S° 3/2","m":[[75,7492159,7492160]],"at16":["82","83"],"estimate":[],"paired":["75"],"rotor":["75"],"u":["32.498076866","33.498134276"],"spin":"0.98520570393758"},{"z":34,"s":"Se","zh":"硒","period":4,"x":16,"y":4,"c":"[Ar] 3d¹⁰ 4s² 4p⁴","old":"[Ar] 3d¹⁰ 4s² 4p⁴","gap":"96","alt":"","kind":"implied","term":"3P 2","m":[[74,7392247,7392248],[76,7591921,7591922],[77,7691991,7691992],[78,7791730,7791731],[80,7991652,7991653]],"at16":["84","85","86"],"estimate":[],"paired":["76","77","78"],"rotor":["76","77","78"],"u":["33.498134276","34.498188358"],"spin":"0.98588658904019"},{"z":35,"s":"Br","zh":"溴","period":4,"x":17,"y":4,"c":"[Ar] 3d¹⁰ 4s² 4p⁵","old":"[Ar] 3d¹⁰ 4s² 4p⁵","gap":"102","alt":"","kind":"implied","term":"2P° 3/2","m":[[79,7891833,7891834],[81,8091628,8091629]],"at16":["87","88"],"estimate":[],"paired":["79"],"rotor":["79"],"u":["34.498188358","35.498239393"],"spin":"0.98652070178858"},{"z":36,"s":"Kr","zh":"氪","period":4,"x":18,"y":4,"c":"[Ar] 3d¹⁰ 4s² 4p⁶","old":"[Ar] 3d¹⁰ 4s² 4p⁶","gap":"","alt":"","kind":"fixed","term":"1S 0","m":[[80,7991637,7991638],[82,8191348,8191349],[83,8291412,8291413],[84,8391149,8391150],[86,8591061,8591062]],"at16":["89","90","91"],"estimate":[],"paired":["80","82","84"],"rotor":["80","82","83","84"],"u":["35.498239393","36.498287631"],"spin":"0.98711229395908"},{"z":37,"s":"Rb","zh":"铷","period":5,"x":1,"y":5,"c":"[Kr] 5s¹","old":"[Kr] 5s¹","gap":"6","alt":"","kind":"implied","term":"2S 1/2","m":[[85,8491178,8491179]],"at16":["92","93"],"estimate":[],"paired":["85"],"rotor":["85"],"u":["36.498287631","37.498333296"],"spin":"0.98766513886934"},{"z":38,"s":"Sr","zh":"锶","period":5,"x":2,"y":5,"c":"[Kr] 5s²","old":"[Kr] 5s²","gap":"12","alt":"","kind":"implied","term":"1S 0","m":[[84,8391341,8391342],[86,8590926,8590927],[87,8690887,8690888],[88,8790561,8790562]],"at16":["94","95","96"],"estimate":[],"paired":["86","87","88"],"rotor":["86","87","88"],"u":["37.498333296","38.498376589"],"spin":"0.98818259525009"},{"z":39,"s":"Y","zh":"钇","period":5,"x":3,"y":5,"c":"[Kr] 4d¹ 5s²","old":"[Kr] 4d¹ 5s²","gap":"13","alt":"","kind":"implied","term":"2D 3/2","m":[[89,8890583,8890584]],"at16":["97","98"],"estimate":[],"paired":["89"],"rotor":["89"],"u":["38.498376589","39.498417690"],"spin":"0.98866766129688"},{"z":40,"s":"Zr","zh":"锆","period":5,"x":4,"y":5,"c":"[Kr] 4d² 5s²","old":"[Kr] 4d² 5s²","gap":"6","alt":"","kind":"implied","term":"3F 2","m":[[90,8990469,8990470],[91,9090564,9090565],[92,9190503,9190504],[94,9390631,9390632]],"at16":["99","100","101"],"estimate":[],"paired":["90","91","92","94"],"rotor":["90","91","92","94"],"u":["39.498417690","40.498456761"],"spin":"0.98912302060324"},{"z":41,"s":"Nb","zh":"铌","period":5,"x":5,"y":5,"c":"[Kr] 4d⁴ 5s¹","old":"[Kr] 4d³ 5s²","gap":"1","alt":"[Kr] 4d³ 5s²","kind":"necessary","term":"6D 1/2","m":[[93,9290637,9290638]],"at16":["102","103"],"estimate":[],"paired":[],"rotor":[],"u":["40.498456761","41.498493949"],"spin":"0.98955108135006"},{"z":42,"s":"Mo","zh":"钼","period":5,"x":6,"y":5,"c":"[Kr] 4d⁵ 5s¹","old":"[Kr] 4d⁵ 5s¹","gap":"8","alt":"","kind":"implied","term":"7S 3","m":[[92,9190680,9190681],[94,9390508,9390509],[95,9490583,9490584],[96,9590467,9590468],[97,9690601,9690602],[98,9790540,9790541]],"at16":["104","105","106"],"estimate":[],"paired":["96","97","98"],"rotor":["96","97","98"],"u":["41.498493949","42.498529386"],"spin":"0.98995400986762"},{"z":43,"s":"Tc","zh":"锝","period":5,"x":7,"y":5,"c":"[Kr] 4d⁵ 5s²","old":"[Kr] 4d⁵ 5s²","gap":"5","alt":"[Kr] 4d⁶ 5s¹","kind":"necessary","term":"6S 5/2","m":[],"at16":["107","108"],"estimate":[],"paired":[],"rotor":[],"u":["42.498529386","43.498563195"],"spin":"0.99033375948184"},{"z":44,"s":"Ru","zh":"钌","period":5,"x":8,"y":5,"c":"[Kr] 4d⁷ 5s¹","old":"[Kr] 4d⁶ 5s²","gap":"2","alt":"[Kr] 4d⁶ 5s²","kind":"necessary","term":"5F 5","m":[[96,9590758,9590759],[98,9790528,9790529],[99,9890593,9890594],[100,9990421,9990422],[101,10090557,10090558],[102,10190434,10190435],[104,10390542,10390543]],"at16":["109","110","111"],"estimate":[],"paired":["100","101","102","104"],"rotor":["100","101","102","104"],"u":["43.498563195","44.498595483"],"spin":"0.99069209539249"},{"z":45,"s":"Rh","zh":"铑","period":5,"x":9,"y":5,"c":"[Kr] 4d⁸ 5s¹","old":"[Kr] 4d⁷ 5s²","gap":"1","alt":"[Kr] 4d⁹","kind":"necessary","term":"4F 9/2","m":[[103,10290549,10290550]],"at16":["112","113"],"estimate":[],"paired":[],"rotor":[],"u":["44.498595483","45.498626353"],"spin":"0.99103061619941"},{"z":46,"s":"Pd","zh":"钯","period":5,"x":10,"y":5,"c":"[Kr] 4d¹⁰","old":"[Kr] 4d⁸ 5s²","gap":"6","alt":"[Kr] 4d⁹ 5s¹","kind":"necessary","term":"1S 0","m":[[102,10190563,10190564],[104,10390403,10390404],[105,10490507,10490509],[106,10590347,10590349],[108,10790389,10790390],[110,10990517,10990518]],"at16":["114","115","116"],"estimate":[],"paired":["106","108"],"rotor":["106","108"],"u":["45.498626353","46.498655895"],"spin":"0.99135077258666"},{"z":47,"s":"Ag","zh":"银","period":5,"x":11,"y":5,"c":"[Kr] 4d¹⁰ 5s¹","old":"[Kr] 4d¹⁰ 5s¹","gap":"23","alt":"","kind":"implied","term":"2S 1/2","m":[[107,10690508,10690509],[109,10890475,10890476]],"at16":["117","118"],"estimate":[],"paired":["109"],"rotor":["109"],"u":["46.498655895","47.498684192"],"spin":"0.99165388358841"},{"z":48,"s":"Cd","zh":"镉","period":5,"x":12,"y":5,"c":"[Kr] 4d¹⁰ 5s²","old":"[Kr] 4d¹⁰ 5s²","gap":"72","alt":"","kind":"implied","term":"1S 0","m":[[106,10590645,10590647],[108,10790418,10790419],[110,10990300,10990301],[111,11090418,11090419],[112,11190276,11190277],[114,11390336,11390337]],"at16":["119","120","121"],"estimate":[],"paired":["110","111","112","114"],"rotor":["110","111","112","114"],"u":["47.498684192","48.498711323"],"spin":"0.99194115078999"},{"z":49,"s":"In","zh":"铟","period":5,"x":13,"y":5,"c":"[Kr] 4d¹⁰ 5s² 5p¹","old":"[Kr] 4d¹⁰ 5s² 5p¹","gap":"78","alt":"","kind":"implied","term":"2P° 1/2","m":[[113,11290406,11290407]],"at16":["122","123"],"estimate":[],"paired":[],"rotor":[],"u":["48.498711323","49.498737358"],"spin":"0.99221367076043"},{"z":50,"s":"Sn","zh":"锡","period":5,"x":14,"y":5,"c":"[Kr] 4d¹⁰ 5s² 5p²","old":"[Kr] 4d¹⁰ 5s² 5p²","gap":"84","alt":"","kind":"implied","term":"3P 0","m":[[112,11190482,11190483],[114,11390278,11390279],[115,11490334,11490335],[116,11590174,11590175],[117,11690295,11690296],[118,11790160,11790161],[119,11890331,11890332],[120,11990220,11990221],[122,12190344,12190345],[124,12390527,12390529]],"at16":["124","125","126"],"estimate":[],"paired":["116","117","118","120"],"rotor":["116","117","118","120"],"u":["49.498737358","50.498762361"],"spin":"0.99247244596523"},{"z":51,"s":"Sb","zh":"锑","period":5,"x":15,"y":5,"c":"[Kr] 4d¹⁰ 5s² 5p³","old":"[Kr] 4d¹⁰ 5s² 5p³","gap":"90","alt":"","kind":"implied","term":"4S° 3/2","m":[[121,12090380,12090382],[123,12290421,12290422]],"at16":["127","128"],"estimate":[],"paired":["121"],"rotor":["121"],"u":["50.498762361","51.498786393"],"spin":"0.99271839436949"},{"z":52,"s":"Te","zh":"碲","period":5,"x":16,"y":5,"c":"[Kr] 4d¹⁰ 5s² 5p⁴","old":"[Kr] 4d¹⁰ 5s² 5p⁴","gap":"96","alt":"","kind":"implied","term":"3P 2","m":[[120,11990406,11990407],[122,12190304,12190305],[123,12290426,12290428],[124,12390281,12390282],[125,12490442,12490444],[126,12590331,12590332]],"at16":["129","130","131"],"estimate":[],"paired":["122","123","124"],"rotor":["122","123","124"],"u":["51.498786393","52.498809510"],"spin":"0.99295235790890"},{"z":53,"s":"I","zh":"碘","period":5,"x":17,"y":5,"c":"[Kr] 4d¹⁰ 5s² 5p⁵","old":"[Kr] 4d¹⁰ 5s² 5p⁵","gap":"102","alt":"","kind":"implied","term":"2P° 3/2","m":[[127,12690446,12690448]],"at16":["132","133"],"estimate":[],"paired":[],"rotor":[],"u":["52.498809510","53.498831763"],"spin":"0.99317510997973"},{"z":54,"s":"Xe","zh":"氙","period":5,"x":18,"y":5,"c":"[Kr] 4d¹⁰ 5s² 5p⁶","old":"[Kr] 4d¹⁰ 5s² 5p⁶","gap":"","alt":"","kind":"fixed","term":"1S 0","m":[[126,12590429,12590430],[128,12790353,12790354],[129,12890478,12890479],[130,12990350,12990351],[131,13090508,13090509],[132,13190415,13190416],[134,13390539,13390540]],"at16":["134","135","136"],"estimate":[],"paired":["126","128","129","130"],"rotor":["126","128","129","130"],"u":["53.498831763","54.498853199"],"spin":"0.99338736207619"},{"z":55,"s":"Cs","zh":"铯","period":6,"x":1,"y":6,"c":"[Xe] 6s¹","old":"[Xe] 6s¹","gap":"6","alt":"","kind":"implied","term":"2S 1/2","m":[[133,13290545,13290546]],"at16":["137","138"],"estimate":[],"paired":[],"rotor":[],"u":["54.498853199","55.498873862"],"spin":"0.99358976968493"},{"z":56,"s":"Ba","zh":"钡","period":6,"x":2,"y":6,"c":"[Xe] 6s²","old":"[Xe] 6s²","gap":"12","alt":"","kind":"implied","term":"1S 0","m":[[132,13190505,13190507],[134,13390450,13390451],[135,13490568,13490569],[136,13590457,13590458],[137,13690582,13690583],[138,13790524,13790525]],"at16":["139","140","141"],"estimate":[],"paired":["132","134","136"],"rotor":["132","134","136"],"u":["55.498873862","56.498893794"],"spin":"0.99378293753083"},{"z":57,"s":"La","zh":"镧","period":6,"x":3,"y":8,"c":"[Xe] 5d¹ 6s²","old":"[Xe] 5d¹ 6s²","gap":"9","alt":"","kind":"implied","term":"2D 3/2","m":[[139,13890636,13890637]],"at16":["142","143"],"estimate":[],"paired":[],"rotor":[],"u":["56.498893794","57.498913033"],"spin":"0.99396742425476"},{"z":58,"s":"Ce","zh":"铈","period":6,"x":4,"y":8,"c":"[Xe] 4f¹ 5d¹ 6s²","old":"[Xe] 4f² 6s²","gap":"4","alt":"[Xe] 5d² 6s² / [Xe] 4f² 6s²","kind":"necessary","term":"3H° 4","m":[[136,13590712,13590713],[138,13790599,13790600],[140,13990544,13990545],[142,14190924,14190926]],"at16":["144","145","146"],"estimate":[],"paired":["138","140"],"rotor":["138","140"],"u":["57.498913033","58.498931614"],"spin":"0.99414374659307"},{"z":59,"s":"Pr","zh":"镨","period":6,"x":5,"y":8,"c":"[Xe] 4f³ 6s²","old":"[Xe] 4f³ 6s²","gap":"1","alt":"[Xe] 4f² 5d¹ 6s²","kind":"necessary","term":"4I° 9/2","m":[[141,14090765,14090767]],"at16":["147","148"],"estimate":[],"paired":["141"],"rotor":["141"],"u":["58.498931614","59.498949571"],"spin":"0.99431238311870"},{"z":60,"s":"Nd","zh":"钕","period":6,"x":6,"y":8,"c":"[Xe] 4f⁴ 6s²","old":"[Xe] 4f⁴ 6s²","gap":"6","alt":"","kind":"implied","term":"5I 4","m":[[142,14190772,14190773],[143,14290981,14290982],[145,14491257,14491258],[146,14591311,14591313],[148,14791689,14791690]],"at16":["149","150","151"],"estimate":[],"paired":["142","143","145","146"],"rotor":["142","143","145","146"],"u":["59.498949571","60.498966933"],"spin":"0.99447377759612"},{"z":61,"s":"Pm","zh":"钷","period":6,"x":7,"y":8,"c":"[Xe] 4f⁵ 6s²","old":"[Xe] 4f⁵ 6s²","gap":"11","alt":"","kind":"implied","term":"6H° 5/2","m":[],"at16":["152","153"],"estimate":[],"paired":[],"rotor":[],"u":["60.498966933","61.498983731"],"spin":"0.99462834199513"},{"z":62,"s":"Sm","zh":"钐","period":6,"x":8,"y":8,"c":"[Xe] 4f⁶ 6s²","old":"[Xe] 4f⁶ 6s²","gap":"16","alt":"","kind":"implied","term":"7F 0","m":[[144,14391200,14391201],[149,14891718,14891720],[150,14991727,14991729],[152,15191973,15191974],[154,15392221,15392222]],"at16":["154","155","156"],"estimate":[],"paired":["149","150","152"],"rotor":["149","150","152"],"u":["61.498983731","62.498999992"],"spin":"0.99477645920286"},{"z":63,"s":"Eu","zh":"铕","period":6,"x":9,"y":8,"c":"[Xe] 4f⁷ 6s²","old":"[Xe] 4f⁷ 6s²","gap":"21","alt":"","kind":"implied","term":"8S° 7/2","m":[[153,15292123,15292124]],"at16":["157","158"],"estimate":[],"paired":["153"],"rotor":["153"],"u":["62.498999992","63.499015740"],"spin":"0.99491848546816"},{"z":64,"s":"Gd","zh":"钆","period":6,"x":10,"y":8,"c":"[Xe] 4f⁷ 5d¹ 6s²","old":"[Xe] 4f⁷ 5d¹ 6s²","gap":"2","alt":"[Xe] 4f⁸ 6s²","kind":"necessary","term":"9D° 2","m":[[154,15392087,15392088],[155,15492262,15492263],[156,15592212,15592213],[157,15692396,15692397],[158,15792410,15792412],[160,15992705,15992707]],"at16":["159","160","161"],"estimate":[],"paired":["154","155","156"],"rotor":["154","155","156"],"u":["63.499015740","64.499031000"],"spin":"0.99505475260832"},{"z":65,"s":"Tb","zh":"铽","period":6,"x":11,"y":8,"c":"[Xe] 4f⁹ 6s²","old":"[Xe] 4f⁹ 6s²","gap":"3","alt":"[Xe] 4f⁸ 5d¹ 6s²","kind":"necessary","term":"6H° 15/2","m":[[159,15892535,15892536]],"at16":["162","163"],"estimate":[],"paired":["159"],"rotor":["159"],"u":["64.499031000","65.499045795"],"spin":"0.99518557000427"},{"z":66,"s":"Dy","zh":"镝","period":6,"x":12,"y":8,"c":"[Xe] 4f¹⁰ 6s²","old":"[Xe] 4f¹⁰ 6s²","gap":"8","alt":"","kind":"implied","term":"5I 8","m":[[156,15592428,15592429],[158,15792441,15792442],[160,15992520,15992521],[161,16092693,16092694],[162,16192680,16192681],[163,16292873,16292874],[164,16392917,16392919]],"at16":["164","165","166"],"estimate":[],"paired":["158","160","161","162"],"rotor":["158","160","161","162"],"u":["65.499045795","66.499060144"],"spin":"0.99531122640720"},{"z":67,"s":"Ho","zh":"钬","period":6,"x":13,"y":8,"c":"[Xe] 4f¹¹ 6s²","old":"[Xe] 4f¹¹ 6s²","gap":"13","alt":"","kind":"implied","term":"4I° 15/2","m":[[165,16493032,16493033]],"at16":["167","168"],"estimate":[],"paired":[],"rotor":[],"u":["66.499060144","67.499074068"],"spin":"0.99543199157694"},{"z":68,"s":"Er","zh":"铒","period":6,"x":14,"y":8,"c":"[Xe] 4f¹² 6s²","old":"[Xe] 4f¹² 6s²","gap":"18","alt":"","kind":"implied","term":"3H 6","m":[[162,16192878,16192879],[164,16392920,16392921],[166,16593030,16593031],[167,16693205,16693206],[168,16793237,16793238],[170,16993547,16993548]],"at16":["169","170","171"],"estimate":[],"paired":["164","166","167","168"],"rotor":["164","166","167","168"],"u":["67.499074068","68.499087585"],"spin":"0.99554811776961"},{"z":69,"s":"Tm","zh":"铥","period":6,"x":15,"y":8,"c":"[Xe] 4f¹³ 6s²","old":"[Xe] 4f¹³ 6s²","gap":"23","alt":"","kind":"implied","term":"2F° 7/2","m":[[169,16893421,16893422]],"at16":["172","173"],"estimate":[],"paired":["169"],"rotor":["169"],"u":["68.499087585","69.499100714"],"spin":"0.99565984109052"},{"z":70,"s":"Yb","zh":"镱","period":6,"x":16,"y":8,"c":"[Xe] 4f¹⁴ 6s²","old":"[Xe] 4f¹⁴ 6s²","gap":"12","alt":"","kind":"implied","term":"1S 0","m":[[168,16793389,16793390],[170,16993476,16993477],[171,17093633,17093634],[172,17193638,17193639],[173,17293821,17293822],[174,17393886,17393887],[176,17594257,17594258]],"at16":["174","175","176"],"estimate":[],"paired":["170","171","172","173","174"],"rotor":["170","171","172","173","174"],"u":["69.499100714","70.499113470"],"spin":"0.99576738272592"},{"z":71,"s":"Lu","zh":"镥","period":6,"x":17,"y":8,"c":"[Xe] 4f¹⁴ 5d¹ 6s²","old":"[Xe] 4f¹⁴ 5d¹ 6s²","gap":"6","alt":"[Xe] 4f¹⁴ 6s² 6p¹","kind":"necessary","term":"2D 3/2","m":[[175,17494077,17494078]],"at16":["177","178"],"estimate":[],"paired":["175"],"rotor":["175"],"u":["70.499113470","71.499125869"],"spin":"0.99587095006608"},{"z":72,"s":"Hf","zh":"铪","period":6,"x":4,"y":6,"c":"[Xe] 4f¹⁴ 5d² 6s²","old":"[Xe] 4f¹⁴ 5d² 6s²","gap":"14","alt":"","kind":"implied","term":"3F 2","m":[[176,17594140,17594142],[177,17694322,17694324],[178,17794370,17794371],[179,17894582,17894583],[180,17994655,17994657]],"at16":["179","180","181"],"estimate":[],"paired":["176","177","178","180"],"rotor":["176","177","178","180"],"u":["71.499125869","72.499137926"],"spin":"0.99597073773046"},{"z":73,"s":"Ta","zh":"钽","period":6,"x":5,"y":6,"c":"[Xe] 4f¹⁴ 5d³ 6s²","old":"[Xe] 4f¹⁴ 5d³ 6s²","gap":"8","alt":"","kind":"implied","term":"4F 3/2","m":[[181,18094799,18094800]],"at16":["182","183"],"estimate":[],"paired":["181"],"rotor":["181"],"u":["72.499137926","73.499149655"],"spin":"0.99606692850465"},{"z":74,"s":"W","zh":"钨","period":6,"x":6,"y":6,"c":"[Xe] 4f¹⁴ 5d⁴ 6s²","old":"[Xe] 4f¹⁴ 5d⁵ 6s¹","gap":"2","alt":"[Xe] 4f¹⁴ 5d⁵ 6s¹","kind":"necessary","term":"5D 0","m":[[182,18194820,18194821],[183,18295022,18295023],[184,18395093,18395094],[186,18595436,18595437]],"at16":["184","185","186"],"estimate":[],"paired":["182","183","184","186"],"rotor":["182","183","184","186"],"u":["73.499149655","74.499161069"],"spin":"0.99615969419779"},{"z":75,"s":"Re","zh":"铼","period":6,"x":7,"y":6,"c":"[Xe] 4f¹⁴ 5d⁵ 6s²","old":"[Xe] 4f¹⁴ 5d⁵ 6s²","gap":"16","alt":"","kind":"implied","term":"6S 5/2","m":[[185,18495295,18495296]],"at16":["187","188"],"estimate":[],"paired":["185"],"rotor":["185"],"u":["74.499161069","75.499172181"],"spin":"0.99624919642797"},{"z":76,"s":"Os","zh":"锇","period":6,"x":8,"y":6,"c":"[Xe] 4f¹⁴ 5d⁶ 6s²","old":"[Xe] 4f¹⁴ 5d⁶ 6s²","gap":"10","alt":"","kind":"implied","term":"5D 4","m":[[187,18695574,18695576],[188,18795583,18795584],[189,18895814,18895815],[190,18995844,18995845],[192,19196147,19196149]],"at16":["189","190","191"],"estimate":[],"paired":["188","189","190"],"rotor":["188","189","190"],"u":["75.499172181","76.499183002"],"spin":"0.99633558734258"},{"z":77,"s":"Ir","zh":"铱","period":6,"x":9,"y":6,"c":"[Xe] 4f¹⁴ 5d⁷ 6s²","old":"[Xe] 4f¹⁴ 5d⁷ 6s²","gap":"4","alt":"[Xe] 4f¹⁴ 5d⁸ 6s¹","kind":"necessary","term":"4F 9/2","m":[[191,19096059,19096060],[193,19296292,19296293]],"at16":["192","193"],"estimate":[],"paired":["191","193"],"rotor":["191","193"],"u":["76.499183002","77.499193544"],"spin":"0.99641901027972"},{"z":78,"s":"Pt","zh":"铂","period":6,"x":10,"y":6,"c":"[Xe] 4f¹⁴ 5d⁹ 6s¹","old":"[Xe] 4f¹⁴ 5d⁸ 6s²","gap":"2","alt":"[Xe] 4f¹⁴ 5d⁸ 6s²","kind":"necessary","term":"3D 3","m":[[192,19196104,19196105],[194,19396268,19396269],[195,19496479,19496480],[196,19596495,19596496],[198,19796789,19796790]],"at16":["194","195","196"],"estimate":[],"paired":["192","194","195","196"],"rotor":["192","194","195","196"],"u":["77.499193544","78.499203818"],"spin":"0.99649960037608"},{"z":79,"s":"Au","zh":"金","period":6,"x":11,"y":6,"c":"[Xe] 4f¹⁴ 5d¹⁰ 6s¹","old":"[Xe] 4f¹⁴ 5d¹⁰ 6s¹","gap":"8","alt":"","kind":"implied","term":"2S 1/2","m":[[197,19696656,19696658]],"at16":["197","198"],"estimate":[],"paired":["197"],"rotor":["197"],"u":["78.499203818","79.499213833"],"spin":"0.99657748512622"},{"z":80,"s":"Hg","zh":"汞","period":6,"x":12,"y":6,"c":"[Xe] 4f¹⁴ 5d¹⁰ 6s²","old":"[Xe] 4f¹⁴ 5d¹⁰ 6s²","gap":"72","alt":"","kind":"implied","term":"1S 0","m":[[196,19596583,19596584],[198,19796676,19796677],[199,19896828,19896829],[200,19996832,19996833],[201,20097030,20097031],[202,20197064,20197065],[204,20397349,20397350]],"at16":["199","200","201"],"estimate":[],"paired":["198","200","201","202"],"rotor":["198","200","201","202"],"u":["79.499213833","80.499223599"],"spin":"0.99665278489769"},{"z":81,"s":"Tl","zh":"铊","period":6,"x":13,"y":6,"c":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p¹","old":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p¹","gap":"78","alt":"","kind":"implied","term":"2P° 1/2","m":[[203,20297234,20297235],[205,20497442,20497443]],"at16":["202","203"],"estimate":[],"paired":["203"],"rotor":["203"],"u":["80.499223599","81.499233125"],"spin":"0.99672561340593"},{"z":82,"s":"Pb","zh":"铅","period":6,"x":14,"y":6,"c":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p²","old":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p²","gap":"84","alt":"","kind":"implied","term":"3P 0","m":[[204,20397304,20397305],[206,20597446,20597447],[207,20697589,20697590],[208,20797665,20797666]],"at16":["204","205","206"],"estimate":[],"paired":["204","206","207","208"],"rotor":["204","206","207","208"],"u":["81.499233125","82.499242421"],"spin":"0.99679607815249"},{"z":83,"s":"Bi","zh":"铋","period":6,"x":15,"y":6,"c":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p³","old":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p³","gap":"90","alt":"","kind":"implied","term":"4S° 3/2","m":[],"at16":["207","208"],"estimate":[],"paired":[],"rotor":[],"u":["82.499242421","83.499251494"],"spin":"0.99686428082985"},{"z":84,"s":"Po","zh":"钋","period":6,"x":16,"y":6,"c":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁴","old":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁴","gap":"96","alt":"","kind":"implied","term":"3P 2","m":[],"at16":["209","210","211"],"estimate":[],"paired":[],"rotor":[],"u":["83.499251494","84.499260352"],"spin":"0.99693031769559"},{"z":85,"s":"At","zh":"砹","period":6,"x":17,"y":6,"c":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁵","old":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁵","gap":"102","alt":"","kind":"implied","term":"2P° 3/2","m":[],"at16":["212","213"],"estimate":[],"paired":[],"rotor":[],"u":["84.499260352","85.499269003"],"spin":"0.99699427991873"},{"z":86,"s":"Rn","zh":"氡","period":6,"x":18,"y":6,"c":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁶","old":"[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁶","gap":"","alt":"","kind":"fixed","term":"1S 0","m":[],"at16":["214","215","216"],"estimate":[],"paired":[],"rotor":[],"u":["85.499269003","86.499277454"],"spin":"0.99705625390046"},{"z":87,"s":"Fr","zh":"钫","period":7,"x":1,"y":7,"c":"[Rn] 7s¹","old":"[Rn] 7s¹","gap":"6","alt":"","kind":"implied","term":"2S 1/2","m":[],"at16":["217","218"],"estimate":[],"paired":[],"rotor":[],"u":["86.499277454","87.499285711"],"spin":"0.99711632157141"},{"z":88,"s":"Ra","zh":"镭","period":7,"x":2,"y":7,"c":"[Rn] 7s²","old":"[Rn] 7s²","gap":"12","alt":"","kind":"implied","term":"1S 0","m":[],"at16":["219","220","221"],"estimate":[],"paired":[],"rotor":[],"u":["87.499285711","88.499293782"],"spin":"0.99717456066749"},{"z":89,"s":"Ac","zh":"锕","period":7,"x":3,"y":9,"c":"[Rn] 6d¹ 7s²","old":"[Rn] 6d¹ 7s²","gap":"33","alt":"","kind":"implied","term":"2D 3/2","m":[],"at16":["222","223"],"estimate":[],"paired":[],"rotor":[],"u":["88.499293782","89.499301673"],"spin":"0.99723104498599"},{"z":90,"s":"Th","zh":"钍","period":7,"x":4,"y":9,"c":"[Rn] 6d² 7s²","old":"[Rn] 5f² 7s²","gap":"7","alt":"[Rn] 5f¹ 6d¹ 7s²","kind":"necessary","term":"3F 2","m":[],"at16":["224","225","226"],"estimate":[],"paired":[],"rotor":[],"u":["89.499301673","90.499309390"],"spin":"0.99728584462350"},{"z":91,"s":"Pa","zh":"镤","period":7,"x":5,"y":9,"c":"[Rn] 5f² 6d¹ 7s²","old":"[Rn] 5f³ 7s²","gap":"1","alt":"[Rn] 5f¹ 6d² 7s²","kind":"necessary","term":"4K 11/2","m":[],"at16":["227","228"],"estimate":[],"paired":[],"rotor":[],"u":["90.499309390","91.499316937"],"spin":"0.99733902619730"},{"z":92,"s":"U","zh":"铀","period":7,"x":6,"y":9,"c":"[Rn] 5f³ 6d¹ 7s²","old":"[Rn] 5f⁴ 7s²","gap":"9","alt":"","kind":"implied","term":"5L° 6","m":[],"at16":["229","230","231"],"estimate":[],"paired":[],"rotor":[],"u":["91.499316937","92.499324322"],"spin":"0.99739065305125"},{"z":93,"s":"Np","zh":"镎","period":7,"x":7,"y":9,"c":"[Rn] 5f⁴ 6d¹ 7s²","old":"[Rn] 5f⁵ 7s²","gap":"1","alt":"[Rn] 5f⁵ 7s²","kind":"necessary","term":"6L 11/2","m":[],"at16":["232","233"],"estimate":["232"],"paired":[],"rotor":[],"u":["92.499324322","93.499331548"],"spin":"0.99744078544767"},{"z":94,"s":"Pu","zh":"钚","period":7,"x":8,"y":9,"c":"[Rn] 5f⁶ 7s²","old":"[Rn] 5f⁶ 7s²","gap":"7","alt":"[Rn] 5f⁵ 6d¹ 7s²","kind":"necessary","term":"7F 0","m":[],"at16":["234","235","236"],"estimate":[],"paired":[],"rotor":[],"u":["93.499331548","94.499338622"],"spin":"0.99748948074612"},{"z":95,"s":"Am","zh":"镅","period":7,"x":9,"y":9,"c":"[Rn] 5f⁷ 7s²","old":"[Rn] 5f⁷ 7s²","gap":"15","alt":"","kind":"implied","term":"8S° 7/2","m":[],"at16":["237","238"],"estimate":["237"],"paired":[],"rotor":[],"u":["94.499338622","95.499345547"],"spin":"0.99753679357017"},{"z":96,"s":"Cm","zh":"锔","period":7,"x":10,"y":9,"c":"[Rn] 5f⁷ 6d¹ 7s²","old":"[Rn] 5f⁷ 6d¹ 7s²","gap":"5","alt":"[Rn] 5f⁸ 7s²","kind":"necessary","term":"9D° 2","m":[],"at16":["239","240","241"],"estimate":[],"paired":[],"rotor":[],"u":["95.499345547","96.499352329"],"spin":"0.99758277596305"},{"z":97,"s":"Bk","zh":"锫","period":7,"x":11,"y":9,"c":"[Rn] 5f⁹ 7s²","old":"[Rn] 5f⁹ 7s²","gap":"3","alt":"[Rn] 5f⁸ 6d¹ 7s²","kind":"necessary","term":"6H° 15/2","m":[],"at16":["242","243"],"estimate":["242"],"paired":[],"rotor":[],"u":["96.499352329","97.499358972"],"spin":"0.99762747753310"},{"z":98,"s":"Cf","zh":"锎","period":7,"x":12,"y":9,"c":"[Rn] 5f¹⁰ 7s²","old":"[Rn] 5f¹⁰ 7s²","gap":"11","alt":"","kind":"implied","term":"5I 8","m":[],"at16":["244","245","246"],"estimate":[],"paired":[],"rotor":[],"u":["97.499358972","98.499365480"],"spin":"0.99767094558960"},{"z":99,"s":"Es","zh":"锿","period":7,"x":13,"y":9,"c":"[Rn] 5f¹¹ 7s²","old":"[Rn] 5f¹¹ 7s²","gap":"19","alt":"","kind":"implied","term":"4I° 15/2","m":[],"at16":["247","248"],"estimate":["248"],"paired":[],"rotor":[],"u":["98.499365480","99.499371857"],"spin":"0.99771322526991"},{"z":100,"s":"Fm","zh":"镄","period":7,"x":14,"y":9,"c":"[Rn] 5f¹² 7s²","old":"[Rn] 5f¹² 7s²","gap":"27","alt":"","kind":"implied","term":"3H 6","m":[],"at16":["249","250","251"],"estimate":[],"paired":[],"rotor":[],"u":["99.499371857","100.499378108"],"spin":"0.99775435965841"},{"z":101,"s":"Md","zh":"钔","period":7,"x":15,"y":9,"c":"[Rn] 5f¹³ 7s²","old":"[Rn] 5f¹³ 7s²","gap":"35","alt":"","kind":"implied","term":"2F° 7/2","m":[],"at16":["252","253"],"estimate":["253"],"paired":[],"rotor":[],"u":["100.499378108","101.499384235"],"spin":"0.99779438989789"},{"z":102,"s":"No","zh":"锘","period":7,"x":16,"y":9,"c":"[Rn] 5f¹⁴ 7s²","old":"[Rn] 5f¹⁴ 7s²","gap":"12","alt":"","kind":"implied","term":"1S 0","m":[],"at16":["254","255","256"],"estimate":[],"paired":[],"rotor":[],"u":["101.499384235","102.499390242"],"spin":"0.99783335529397"},{"z":103,"s":"Lr","zh":"铹","period":7,"x":17,"y":9,"c":"[Rn] 5f¹⁴ 7s² 7p¹","old":"[Rn] 5f¹⁴ 6d¹ 7s²","gap":"3","alt":"[Rn] 5f¹⁴ 6d¹ 7s²","kind":"necessary","term":"2P° 1/2","m":[],"at16":["257","258"],"estimate":["257","258"],"paired":[],"rotor":[],"u":["102.499390242","103.499396134"],"spin":"0.99787129341295"},{"z":104,"s":"Rf","zh":"𬬻","period":7,"x":4,"y":7,"c":"[Rn] 5f¹⁴ 6d² 7s²","old":"[Rn] 5f¹⁴ 6d² 7s²","gap":"4","alt":"[Rn] 5f¹⁴ 6d¹ 7s² 7p¹","kind":"necessary","term":"3F 2","m":[],"at16":["259","260","261"],"estimate":["260","261"],"paired":[],"rotor":[],"u":["103.499396134","104.499401912"],"spin":"0.99790824017364"},{"z":105,"s":"Db","zh":"𬭊","period":7,"x":5,"y":7,"c":"[Rn] 5f¹⁴ 6d³ 7s²","old":"[Rn] 5f¹⁴ 6d³ 7s²","gap":"11","alt":"","kind":"implied","term":"4F 3/2","m":[],"at16":["262","263"],"estimate":["262","263"],"paired":[],"rotor":[],"u":["104.499401912","105.499407581"],"spin":"0.99794422993359"},{"z":106,"s":"Sg","zh":"𬭳","period":7,"x":6,"y":7,"c":"[Rn] 5f¹⁴ 6d⁴ 7s²","old":"[Rn] 5f¹⁴ 6d⁵ 7s¹","gap":"18","alt":"","kind":"implied","term":"5D 0","m":[],"at16":["264","265","266"],"estimate":["264","265","266"],"paired":[],"rotor":[],"u":["105.499407581","106.499413144"],"spin":"0.99797929557006"},{"z":107,"s":"Bh","zh":"𬭛","period":7,"x":7,"y":7,"c":"[Rn] 5f¹⁴ 6d⁵ 7s²","old":"[Rn] 5f¹⁴ 6d⁵ 7s²","gap":"25","alt":"","kind":"implied","term":"6S 5/2","m":[],"at16":["267","268"],"estimate":["267","268"],"paired":[],"rotor":[],"u":["106.499413144","107.499418603"],"spin":"0.99801346855610"},{"z":108,"s":"Hs","zh":"𬭶","period":7,"x":8,"y":7,"c":"[Rn] 5f¹⁴ 6d⁶ 7s²","old":"[Rn] 5f¹⁴ 6d⁶ 7s²","gap":"12","alt":"[Rn] 5f¹⁴ 6d⁵ 7s² 7p¹","kind":"necessary","term":"5D 4","m":[],"at16":["269","270","271"],"estimate":["269","270","271"],"paired":[],"rotor":[],"u":["107.499418603","108.499423962"],"spin":"0.99804677903217"},{"z":109,"s":"Mt","zh":"鿏","period":7,"x":9,"y":7,"c":"[Rn] 5f¹⁴ 6d⁷ 7s²","old":"[Rn] 5f¹⁴ 6d⁷ 7s²","gap":"19","alt":"","kind":"implied","term":"4F 9/2","m":[],"at16":["272","273"],"estimate":["272","273"],"paired":[],"rotor":[],"u":["108.499423962","109.499429222"],"spin":"0.99807925587339"},{"z":110,"s":"Ds","zh":"𫟼","period":7,"x":10,"y":7,"c":"[Rn] 5f¹⁴ 6d⁸ 7s²","old":"[Rn] 5f¹⁴ 6d⁸ 7s²","gap":"26","alt":"","kind":"implied","term":"3F 4","m":[],"at16":["274","275","276"],"estimate":["274","275","276"],"paired":[],"rotor":[],"u":["109.499429222","110.499434388"],"spin":"0.99811092675304"},{"z":111,"s":"Rg","zh":"𬬭","period":7,"x":11,"y":7,"c":"[Rn] 5f¹⁴ 6d⁹ 7s²","old":"[Rn] 5f¹⁴ 6d¹⁰ 7s¹","gap":"33","alt":"","kind":"implied","term":"2D 5/2","m":[],"at16":["277","278"],"estimate":["277","278"],"paired":[],"rotor":[],"u":["110.499434388","111.499439460"],"spin":"0.99814181820215"},{"z":112,"s":"Cn","zh":"鿔","period":7,"x":12,"y":7,"c":"[Rn] 5f¹⁴ 6d¹⁰ 7s²","old":"[Rn] 5f¹⁴ 6d¹⁰ 7s²","gap":"40","alt":"","kind":"implied","term":"1S 0","m":[],"at16":["279","280","281"],"estimate":["279","280","281"],"paired":[],"rotor":[],"u":["111.499439460","112.499444443"],"spin":"0.99817195566585"},{"z":113,"s":"Nh","zh":"鿭","period":7,"x":13,"y":7,"c":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹","old":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹","gap":"57","alt":"","kind":"implied","term":"2P° 1/2","m":[],"at16":["282","283"],"estimate":["282","283"],"paired":[],"rotor":[],"u":["112.499444443","113.499449338"],"spin":"0.99820136355638"},{"z":114,"s":"Fl","zh":"𫓧","period":7,"x":14,"y":7,"c":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p²","old":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p²","gap":"74","alt":"","kind":"implied","term":"3P 0","m":[],"at16":["284","285","286"],"estimate":["284","285","286"],"paired":[],"rotor":[],"u":["113.499449338","114.499454147"],"spin":"0.99823006530313"},{"z":115,"s":"Mc","zh":"镆","period":7,"x":15,"y":7,"c":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p³","old":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p³","gap":"90","alt":"","kind":"implied","term":"4S° 3/2","m":[],"at16":["287","288"],"estimate":["287","288"],"paired":[],"rotor":[],"u":["114.499454147","115.499458873"],"spin":"0.99825808339987"},{"z":116,"s":"Lv","zh":"𫟷","period":7,"x":16,"y":7,"c":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁴","old":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁴","gap":"96","alt":"","kind":"implied","term":"3P 2","m":[],"at16":["289","290","291"],"estimate":["289","290","291"],"paired":[],"rotor":[],"u":["115.499458873","116.499463518"],"spin":"0.99828543944938"},{"z":117,"s":"Ts","zh":"鿬","period":7,"x":17,"y":7,"c":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁵","old":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁵","gap":"102","alt":"","kind":"implied","term":"2P° 3/2","m":[],"at16":["292","293"],"estimate":["292","293"],"paired":[],"rotor":[],"u":["116.499463518","117.499468084"],"spin":"0.99831215420553"},{"z":118,"s":"Og","zh":"鿫","period":7,"x":18,"y":7,"c":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶","old":"[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶","gap":"","alt":"","kind":"fixed","term":"1S 0","m":[],"at16":["294","295"],"estimate":["294","295"],"paired":[],"rotor":[],"u":["117.499468084","118.499472573"],"spin":"0.99833824761311"}]</script>
+<script id="rules">// SPDX-License-Identifier: Apache-2.0
+// Compare *entire* outward intervals (one unit is 1e-5 u).
+const TestRing = (() => {
+  const factors = 100000n;
+  const unit = factors**3n;
+  const threshold = z => BigInt(2*z+1)**2n*2n*unit;
+  const measure = (x,tick) => 8n*BigInt(x)**2n*BigInt(tick)+unit;
+  function classify(row,tick) {
+    if (!Number.isInteger(tick) || tick<=0) throw RangeError("bad tick");
+    const z=row.z;
+    const intervals=row.m.map(([a,lo,hi])=>{
+      const lower=measure(lo,tick), upper=measure(hi,tick);
+      const inside=lower>threshold(z-1) && upper<threshold(z);
+      const possible=lower<=threshold(z) && upper>=threshold(z-1);
+      // Root estimate is used only as a display hint, then checked as integers.
+      let left=Math.round(Math.sqrt(Number(lower)/Number(8n*unit)));
+      let right=Math.round(Math.sqrt(Number(upper)/Number(8n*unit)));
+      if (lower<=threshold(left-1)) left--;
+      if (upper>=threshold(right)) right++;
+      return {a,lo,hi,left,right,state:inside?"yes":possible?"edge":"no"};
+    });
+    const count=intervals.filter(t=>t.state==="yes").length;
+    const edge=intervals.filter(t=>t.state==="edge").length;
+    return {intervals,count,edge,state:!intervals.length?"empty":count?"yes":edge?"edge":"no"};
+  }
+  function assess(rows,tick) {
+    const results=rows.map(row=>classify(row,tick));
+    return {results,count:results.reduce((a,r)=>a+r.count,0),
+            possible:results.reduce((a,r)=>a+r.edge,0),
+            labels:results.filter(x=>x.count>0).length};
+  }
+  function light(spin) {
+    if (!(spin>=0 && spin<1)) throw RangeError("bad spin");
+    const h=spin/(2*(1+Math.sqrt((1-spin)*(1+spin))));
+    const turns=d=>{
+      const r=2*(1+Math.cos(2/3*Math.acos(-d*spin)));
+      return h*Math.sqrt(r)*(r+3)/2;
+    };
+    const x=turns(1);
+    return {x,reverse:turns(-1),y:x/(1-x),sync:0};
+  }
+  return {classify,assess,light};
+})();
+</script>
+
+<script id="view">
+"use strict";
+(() => {
+  const get=id=>document.getElementById(id);
+  const put=(id,s)=>{ get(id).textContent=s; };
+  const data=JSON.parse(get("data").textContent);
+  const mark={yes:"✓",no:"×",empty:"–",edge:"?"};
+  const mass={yes:"至少一种相符",no:"均不符",empty:"没有稳定样本",edge:"落在边界"};
+  const basis={fixed:"初排固定",necessary:"必要约束",implied:"约束推出"};
+  const config={yes:"约束推出",no:"必要约束",empty:"初排固定",edge:"未计分"};
+  const codes={implied:"yes",necessary:"no",fixed:"empty"};
+  const letters={yes:"推",no:"需",empty:"定",edge:"?"};
+  const buttons=[];
+  let z=8, report, oldMode="";
+  const join=xs=>xs.length?xs.join("、"):"无";
+  const show=(node,txt)=>{node.textContent=txt;node.hidden=!txt;};
+  for (const d of data) {
+    get("picker").add(new Option(d.z+"　"+d.s+"　"+d.zh,d.z));
+    const b=document.createElement("button");
+    b.type="button";b.className="tile";b.dataset.line=d.y;
+    b.style.setProperty("--c",d.x);b.style.setProperty("--r",d.y);
+    b.innerHTML='<span class="tag"><span></span><span></span></span><b></b>';
+    b.firstChild.firstChild.textContent=d.z;
+    b.lastChild.textContent=d.s;
+    b.addEventListener("click",()=>{
+      choose(d.z);
+      if(innerWidth<=740)get("focus").scrollIntoView({block:"start"});
+    });
+    get("ptable").append(b);buttons.push(b);
+  }
+  for(const [row,n] of [[6,"57–71"],[7,"89–103"]]){
+    const gap=document.createElement("span");
+    gap.className="gap";gap.style.setProperty("--r",row);gap.textContent=n;
+    get("ptable").append(gap);
+  }
+  function describe(){
+    const d=data[z-1], r=report.results[z-1];
+    put("num",z);put("symbol",d.s);put("name",d.zh+" · "+d.s);
+    get("marker").className="idmark "+r.state;
+    put("caption",r.intervals.length?"稳定基态相符 "+r.count+" / "+r.intervals.length:"没有纳入评分的稳定基态");
+    get("ions").hidden=!r.intervals.length;
+    get("samples").replaceChildren();
+    for(const sample of r.intervals) {
+      const tr=get("samples").insertRow();
+      tr.insertCell().textContent=sample.a;
+      tr.insertCell().textContent=sample.left===sample.right?sample.left:sample.left+"–"+sample.right;
+      const span=document.createElement("span");span.className="pill "+sample.state;
+      span.textContent={yes:"相符",edge:"边界",no:"不符"}[sample.state];
+      tr.insertCell().append(span);
+    }
+    const extra=d.at16.map(a=>a+(d.estimate.includes(a)?"†":""));
+    const standard=+get("k").value===16000;
+    show(get("massnote"),standard?"所有有质量数据的核素中，相符的 A 为 "+join(extra)+"。"+(d.estimate.length?"† 表示估计质量。":""):
+         r.intervals.length?"每一行都使用上方同一个系数。":"改变系数无法产生稳定样本。");
+    show(get("paired"),r.intervals.length?"另给质量数 A，核模型能选对的有 "+join(d.paired)+"。加旋转项后为 "+join(d.rotor)+"。":"");
+    put("config",d.c);
+    put("basis",d.z>108?"超重元素外推，未计入 108 项。"+([110,111].includes(z)?"另有资料列 7s¹。":""):
+       (basis[d.kind]+" · "+(d.kind==="necessary"?"拿掉此项，其他约束不足以保证该答案。":
+         d.kind==="fixed"?"这一项无需重排。":"所选函数族内，26 个必要元素可以确定这一项。")));
+    show(get("original"),d.c!==d.old?"旧版为 "+d.old+"。":"");
+    show(get("removed"),d.alt?"删去这一项，可改成 "+d.alt+"。":
+         d.z===8?"主组态符合并不能说明由哪种黑洞产生。":"");
+    if(z===58)put("removed",get("removed").textContent+"角动量模型给 ³H°₄，参考为 ¹G°₄。");
+    put("use-spin","反求 "+d.s+" 的 "+z+" 圈");
+    put("window","另一种有质量的受约束环在固定示例速度下，选中 "+z+" 的无量纲质量参数 u 必须在 "+
+       (+d.u[0]).toFixed(4)+" 与 "+(+d.u[1]).toFixed(4)+" 之间。");
+  }
+  function paint(){
+    const mode=get("mode").value, isMass=mode==="mass", names=isMass?mass:config;
+    if(oldMode!==mode) {
+      get("legend").replaceChildren();
+      for(const [key,label] of Object.entries(names)) {
+        const group=document.createElement("span"), icon=document.createElement("i");
+        icon.className=key;icon.textContent=(isMass?mark:letters)[key];
+        group.append(icon,label);get("legend").append(group);
+      }
+      oldMode=mode;
+      put("mapnote",isMass?"着色看同一元素内有没有一种稳定核素对上。空白样本不计分。改变 k 只会影响质量检验。":
+        "前 108 行中，26 行提供必要约束，61 行由约束推出，21 行由初排固定。后 10 行为外推。占用参数依据已知答案选择。");
+    }
+    for (const [i,d] of data.entries()){
+      const state=isMass?report.results[i].state:d.z>108?"edge":codes[d.kind], b=buttons[i];
+      b.firstChild.lastChild.textContent=(isMass?mark:letters)[state];
+      b.className="tile "+state;
+      b.setAttribute("aria-label",d.z+" "+d.zh+" "+d.s+"，"+names[state]);
+      b.setAttribute("aria-pressed",String(d.z===z));
+    }
+  }
+  function choose(n){
+    z=n;get("picker").value=String(z);
+    for(const b of get("shortcuts").children)b.setAttribute("aria-pressed",String(+b.dataset.z===z));
+    paint();describe();
+  }
+  function update(){
+    const tick=+get("k").value;
+    report=TestRing.assess(data,tick);
+    put("kv",(tick/100000).toFixed(5));
+    get("k").setAttribute("aria-valuetext",get("kv").textContent);
+    for(const b of get("presets").children)b.setAttribute("aria-pressed",String(+b.dataset.k===tick));
+    put("matched",report.count);put("labels",report.labels);
+    get("bar1").style.width=report.count*100/250+"%";
+    get("bar2").style.width=report.labels*100/80+"%";
+    put("boundnote","两项上限分别为 52 和 37。"+(report.possible?"另有 "+report.possible+" 个边界项未计分。":"没有稳定样本的 38 个元素不计分。"));
+    choose(z);
+  }
+  function light(){
+    const v=+get("chi").value, turns=TestRing.light(v);
+    put("chival",v.toFixed(8));put("fixed",turns.x.toFixed(4)+" 圈");put("reverse",turns.reverse.toFixed(4)+" 圈");
+    put("tracking",turns.y.toFixed(4)+" 圈");put("phase",turns.sync+" 弧度");
+  }
+  get("presets").addEventListener("click",event=>{if(event.target.dataset.k){get("k").value=event.target.dataset.k;if(+get("k").value===16000)z=79;if(+get("k").value===25000)z=8;update();}});
+  get("shortcuts").addEventListener("click",event=>{if(event.target.dataset.z)choose(+event.target.dataset.z);});
+  get("picker").addEventListener("change",event=>choose(+event.target.value));
+  get("mode").addEventListener("change",paint);
+  get("k").addEventListener("input",update);
+  get("chi").addEventListener("input",light);
+  get("use-spin").addEventListener("click",()=>{get("chi").value=data[z-1].spin;light();});
+  get("base-spin").addEventListener("click",()=>{get("chi").value=".9";light();});
+  update();light();
+})();
+</script>
+</body>
+</html>

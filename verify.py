@@ -18,6 +18,20 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parent
 
 CHECKS = [
+    ("bridge/kerr.py", "--check"),
+    ("bridge/resonator.py", "--check"),
+    ("bridge/charge.py",),
+    ("bridge/disk.py",),
+    ("bridge/certificate.py",),
+    ("bridge/neutral.py",),
+    ("bridge/ions.py",),
+    ("bridge/mass.py",),
+    ("bridge/isobars.py", "--check"),
+    ("bridge/material.py",),
+    ("bridge/forces.py",),
+    ("bridge/build.py", "--check"),
+    ("bridge/reader.py", "--check"),
+    ("bridge/test_bridge.py",),
     ("elements/formation.py", "--check"),
     ("elements/bounds.py",),
     ("elements/signals.py",),
@@ -45,7 +59,7 @@ CHECKS = [
     ("cold/breakup_bound.py",),
     ("demo/build.py", "--check"),
 ]
-WEB = ["elements/check.mjs", "cluster/check.mjs", "relics/check.mjs", "aeons/check.mjs",
+WEB = ["bridge/check.mjs", "elements/check.mjs", "cluster/check.mjs", "relics/check.mjs", "aeons/check.mjs",
        "demo/check.mjs"]
 
 
@@ -53,6 +67,7 @@ def local_references():
     paths = [ROOT/"README.md", ROOT/"docs/targets.md"]
     paths.extend(sorted((ROOT/"cluster").glob("*.md")))
     paths.extend(sorted((ROOT/"elements").glob("*.md")))
+    paths.extend(sorted((ROOT/"bridge").glob("*.md")))
     count = 0
     for page in paths:
         content = page.read_text(encoding="utf8")
@@ -84,7 +99,7 @@ def run(command, *args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--web", action="store_true", help="also test the five offline pages")
+    parser.add_argument("--web", action="store_true", help="also test the six offline pages")
     args = parser.parse_args()
     if sys.version_info < (3, 10):
         parser.error("Python 3.10 or newer required")
@@ -96,7 +111,7 @@ def main():
         run(sys.executable, "-B", *cmd)
     if args.web:
         for page in WEB:
-            args_for_page = [sys.executable] if page == "elements/check.mjs" else []
+            args_for_page = [sys.executable] if page in ("elements/check.mjs","bridge/check.mjs") else []
             run(node, page, *args_for_page)
     print("\nAll requested checks passed.")
 

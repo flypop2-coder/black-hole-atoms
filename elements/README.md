@@ -2,6 +2,8 @@
 
 [回到项目](../README.md) · **[从氢到鿫，逐个读 118 种元素](atlas.md)** · [36 页中文图册](../output/pdf/black-hole-atoms-118-zh.pdf) · [下载项目](https://github.com/flypop2-coder/black-hole-atoms/archive/refs/heads/main.zip) · [逐项数据](atlas.csv) · [复算与资料](sources.md)
 
+**版本说明**　本页、下图及 36 页图册保留最初的 95 / 108。续篇在看过中性答案后修正 13 处错误，再用离子和同位素检验其局限。两版都没有证明原子的前身是黑洞。[逐项比较 118 个位置](../bridge/catalogue.md) · [证据与反例](../bridge/README.md) · [23 页续篇](../output/pdf/black-hole-atoms-evidence-zh.pdf)
+
 试着把一个上代黑洞分别想成下一代的氧或金。无论哪一种，都只有一个黑洞。**什么能让它们不同，又让氧与硫相似、金与银相似？**
 
 这里假定，上代黑洞和周围原始场一起保存某种环形的相位变化。沿外部绕一圈，场的相位可能已经转过许多整周。用这个整数区分种类，用外面可交换的响应区分中性、带电和成键状态。

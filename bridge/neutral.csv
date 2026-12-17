@@ -1,0 +1,119 @@
+z,symbol,chinese,previous,fitted,moved,comparison,basis,kind,n,total,normalized_gap,runner_up,when_removed,term
+1,H,氢,1s¹,1s¹,0,in_sample,fixed,,,,,,,2S 1/2
+2,He,氦,1s²,1s²,0,in_sample,fixed,,,,,,,1S 0
+3,Li,锂,[He] 2s¹,[He] 2s¹,0,in_sample,fixed,,,,,,,2S 1/2
+4,Be,铍,[He] 2s²,[He] 2s²,0,in_sample,fixed,,,,,,,1S 0
+5,B,硼,[He] 2s² 2p¹,[He] 2s² 2p¹,0,in_sample,fixed,,,,,,,2P° 1/2
+6,C,碳,[He] 2s² 2p²,[He] 2s² 2p²,0,in_sample,fixed,,,,,,,3P 0
+7,N,氮,[He] 2s² 2p³,[He] 2s² 2p³,0,in_sample,fixed,,,,,,,4S° 3/2
+8,O,氧,[He] 2s² 2p⁴,[He] 2s² 2p⁴,0,in_sample,fixed,,,,,,,3P 2
+9,F,氟,[He] 2s² 2p⁵,[He] 2s² 2p⁵,0,in_sample,fixed,,,,,,,2P° 3/2
+10,Ne,氖,[He] 2s² 2p⁶,[He] 2s² 2p⁶,0,in_sample,fixed,,,,,,,1S 0
+11,Na,钠,[Ne] 3s¹,[Ne] 3s¹,0,in_sample,fixed,,,,,,,2S 1/2
+12,Mg,镁,[Ne] 3s²,[Ne] 3s²,0,in_sample,fixed,,,,,,,1S 0
+13,Al,铝,[Ne] 3s² 3p¹,[Ne] 3s² 3p¹,0,in_sample,fixed,,,,,,,2P° 1/2
+14,Si,硅,[Ne] 3s² 3p²,[Ne] 3s² 3p²,0,in_sample,fixed,,,,,,,3P 0
+15,P,磷,[Ne] 3s² 3p³,[Ne] 3s² 3p³,0,in_sample,fixed,,,,,,,4S° 3/2
+16,S,硫,[Ne] 3s² 3p⁴,[Ne] 3s² 3p⁴,0,in_sample,fixed,,,,,,,3P 2
+17,Cl,氯,[Ne] 3s² 3p⁵,[Ne] 3s² 3p⁵,0,in_sample,fixed,,,,,,,2P° 3/2
+18,Ar,氩,[Ne] 3s² 3p⁶,[Ne] 3s² 3p⁶,0,in_sample,fixed,,,,,,,1S 0
+19,K,钾,[Ar] 4s¹,[Ar] 4s¹,0,in_sample,implied,s,3,1,6,[Ar] 4p¹,,2S 1/2
+20,Ca,钙,[Ar] 4s²,[Ar] 4s²,0,in_sample,implied,s,3,2,12,[Ar] 4s¹ 4p¹,,1S 0
+21,Sc,钪,[Ar] 3d¹ 4s²,[Ar] 3d¹ 4s²,0,in_sample,implied,s,3,3,10,[Ar] 3d² 4s¹,,2D 3/2
+22,Ti,钛,[Ar] 3d² 4s²,[Ar] 3d² 4s²,0,in_sample,implied,s,3,4,6,[Ar] 3d³ 4s¹,,3F 2
+23,V,钒,[Ar] 3d³ 4s²,[Ar] 3d³ 4s²,0,in_sample,necessary,s,3,5,2,[Ar] 3d⁴ 4s¹,[Ar] 3d⁴ 4s¹,4F 3/2
+24,Cr,铬,[Ar] 3d⁵ 4s¹,[Ar] 3d⁵ 4s¹,0,in_sample,necessary,s,3,6,2,[Ar] 3d⁴ 4s²,[Ar] 3d⁴ 4s²,7S 3
+25,Mn,锰,[Ar] 3d⁵ 4s²,[Ar] 3d⁵ 4s²,0,in_sample,implied,s,3,7,14,[Ar] 3d⁶ 4s¹,,6S 5/2
+26,Fe,铁,[Ar] 3d⁶ 4s²,[Ar] 3d⁶ 4s²,0,in_sample,implied,s,3,8,10,[Ar] 3d⁷ 4s¹,,5D 4
+27,Co,钴,[Ar] 3d⁷ 4s²,[Ar] 3d⁷ 4s²,0,in_sample,implied,s,3,9,6,[Ar] 3d⁸ 4s¹,,4F 9/2
+28,Ni,镍,[Ar] 3d⁸ 4s²,[Ar] 3d⁸ 4s²,0,in_sample,necessary,s,3,10,2,[Ar] 3d⁹ 4s¹,[Ar] 3d⁹ 4s¹,3F 4
+29,Cu,铜,[Ar] 3d¹⁰ 4s¹,[Ar] 3d¹⁰ 4s¹,0,in_sample,necessary,s,3,11,2,[Ar] 3d⁹ 4s²,[Ar] 3d⁹ 4s²,2S 1/2
+30,Zn,锌,[Ar] 3d¹⁰ 4s²,[Ar] 3d¹⁰ 4s²,0,in_sample,implied,s,3,12,72,[Ar] 3d¹⁰ 4s¹ 4p¹,,1S 0
+31,Ga,镓,[Ar] 3d¹⁰ 4s² 4p¹,[Ar] 3d¹⁰ 4s² 4p¹,0,in_sample,implied,s,3,13,78,[Ar] 3d¹⁰ 4s¹ 4p²,,2P° 1/2
+32,Ge,锗,[Ar] 3d¹⁰ 4s² 4p²,[Ar] 3d¹⁰ 4s² 4p²,0,in_sample,implied,s,3,14,84,[Ar] 3d¹⁰ 4s¹ 4p³,,3P 0
+33,As,砷,[Ar] 3d¹⁰ 4s² 4p³,[Ar] 3d¹⁰ 4s² 4p³,0,in_sample,implied,s,3,15,90,[Ar] 3d¹⁰ 4s¹ 4p⁴,,4S° 3/2
+34,Se,硒,[Ar] 3d¹⁰ 4s² 4p⁴,[Ar] 3d¹⁰ 4s² 4p⁴,0,in_sample,implied,s,3,16,96,[Ar] 3d¹⁰ 4s¹ 4p⁵,,3P 2
+35,Br,溴,[Ar] 3d¹⁰ 4s² 4p⁵,[Ar] 3d¹⁰ 4s² 4p⁵,0,in_sample,implied,s,3,17,102,[Ar] 3d¹⁰ 4s¹ 4p⁶,,2P° 3/2
+36,Kr,氪,[Ar] 3d¹⁰ 4s² 4p⁶,[Ar] 3d¹⁰ 4s² 4p⁶,0,in_sample,fixed,,,,,,,1S 0
+37,Rb,铷,[Kr] 5s¹,[Kr] 5s¹,0,in_sample,implied,s,4,1,6,[Kr] 5p¹,,2S 1/2
+38,Sr,锶,[Kr] 5s²,[Kr] 5s²,0,in_sample,implied,s,4,2,12,[Kr] 5s¹ 5p¹,,1S 0
+39,Y,钇,[Kr] 4d¹ 5s²,[Kr] 4d¹ 5s²,0,in_sample,implied,s,4,3,13,[Kr] 4d² 5s¹,,2D 3/2
+40,Zr,锆,[Kr] 4d² 5s²,[Kr] 4d² 5s²,0,in_sample,implied,s,4,4,6,[Kr] 4d³ 5s¹,,3F 2
+41,Nb,铌,[Kr] 4d³ 5s²,[Kr] 4d⁴ 5s¹,1,in_sample,necessary,s,4,5,1,[Kr] 4d³ 5s²,[Kr] 4d³ 5s²,6D 1/2
+42,Mo,钼,[Kr] 4d⁵ 5s¹,[Kr] 4d⁵ 5s¹,0,in_sample,implied,s,4,6,8,[Kr] 4d⁴ 5s²,,7S 3
+43,Tc,锝,[Kr] 4d⁵ 5s²,[Kr] 4d⁵ 5s²,0,in_sample,necessary,s,4,7,5,[Kr] 4d⁶ 5s¹,[Kr] 4d⁶ 5s¹,6S 5/2
+44,Ru,钌,[Kr] 4d⁶ 5s²,[Kr] 4d⁷ 5s¹,1,in_sample,necessary,s,4,8,2,[Kr] 4d⁶ 5s²,[Kr] 4d⁶ 5s²,5F 5
+45,Rh,铑,[Kr] 4d⁷ 5s²,[Kr] 4d⁸ 5s¹,1,in_sample,necessary,s,4,9,1,[Kr] 4d⁹,[Kr] 4d⁹,4F 9/2
+46,Pd,钯,[Kr] 4d⁸ 5s²,[Kr] 4d¹⁰,2,in_sample,necessary,s,4,10,6,[Kr] 4d⁹ 5s¹,[Kr] 4d⁹ 5s¹,1S 0
+47,Ag,银,[Kr] 4d¹⁰ 5s¹,[Kr] 4d¹⁰ 5s¹,0,in_sample,implied,s,4,11,23,[Kr] 4d⁹ 5s²,,2S 1/2
+48,Cd,镉,[Kr] 4d¹⁰ 5s²,[Kr] 4d¹⁰ 5s²,0,in_sample,implied,s,4,12,72,[Kr] 4d¹⁰ 5s¹ 5p¹,,1S 0
+49,In,铟,[Kr] 4d¹⁰ 5s² 5p¹,[Kr] 4d¹⁰ 5s² 5p¹,0,in_sample,implied,s,4,13,78,[Kr] 4d¹⁰ 5s¹ 5p²,,2P° 1/2
+50,Sn,锡,[Kr] 4d¹⁰ 5s² 5p²,[Kr] 4d¹⁰ 5s² 5p²,0,in_sample,implied,s,4,14,84,[Kr] 4d¹⁰ 5s¹ 5p³,,3P 0
+51,Sb,锑,[Kr] 4d¹⁰ 5s² 5p³,[Kr] 4d¹⁰ 5s² 5p³,0,in_sample,implied,s,4,15,90,[Kr] 4d¹⁰ 5s¹ 5p⁴,,4S° 3/2
+52,Te,碲,[Kr] 4d¹⁰ 5s² 5p⁴,[Kr] 4d¹⁰ 5s² 5p⁴,0,in_sample,implied,s,4,16,96,[Kr] 4d¹⁰ 5s¹ 5p⁵,,3P 2
+53,I,碘,[Kr] 4d¹⁰ 5s² 5p⁵,[Kr] 4d¹⁰ 5s² 5p⁵,0,in_sample,implied,s,4,17,102,[Kr] 4d¹⁰ 5s¹ 5p⁶,,2P° 3/2
+54,Xe,氙,[Kr] 4d¹⁰ 5s² 5p⁶,[Kr] 4d¹⁰ 5s² 5p⁶,0,in_sample,fixed,,,,,,,1S 0
+55,Cs,铯,[Xe] 6s¹,[Xe] 6s¹,0,in_sample,implied,s,5,1,6,[Xe] 6p¹,,2S 1/2
+56,Ba,钡,[Xe] 6s²,[Xe] 6s²,0,in_sample,implied,s,5,2,12,[Xe] 6s¹ 6p¹,,1S 0
+57,La,镧,[Xe] 5d¹ 6s²,[Xe] 5d¹ 6s²,0,in_sample,implied,f,5,1,9,[Xe] 4f¹ 6s²,,2D 3/2
+58,Ce,铈,[Xe] 4f² 6s²,[Xe] 4f¹ 5d¹ 6s²,1,in_sample,necessary,f,5,2,4,[Xe] 4f² 6s²,[Xe] 5d² 6s² / [Xe] 4f² 6s²,3H° 4
+59,Pr,镨,[Xe] 4f³ 6s²,[Xe] 4f³ 6s²,0,in_sample,necessary,f,5,3,1,[Xe] 4f² 5d¹ 6s²,[Xe] 4f² 5d¹ 6s²,4I° 9/2
+60,Nd,钕,[Xe] 4f⁴ 6s²,[Xe] 4f⁴ 6s²,0,in_sample,implied,f,5,4,6,[Xe] 4f³ 5d¹ 6s²,,5I 4
+61,Pm,钷,[Xe] 4f⁵ 6s²,[Xe] 4f⁵ 6s²,0,in_sample,implied,f,5,5,11,[Xe] 4f⁴ 5d¹ 6s²,,6H° 5/2
+62,Sm,钐,[Xe] 4f⁶ 6s²,[Xe] 4f⁶ 6s²,0,in_sample,implied,f,5,6,16,[Xe] 4f⁵ 5d¹ 6s²,,7F 0
+63,Eu,铕,[Xe] 4f⁷ 6s²,[Xe] 4f⁷ 6s²,0,in_sample,implied,f,5,7,21,[Xe] 4f⁶ 5d¹ 6s²,,8S° 7/2
+64,Gd,钆,[Xe] 4f⁷ 5d¹ 6s²,[Xe] 4f⁷ 5d¹ 6s²,0,in_sample,necessary,f,5,8,2,[Xe] 4f⁸ 6s²,[Xe] 4f⁸ 6s²,9D° 2
+65,Tb,铽,[Xe] 4f⁹ 6s²,[Xe] 4f⁹ 6s²,0,in_sample,necessary,f,5,9,3,[Xe] 4f⁸ 5d¹ 6s²,[Xe] 4f⁸ 5d¹ 6s²,6H° 15/2
+66,Dy,镝,[Xe] 4f¹⁰ 6s²,[Xe] 4f¹⁰ 6s²,0,in_sample,implied,f,5,10,8,[Xe] 4f⁹ 5d¹ 6s²,,5I 8
+67,Ho,钬,[Xe] 4f¹¹ 6s²,[Xe] 4f¹¹ 6s²,0,in_sample,implied,f,5,11,13,[Xe] 4f¹⁰ 5d¹ 6s²,,4I° 15/2
+68,Er,铒,[Xe] 4f¹² 6s²,[Xe] 4f¹² 6s²,0,in_sample,implied,f,5,12,18,[Xe] 4f¹¹ 5d¹ 6s²,,3H 6
+69,Tm,铥,[Xe] 4f¹³ 6s²,[Xe] 4f¹³ 6s²,0,in_sample,implied,f,5,13,23,[Xe] 4f¹² 5d¹ 6s²,,2F° 7/2
+70,Yb,镱,[Xe] 4f¹⁴ 6s²,[Xe] 4f¹⁴ 6s²,0,in_sample,implied,s,5,2,12,[Xe] 4f¹⁴ 6s¹ 6p¹,,1S 0
+71,Lu,镥,[Xe] 4f¹⁴ 5d¹ 6s²,[Xe] 4f¹⁴ 5d¹ 6s²,0,in_sample,necessary,s,5,3,6,[Xe] 4f¹⁴ 6s² 6p¹,[Xe] 4f¹⁴ 6s² 6p¹,2D 3/2
+72,Hf,铪,[Xe] 4f¹⁴ 5d² 6s²,[Xe] 4f¹⁴ 5d² 6s²,0,in_sample,implied,s,5,4,14,[Xe] 4f¹⁴ 5d³ 6s¹,,3F 2
+73,Ta,钽,[Xe] 4f¹⁴ 5d³ 6s²,[Xe] 4f¹⁴ 5d³ 6s²,0,in_sample,implied,s,5,5,8,[Xe] 4f¹⁴ 5d⁴ 6s¹,,4F 3/2
+74,W,钨,[Xe] 4f¹⁴ 5d⁵ 6s¹,[Xe] 4f¹⁴ 5d⁴ 6s²,1,in_sample,necessary,s,5,6,2,[Xe] 4f¹⁴ 5d⁵ 6s¹,[Xe] 4f¹⁴ 5d⁵ 6s¹,5D 0
+75,Re,铼,[Xe] 4f¹⁴ 5d⁵ 6s²,[Xe] 4f¹⁴ 5d⁵ 6s²,0,in_sample,implied,s,5,7,16,[Xe] 4f¹⁴ 5d⁶ 6s¹,,6S 5/2
+76,Os,锇,[Xe] 4f¹⁴ 5d⁶ 6s²,[Xe] 4f¹⁴ 5d⁶ 6s²,0,in_sample,implied,s,5,8,10,[Xe] 4f¹⁴ 5d⁷ 6s¹,,5D 4
+77,Ir,铱,[Xe] 4f¹⁴ 5d⁷ 6s²,[Xe] 4f¹⁴ 5d⁷ 6s²,0,in_sample,necessary,s,5,9,4,[Xe] 4f¹⁴ 5d⁸ 6s¹,[Xe] 4f¹⁴ 5d⁸ 6s¹,4F 9/2
+78,Pt,铂,[Xe] 4f¹⁴ 5d⁸ 6s²,[Xe] 4f¹⁴ 5d⁹ 6s¹,1,in_sample,necessary,s,5,10,2,[Xe] 4f¹⁴ 5d⁸ 6s²,[Xe] 4f¹⁴ 5d⁸ 6s²,3D 3
+79,Au,金,[Xe] 4f¹⁴ 5d¹⁰ 6s¹,[Xe] 4f¹⁴ 5d¹⁰ 6s¹,0,in_sample,implied,s,5,11,8,[Xe] 4f¹⁴ 5d⁹ 6s²,,2S 1/2
+80,Hg,汞,[Xe] 4f¹⁴ 5d¹⁰ 6s²,[Xe] 4f¹⁴ 5d¹⁰ 6s²,0,in_sample,implied,s,5,12,72,[Xe] 4f¹⁴ 5d¹⁰ 6s¹ 6p¹,,1S 0
+81,Tl,铊,[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p¹,[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p¹,0,in_sample,implied,s,5,13,78,[Xe] 4f¹⁴ 5d¹⁰ 6s¹ 6p²,,2P° 1/2
+82,Pb,铅,[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p²,[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p²,0,in_sample,implied,s,5,14,84,[Xe] 4f¹⁴ 5d¹⁰ 6s¹ 6p³,,3P 0
+83,Bi,铋,[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p³,[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p³,0,in_sample,implied,s,5,15,90,[Xe] 4f¹⁴ 5d¹⁰ 6s¹ 6p⁴,,4S° 3/2
+84,Po,钋,[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁴,[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁴,0,in_sample,implied,s,5,16,96,[Xe] 4f¹⁴ 5d¹⁰ 6s¹ 6p⁵,,3P 2
+85,At,砹,[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁵,[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁵,0,in_sample,implied,s,5,17,102,[Xe] 4f¹⁴ 5d¹⁰ 6s¹ 6p⁶,,2P° 3/2
+86,Rn,氡,[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁶,[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁶,0,in_sample,fixed,,,,,,,1S 0
+87,Fr,钫,[Rn] 7s¹,[Rn] 7s¹,0,in_sample,implied,s,6,1,6,[Rn] 7p¹,,2S 1/2
+88,Ra,镭,[Rn] 7s²,[Rn] 7s²,0,in_sample,implied,s,6,2,12,[Rn] 7s¹ 7p¹,,1S 0
+89,Ac,锕,[Rn] 6d¹ 7s²,[Rn] 6d¹ 7s²,0,in_sample,implied,f,6,1,33,[Rn] 5f¹ 7s²,,2D 3/2
+90,Th,钍,[Rn] 5f² 7s²,[Rn] 6d² 7s²,2,in_sample,necessary,f,6,2,7,[Rn] 5f¹ 6d¹ 7s²,[Rn] 5f¹ 6d¹ 7s²,3F 2
+91,Pa,镤,[Rn] 5f³ 7s²,[Rn] 5f² 6d¹ 7s²,1,in_sample,necessary,f,6,3,1,[Rn] 5f¹ 6d² 7s²,[Rn] 5f¹ 6d² 7s²,4K 11/2
+92,U,铀,[Rn] 5f⁴ 7s²,[Rn] 5f³ 6d¹ 7s²,1,in_sample,implied,f,6,4,9,[Rn] 5f⁴ 7s²,,5L° 6
+93,Np,镎,[Rn] 5f⁵ 7s²,[Rn] 5f⁴ 6d¹ 7s²,1,in_sample,necessary,f,6,5,1,[Rn] 5f⁵ 7s²,[Rn] 5f⁵ 7s²,6L 11/2
+94,Pu,钚,[Rn] 5f⁶ 7s²,[Rn] 5f⁶ 7s²,0,in_sample,necessary,f,6,6,7,[Rn] 5f⁵ 6d¹ 7s²,[Rn] 5f⁵ 6d¹ 7s²,7F 0
+95,Am,镅,[Rn] 5f⁷ 7s²,[Rn] 5f⁷ 7s²,0,in_sample,implied,f,6,7,15,[Rn] 5f⁶ 6d¹ 7s²,,8S° 7/2
+96,Cm,锔,[Rn] 5f⁷ 6d¹ 7s²,[Rn] 5f⁷ 6d¹ 7s²,0,in_sample,necessary,f,6,8,5,[Rn] 5f⁸ 7s²,[Rn] 5f⁸ 7s²,9D° 2
+97,Bk,锫,[Rn] 5f⁹ 7s²,[Rn] 5f⁹ 7s²,0,in_sample,necessary,f,6,9,3,[Rn] 5f⁸ 6d¹ 7s²,[Rn] 5f⁸ 6d¹ 7s²,6H° 15/2
+98,Cf,锎,[Rn] 5f¹⁰ 7s²,[Rn] 5f¹⁰ 7s²,0,in_sample,implied,f,6,10,11,[Rn] 5f⁹ 6d¹ 7s²,,5I 8
+99,Es,锿,[Rn] 5f¹¹ 7s²,[Rn] 5f¹¹ 7s²,0,in_sample,implied,f,6,11,19,[Rn] 5f¹⁰ 6d¹ 7s²,,4I° 15/2
+100,Fm,镄,[Rn] 5f¹² 7s²,[Rn] 5f¹² 7s²,0,in_sample,implied,f,6,12,27,[Rn] 5f¹¹ 6d¹ 7s²,,3H 6
+101,Md,钔,[Rn] 5f¹³ 7s²,[Rn] 5f¹³ 7s²,0,in_sample,implied,f,6,13,35,[Rn] 5f¹² 6d¹ 7s²,,2F° 7/2
+102,No,锘,[Rn] 5f¹⁴ 7s²,[Rn] 5f¹⁴ 7s²,0,in_sample,implied,s,6,2,12,[Rn] 5f¹⁴ 7s¹ 7p¹,,1S 0
+103,Lr,铹,[Rn] 5f¹⁴ 6d¹ 7s²,[Rn] 5f¹⁴ 7s² 7p¹,1,in_sample,necessary,s,6,3,3,[Rn] 5f¹⁴ 6d¹ 7s²,[Rn] 5f¹⁴ 6d¹ 7s²,2P° 1/2
+104,Rf,𬬻,[Rn] 5f¹⁴ 6d² 7s²,[Rn] 5f¹⁴ 6d² 7s²,0,in_sample,necessary,s,6,4,4,[Rn] 5f¹⁴ 6d¹ 7s² 7p¹,[Rn] 5f¹⁴ 6d¹ 7s² 7p¹,3F 2
+105,Db,𬭊,[Rn] 5f¹⁴ 6d³ 7s²,[Rn] 5f¹⁴ 6d³ 7s²,0,in_sample,implied,s,6,5,11,[Rn] 5f¹⁴ 6d² 7s² 7p¹,,4F 3/2
+106,Sg,𬭳,[Rn] 5f¹⁴ 6d⁵ 7s¹,[Rn] 5f¹⁴ 6d⁴ 7s²,1,in_sample,implied,s,6,6,18,[Rn] 5f¹⁴ 6d³ 7s² 7p¹,,5D 0
+107,Bh,𬭛,[Rn] 5f¹⁴ 6d⁵ 7s²,[Rn] 5f¹⁴ 6d⁵ 7s²,0,in_sample,implied,s,6,7,25,[Rn] 5f¹⁴ 6d⁴ 7s² 7p¹,,6S 5/2
+108,Hs,𬭶,[Rn] 5f¹⁴ 6d⁶ 7s²,[Rn] 5f¹⁴ 6d⁶ 7s²,0,in_sample,necessary,s,6,8,12,[Rn] 5f¹⁴ 6d⁵ 7s² 7p¹,[Rn] 5f¹⁴ 6d⁵ 7s² 7p¹,5D 4
+109,Mt,鿏,[Rn] 5f¹⁴ 6d⁷ 7s²,[Rn] 5f¹⁴ 6d⁷ 7s²,0,unscored,implied,s,6,9,19,[Rn] 5f¹⁴ 6d⁶ 7s² 7p¹,,4F 9/2
+110,Ds,𫟼,[Rn] 5f¹⁴ 6d⁸ 7s²,[Rn] 5f¹⁴ 6d⁸ 7s²,0,unscored,implied,s,6,10,26,[Rn] 5f¹⁴ 6d⁷ 7s² 7p¹,,3F 4
+111,Rg,𬬭,[Rn] 5f¹⁴ 6d¹⁰ 7s¹,[Rn] 5f¹⁴ 6d⁹ 7s²,1,unscored,implied,s,6,11,33,[Rn] 5f¹⁴ 6d⁸ 7s² 7p¹,,2D 5/2
+112,Cn,鿔,[Rn] 5f¹⁴ 6d¹⁰ 7s²,[Rn] 5f¹⁴ 6d¹⁰ 7s²,0,unscored,implied,s,6,12,40,[Rn] 5f¹⁴ 6d⁹ 7s² 7p¹,,1S 0
+113,Nh,鿭,[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹,[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹,0,unscored,implied,s,6,13,57,[Rn] 5f¹⁴ 6d⁹ 7s² 7p²,,2P° 1/2
+114,Fl,𫓧,[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p²,[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p²,0,unscored,implied,s,6,14,74,[Rn] 5f¹⁴ 6d⁹ 7s² 7p³,,3P 0
+115,Mc,镆,[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p³,[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p³,0,unscored,implied,s,6,15,90,[Rn] 5f¹⁴ 6d¹⁰ 7s¹ 7p⁴,,4S° 3/2
+116,Lv,𫟷,[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁴,[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁴,0,unscored,implied,s,6,16,96,[Rn] 5f¹⁴ 6d¹⁰ 7s¹ 7p⁵,,3P 2
+117,Ts,鿬,[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁵,[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁵,0,unscored,implied,s,6,17,102,[Rn] 5f¹⁴ 6d¹⁰ 7s¹ 7p⁶,,2P° 3/2
+118,Og,鿫,[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶,[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶,0,unscored,fixed,,,,,,,1S 0

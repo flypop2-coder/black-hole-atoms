@@ -1,0 +1,298 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 (code) / CC-BY-4.0 (original text) -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>一条质量规律能认出哪些元素 · 黑洞与终局物质</title>
+<style>
+:root{--bg:#f6f6ef;--paper:#fffefa;--ink:#172f38;--line:#d2dcd9;--sub:#52676a;--accent:#096b65;
+--hit:#d6f0e4;--hit-t:#075747;--miss:#fee4cf;--miss-t:#8b370c;--faint:#edf0f3;--faint-t:#4c5b6a;
+--edge:#ebe4fc;--edge-t:#563d89;--quiet:#eaf4f0}
+@media(prefers-color-scheme:dark){:root{--bg:#101c20;--paper:#192a30;--ink:#e8f3f1;--line:#42575a;--sub:#b2c4c7;--accent:#85dfd6;
+--hit:#174b40;--hit-t:#b6f8dd;--miss:#61381e;--miss-t:#ffdcc2;--faint:#293744;--faint-t:#b5c6d6;--edge:#43325d;--edge-t:#eadfff;--quiet:#193b3c}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;margin:0}
+main{max-width:1190px;margin:auto;padding:22px 24px 36px}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.28;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(25px,3vw,39px);margin:17px 0 8px}h2{font-size:21px}h3{font-size:16px}
+nav,.row,.legend,.links,.presets{display:flex;align-items:center;gap:9px 14px;flex-wrap:wrap}
+nav,.spread{justify-content:space-between}
+.brand{font-weight:650;color:var(--accent);letter-spacing:.07em}
+a{color:var(--accent);text-underline-offset:3px}
+.topline{max-width:880px;color:var(--sub)}
+button,select,input{font:inherit;min-width:0;color:inherit}
+button,select{background:var(--paper);border:1px solid var(--line);cursor:pointer;padding:6px 11px;border-radius:9px}
+button:hover,select:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+select{max-width:100%}
+input[type="range"]{accent-color:var(--accent);width:100%;margin:0;min-height:32px;cursor:pointer}
+small,.fine,.links,.legend,.ends{font-size:13px;color:var(--sub)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:20px}
+.controls{margin:20px 0 14px;display:grid;grid-template-columns:1.5fr 1fr;gap:30px;align-items:center}
+.scale{color:var(--accent);font-size:22px;font-weight:680}
+.ends{display:flex;justify-content:space-between;margin-top:-7px}
+.presets{gap:7px;margin-top:10px}
+.presets button,.shortcuts button{font-size:13px;padding:6px 10px}
+.presets button[aria-pressed=true],.shortcuts button[aria-pressed=true]{background:var(--quiet);border-color:var(--accent);color:var(--accent);font-weight:650}
+.numbers{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+strong.value{font-size:clamp(27px,3.1vw,42px);font-weight:650;color:var(--accent);line-height:1.26}
+.stat{display:flex;flex-direction:column;gap:6px}
+.stem{background:var(--faint);height:8px;border-radius:4px;overflow:hidden}
+.stem span{display:block;background:var(--accent);height:100%}
+#boundnote{grid-column:1/-1}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(294px,32%);gap:14px;align-items:start}
+.layout>*{min-width:0}
+.map{padding:16px}
+.legend{gap:6px 16px;margin-top:15px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:20px;height:20px;border-radius:5px;text-align:center;font-weight:700;font-style:normal}
+#ptable{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:4px;margin-top:16px}
+.tile{grid-column:var(--c);grid-row:var(--r);line-height:1.13;padding:3px 1px;border:1px solid transparent;
+border-radius:6px;min-height:44px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px}
+.tile b{font-weight:650;font-size:15px}
+.tile .tag{font-size:10px;display:flex;justify-content:space-between;width:100%;padding:0;gap:1px}
+.tile[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--paper)}
+.tile:focus-visible{outline:3px dashed var(--ink);outline-offset:1px}
+.yes{background:var(--hit);color:var(--hit-t)}
+.no{background:var(--miss);color:var(--miss-t)}
+.edge{background:var(--edge);color:var(--edge-t)}
+.empty{background:var(--faint);color:var(--faint-t)}
+.tile[data-line="8"]{margin-top:10px}
+.gap{grid-column:3;grid-row:var(--r);font-size:10px;line-height:1.15;text-align:center;align-self:center;color:var(--sub)}
+.foot{border-top:1px solid var(--line);margin-top:16px;padding-top:13px}
+.pick{margin-bottom:13px}
+.shortcuts{gap:6px}
+.identity{display:flex;gap:12px;align-items:center}
+.idmark{min-width:65px;min-height:65px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:650;line-height:1.1;border-radius:13px}
+.idmark b{font-size:26px}.idmark span{font-size:13px}
+#ions{width:100%;border-collapse:collapse;font-size:14px;text-align:right;line-height:1.45}
+#ions td,#ions th{padding:6px 3px;border-bottom:1px solid var(--line)}
+#ions th{font-weight:550;color:var(--sub)}
+#ions td:first-child,#ions th:first-child{text-align:left}
+#ions .pill{padding:1px 5px;border-radius:4px;white-space:nowrap}
+#ions[hidden]{display:none}
+.state{font-size:18px;font-weight:600;margin:4px 0;overflow-wrap:anywhere}
+aside .fine{margin-top:6px}aside .links{margin-top:10px}
+section.tail{margin-top:14px}
+summary{cursor:pointer;font-weight:650;color:var(--accent)}
+details[open] summary{margin-bottom:12px}
+details p{margin-top:10px;max-width:960px}
+#spins{display:grid;grid-template-columns:1fr 1fr;gap:14px 36px;align-items:center}
+.rot{display:grid;grid-template-columns:1fr auto;gap:6px 8px}
+.rot output{font-weight:650}
+footer{margin-top:20px;display:grid;gap:8px}
+noscript{display:block;padding:1em}
+@media(max-width:1130px){.layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:24px}aside .foot{margin:0;padding:0;border:none}}
+@media(max-width:740px){main{padding:13px 12px 25px}.panel{padding:14px}.controls,#spins{grid-template-columns:1fr;gap:14px}.panel.map{padding:12px}
+aside{display:block}aside .foot{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.tile{grid-column:auto;grid-row:auto}
+#ptable{grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px}.gap{display:none}.tile[data-line="8"]{margin:0}.tile .tag{font-size:11px}
+aside{grid-row:1}.map{grid-row:2}.tile{min-height:48px}nav{gap:4px}.links{gap:6px 12px}.presets button,.shortcuts button,select{min-height:44px}
+input[type=range]{min-height:44px}h1{margin-top:12px}.controls{margin-top:14px}
+}
+@media(pointer:coarse) and (min-width:741px) and (max-width:1230px){#ptable{grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px}.tile{grid-column:auto;grid-row:auto}.tile[data-line="8"]{margin:0}.gap{display:none}}
+@media(pointer:coarse){.presets button,.shortcuts button,select{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<nav><span class="brand">黑洞与终局物质　/　同位素对照</span>
+<div class="links"><a href="../elements/index.html">成键实验</a><a href="catalogue.md">118 行文字表</a><a href="masses.md">上限证明</a></div></nav>
+<h1>同一条质量规律，能认出哪些元素？</h1>
+<p class="topline">假设一个上代黑洞对应一个完整单元。给所有单元同一把换算尺，用原子质量反推序号。换一个系数，观察氧、金和锡能否同时落在正确的位置。</p>
+<noscript>此实验需开启 JavaScript。<a href="catalogue.md">阅读静态对照表</a></noscript>
+<section class="controls panel" aria-label="共同质量换算">
+<div>
+<label class="row spread" for="k"><strong>共同系数 k</strong><output id="kv" class="scale" for="k">0.16000</output></label>
+<input type="range" id="k" min="14000" max="27000" step="1" value="16000" aria-label="共同换算系数 k">
+<div class="ends"><span>0.14000</span><span>固定 b = 0.125</span><span>0.27000</span></div>
+<div class="presets" id="presets">
+<button type="button" data-k="16000">金-197</button><button type="button" data-k="25000">氧-16</button>
+<button type="button" data-k="19591">核素最多</button><button type="button" data-k="19502">元素最多</button>
+</div>
+</div>
+<div class="numbers" aria-live="polite">
+<div class="stat"><span>相符的稳定核素</span><div><strong class="value" id="matched">—</strong> / 250</div><div class="stem"><span id="bar1"></span></div></div>
+<div class="stat"><span>至少相符一次的元素</span><div><strong class="value" id="labels">—</strong> / 80</div><div class="stem"><span id="bar2"></span></div></div>
+<p id="boundnote" class="fine"></p>
+</div>
+</section>
+<div class="row spread pick">
+<div class="row"><label for="picker">查看元素</label><select id="picker"></select></div>
+<div id="shortcuts" class="shortcuts row">
+<button data-z="6">碳</button><button data-z="8">氧</button><button data-z="50">锡</button>
+<button data-z="58">铈</button><button data-z="79">金</button><button data-z="110">Ds</button></div>
+</div>
+<div class="layout">
+<section class="map panel" aria-labelledby="maphead">
+<div class="row spread"><h2 id="maphead">118 个元素</h2>
+<select id="mode" aria-label="主表着色方式"><option value="mass">质量反推序号</option><option value="config">中性组态的依据</option></select></div>
+<div id="legend" class="legend"></div>
+<div id="ptable" role="group" aria-label="选择元素"></div>
+<p class="foot fine" id="mapnote"></p>
+</section>
+<aside id="focus" class="panel" aria-live="polite" aria-label="所选元素">
+<div>
+<div class="identity"><div id="marker" class="idmark"><span id="num"></span><b id="symbol"></b></div>
+<div><h2 id="name"></h2><div id="caption" class="fine"></div></div></div>
+<table id="ions"><thead><tr><th>质量数 A</th><th>反推序号</th><th>核对</th></tr></thead><tbody id="samples"></tbody></table>
+<p id="massnote" class="fine"></p><p id="paired" class="fine"></p>
+</div>
+<div class="foot">
+<h3>给定序号，再求中性占用</h3>
+<p class="state" id="config"></p>
+<p id="basis" class="fine"></p><p class="fine" id="original"></p><p class="fine" id="removed"></p>
+<div class="links"><a href="exceptions.md">26 项约束</a><a href="isobars.md">核模型对照</a></div>
+</div>
+</aside>
+</div>
+<section class="tail panel">
+<details id="ring"><summary>把环的转数当成序号，会发生什么？</summary>
+<div id="spins"><div><label class="row spread" for="chi">黑洞自旋 χ <output id="chival" for="chi"></output></label>
+<input id="chi" aria-label="黑洞无量纲自旋" type="range" min="0" max="0.9995" step="any" value="0.9">
+<div class="row"><button id="use-spin"></button><button id="base-spin">χ = 0.9</button></div></div>
+<div class="rot" aria-live="polite">
+<span>光顺行一圈时，图样转过</span><output id="fixed"></output>
+<span>光逆行一圈时，图样转过</span><output id="reverse"></output>
+<span>顺行光追上图样时，它已转过</span><output id="tracking"></output>
+<span>同步场在标记上的相位变化</span><output id="phase"></output>
+</div></div>
+<p class="fine" id="window"></p>
+<p class="fine">本小节使用自由圆形光轨道，独立于上方的质量测试。即使追及圈数恰为序号，同步标记仍未读到相位变化。<a href="rings.md">推导</a> · <a href="selection.md">改为由能量选择</a></p>
+</details></section>
+<section class="tail panel">
+<details><summary>数据、边界与假设</summary>
+<p>用中性原子质量的数值 x（单位 u），取 √(k x² + b) 的最近整数。这里调整 k，固定 b 为 1/8。输入是现实质量。选择“核素最多”和“元素最多”使用两个分别达到上限的例子。它们的上限对更宽的参数范围也成立。</p>
+<p>用 AME2026 与 NUBASE2026 配对，只统计半衰期栏标为 stbl 的基态。将质量加减一份所列不确定度，向外取整到 0.00001 u。只有整个区间都落在正确序号才计分。若碰到边界，列出可能的序号范围。</p>
+<p>中性电子占用的系数看过前 108 个 NIST 主组态，属于拟合。最后 10 项单列。把质量和占用同时放在这里，是为了分别检验两种方向的推理。没有观测把任一核素追溯到一个具体黑洞。</p>
+<div class="links foot"><a href="reproduce.md">数据与复算</a><a href="mass-atlas.csv">宽口径质量表</a><a href="neutral.csv">组态和反例</a><a href="README.md">研究结论</a></div>
+</details></section>
+<footer class="fine">flypop2-coder · 黑洞与终局物质　/　原子质量取自 AME2026，稳定标记取自 NUBASE2026，组态对照为 NIST ASD。页面自带所需数据，可离线计算。</footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script id="rules">@@RULES@@</script>
+
+<script id="view">
+"use strict";
+(() => {
+  const get=id=>document.getElementById(id);
+  const put=(id,s)=>{ get(id).textContent=s; };
+  const data=JSON.parse(get("data").textContent);
+  const mark={yes:"✓",no:"×",empty:"–",edge:"?"};
+  const mass={yes:"至少一种相符",no:"均不符",empty:"没有稳定样本",edge:"落在边界"};
+  const basis={fixed:"初排固定",necessary:"必要约束",implied:"约束推出"};
+  const config={yes:"约束推出",no:"必要约束",empty:"初排固定",edge:"未计分"};
+  const codes={implied:"yes",necessary:"no",fixed:"empty"};
+  const letters={yes:"推",no:"需",empty:"定",edge:"?"};
+  const buttons=[];
+  let z=8, report, oldMode="";
+  const join=xs=>xs.length?xs.join("、"):"无";
+  const show=(node,txt)=>{node.textContent=txt;node.hidden=!txt;};
+  for (const d of data) {
+    get("picker").add(new Option(d.z+"　"+d.s+"　"+d.zh,d.z));
+    const b=document.createElement("button");
+    b.type="button";b.className="tile";b.dataset.line=d.y;
+    b.style.setProperty("--c",d.x);b.style.setProperty("--r",d.y);
+    b.innerHTML='<span class="tag"><span></span><span></span></span><b></b>';
+    b.firstChild.firstChild.textContent=d.z;
+    b.lastChild.textContent=d.s;
+    b.addEventListener("click",()=>{
+      choose(d.z);
+      if(innerWidth<=740)get("focus").scrollIntoView({block:"start"});
+    });
+    get("ptable").append(b);buttons.push(b);
+  }
+  for(const [row,n] of [[6,"57–71"],[7,"89–103"]]){
+    const gap=document.createElement("span");
+    gap.className="gap";gap.style.setProperty("--r",row);gap.textContent=n;
+    get("ptable").append(gap);
+  }
+  function describe(){
+    const d=data[z-1], r=report.results[z-1];
+    put("num",z);put("symbol",d.s);put("name",d.zh+" · "+d.s);
+    get("marker").className="idmark "+r.state;
+    put("caption",r.intervals.length?"稳定基态相符 "+r.count+" / "+r.intervals.length:"没有纳入评分的稳定基态");
+    get("ions").hidden=!r.intervals.length;
+    get("samples").replaceChildren();
+    for(const sample of r.intervals) {
+      const tr=get("samples").insertRow();
+      tr.insertCell().textContent=sample.a;
+      tr.insertCell().textContent=sample.left===sample.right?sample.left:sample.left+"–"+sample.right;
+      const span=document.createElement("span");span.className="pill "+sample.state;
+      span.textContent={yes:"相符",edge:"边界",no:"不符"}[sample.state];
+      tr.insertCell().append(span);
+    }
+    const extra=d.at16.map(a=>a+(d.estimate.includes(a)?"†":""));
+    const standard=+get("k").value===16000;
+    show(get("massnote"),standard?"所有有质量数据的核素中，相符的 A 为 "+join(extra)+"。"+(d.estimate.length?"† 表示估计质量。":""):
+         r.intervals.length?"每一行都使用上方同一个系数。":"改变系数无法产生稳定样本。");
+    show(get("paired"),r.intervals.length?"另给质量数 A，核模型能选对的有 "+join(d.paired)+"。加旋转项后为 "+join(d.rotor)+"。":"");
+    put("config",d.c);
+    put("basis",d.z>108?"超重元素外推，未计入 108 项。"+([110,111].includes(z)?"另有资料列 7s¹。":""):
+       (basis[d.kind]+" · "+(d.kind==="necessary"?"拿掉此项，其他约束不足以保证该答案。":
+         d.kind==="fixed"?"这一项无需重排。":"所选函数族内，26 个必要元素可以确定这一项。")));
+    show(get("original"),d.c!==d.old?"旧版为 "+d.old+"。":"");
+    show(get("removed"),d.alt?"删去这一项，可改成 "+d.alt+"。":
+         d.z===8?"主组态符合并不能说明由哪种黑洞产生。":"");
+    if(z===58)put("removed",get("removed").textContent+"角动量模型给 ³H°₄，参考为 ¹G°₄。");
+    put("use-spin","反求 "+d.s+" 的 "+z+" 圈");
+    put("window","另一种有质量的受约束环在固定示例速度下，选中 "+z+" 的无量纲质量参数 u 必须在 "+
+       (+d.u[0]).toFixed(4)+" 与 "+(+d.u[1]).toFixed(4)+" 之间。");
+  }
+  function paint(){
+    const mode=get("mode").value, isMass=mode==="mass", names=isMass?mass:config;
+    if(oldMode!==mode) {
+      get("legend").replaceChildren();
+      for(const [key,label] of Object.entries(names)) {
+        const group=document.createElement("span"), icon=document.createElement("i");
+        icon.className=key;icon.textContent=(isMass?mark:letters)[key];
+        group.append(icon,label);get("legend").append(group);
+      }
+      oldMode=mode;
+      put("mapnote",isMass?"着色看同一元素内有没有一种稳定核素对上。空白样本不计分。改变 k 只会影响质量检验。":
+        "前 108 行中，26 行提供必要约束，61 行由约束推出，21 行由初排固定。后 10 行为外推。占用参数依据已知答案选择。");
+    }
+    for (const [i,d] of data.entries()){
+      const state=isMass?report.results[i].state:d.z>108?"edge":codes[d.kind], b=buttons[i];
+      b.firstChild.lastChild.textContent=(isMass?mark:letters)[state];
+      b.className="tile "+state;
+      b.setAttribute("aria-label",d.z+" "+d.zh+" "+d.s+"，"+names[state]);
+      b.setAttribute("aria-pressed",String(d.z===z));
+    }
+  }
+  function choose(n){
+    z=n;get("picker").value=String(z);
+    for(const b of get("shortcuts").children)b.setAttribute("aria-pressed",String(+b.dataset.z===z));
+    paint();describe();
+  }
+  function update(){
+    const tick=+get("k").value;
+    report=TestRing.assess(data,tick);
+    put("kv",(tick/100000).toFixed(5));
+    get("k").setAttribute("aria-valuetext",get("kv").textContent);
+    for(const b of get("presets").children)b.setAttribute("aria-pressed",String(+b.dataset.k===tick));
+    put("matched",report.count);put("labels",report.labels);
+    get("bar1").style.width=report.count*100/250+"%";
+    get("bar2").style.width=report.labels*100/80+"%";
+    put("boundnote","两项上限分别为 52 和 37。"+(report.possible?"另有 "+report.possible+" 个边界项未计分。":"没有稳定样本的 38 个元素不计分。"));
+    choose(z);
+  }
+  function light(){
+    const v=+get("chi").value, turns=TestRing.light(v);
+    put("chival",v.toFixed(8));put("fixed",turns.x.toFixed(4)+" 圈");put("reverse",turns.reverse.toFixed(4)+" 圈");
+    put("tracking",turns.y.toFixed(4)+" 圈");put("phase",turns.sync+" 弧度");
+  }
+  get("presets").addEventListener("click",event=>{if(event.target.dataset.k){get("k").value=event.target.dataset.k;if(+get("k").value===16000)z=79;if(+get("k").value===25000)z=8;update();}});
+  get("shortcuts").addEventListener("click",event=>{if(event.target.dataset.z)choose(+event.target.dataset.z);});
+  get("picker").addEventListener("change",event=>choose(+event.target.value));
+  get("mode").addEventListener("change",paint);
+  get("k").addEventListener("input",update);
+  get("chi").addEventListener("input",light);
+  get("use-spin").addEventListener("click",()=>{get("chi").value=data[z-1].spin;light();});
+  get("base-spin").addEventListener("click",()=>{get("chi").value=".9";light();});
+  update();light();
+})();
+</script>
+</body>
+</html>
