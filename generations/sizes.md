@@ -57,7 +57,7 @@ R_i=b\,m_i f_{\chi_i},\qquad 1/\sqrt2\le f_{\chi_i}\le1.
 
 ```math
 b^2\in\left[
-\left(\frac{(1-\epsilon)R_Z}{h_i}\right)^2,\
+\left(\frac{(1-\epsilon)R_Z}{h_i}\right)^2,\quad
 2\left(\frac{(1+\epsilon)R_Z}{l_i}\right)^2\right].
 ```
 
